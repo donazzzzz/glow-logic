@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'glow-not-found',
+  standalone: true,
+  imports: [RouterLink],
+  template: `<h1>Page not found</h1><p><a routerLink="/catalog">Return to the catalog</a></p>`
+})
+export class NotFoundComponent {}
