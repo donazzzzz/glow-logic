@@ -1,65 +1,60 @@
-# GlowLogic — Skincare & Makeup Compatibility, Routine & Shelf-Life Manager
+# GlowLogic
 
-> **Live Application:** _Pending initial Vercel deployment_
+GlowLogic is an Angular project for a personal skincare and makeup catalog, vanity shelf, routine planner, and product-compatibility guide. Its approved target is to help people organize products and understand possible ingredient, formulation, sensitivity, and shelf-life concerns. It is not a medical or diagnostic tool.
 
-## Overview
+## Current implementation status
 
-GlowLogic is a personal beauty catalog, vanity shelf tracker, AM/PM routine planner, and ingredient-compatibility web application built for skincare and makeup users—specifically tailored to my own daily collection and friends who test and combine multiple products.
+**This repository is a starter application, not the completed proposal.** Status checked against the application and `DEVLOG.md` on December 1, 2026.
 
-People who layer skincare actives and complexion makeup frequently run into four practical problems:
+The current code provides standalone Angular feature routes and a basic application shell. The catalog has an in-memory search field, but its product store starts empty; the routines, trending, profile, and login views are placeholders. Shelf routes and an in-memory store exist, but there is no verified persistent shelf workflow. The profile route uses an auth guard, but authentication is not connected. Supabase service scaffolding exists, but no project is configured and the environment values are placeholders. The app has no verified live Vercel deployment or product dataset.
 
-1. Active-ingredient irritation from mixing incompatible skincare actives in the same routine.
-2. Makeup pilling and separation from layering oil- or heavy silicone-based primers under water-based foundations.
-3. Allergic reactions or sensitivities to hidden ingredients such as fragrance, essential oils, denatured alcohol, lanolin, or talc.
-4. Expired products used past their Period-After-Opening (PAO) shelf life (`6M`, `12M`, `24M`).
+The configured test setup currently has a root-component smoke test. It does not yet include the parser or compatibility-engine unit tests described below. See [DEVLOG.md](./DEVLOG.md) for recorded setup work and verification; do not treat planned or placeholder features as complete.
 
-GlowLogic solves this by providing a searchable catalog of 300 real products, a personal shelf with PAO countdowns, an AM/PM routine builder with real-time compatibility diagnostics, and a curated guide to trending products and what concerns they target.
+## Approved project scope - not yet implemented
 
----
+The professor-approved requirements below are the target for upcoming implementation. The detailed implementation checklist is in [AGENTS.md](./AGENTS.md).
 
-## Key Features
+- **Catalog and digital shelf:** Populate a real product catalog; support searchable, URL-shareable catalog filters; allow users to save products and track opened dates, PAO shelf life, and notes.
+- **AM/PM routines:** Build a routine planner for skincare and makeup order, with sourced, understandable compatibility diagnostics.
+- **INCI parsing and compatibility:** Parse raw ingredient lists to infer water, silicone, oil, or unknown bases; map INCI synonyms to active and allergen families; evaluate ingredient, time-of-day, makeup-base, and user-exclusion rules. Unknown or incomplete data must remain unknown rather than trigger guessed base warnings.
+- **Evidence for warnings:** Each warning must provide a verifiable source label and URL. The rule engine and parser are to be independently testable TypeScript services.
+- **Allergy profile, trending, and accessibility:** Add user-selected sensitivity exclusions, a curated trending-products and ingredient guide, explicit text and icon indicators for warning severity, visible labeled product swatches, and the required non-dismissible `Not Medical Advice` notices.
+- **Optional ideas:** A compatible/sensitivity-aware alternative suggester and a printable/shareable routine summary are nice-to-have, not required implementation claims.
 
-### Must Have
+### Approved milestones
 
-- **Searchable Product Catalog (`/catalog`):** Browse real skincare and makeup products with keyword search (`?q=retinol`), multi-facet filtering (`?type=skincare|makeup`, `?base=water|silicone|oil`, `?allergySafe=true`), and client-side pagination (`?page=1`) bound to component inputs via `withComponentInputBinding()` so filtered views are bookmarkable and shareable.
-- **Digital Vanity Shelf (`/shelf`, `/shelf/:id`, `/shelf/:id/edit`):** Save owned products from the catalog to a personal shelf, log opened dates, monitor remaining PAO shelf life, and edit product notes with a functional `canDeactivate` route guard (`unsavedChangesGuard`) preventing accidental loss of unsaved changes.
-- **AM/PM Skincare & Makeup Routine Builder (`/routines`):** Step-by-step routine planner supporting proper layering order for both Skincare (`Cleanser → Toner → Serum → Eye Cream → Moisturizer → SPF [AM]`) and Makeup (`Skin Prep → Primer → Foundation → Concealer → Powder → Blush/Bronzer → Setting Spray`), paired with live compatibility alerts.
-- **Multi-Layer Compatibility, Base-Layer & Allergy Rule Engine:** Automated TypeScript rule evaluation across three dimensions:
-  - **Skincare Active Conflicts & Time-of-Day Rules:** Flags harsh combinations in the same routine (e.g., Retinol + AHA/BHA, Retinol + Benzoyl Peroxide, Vitamin C + Copper Peptides) and warns when photosensitizing actives are placed in an AM routine without sunscreen.
-  - **Makeup Formulation Base Compatibility:** Compares primer, foundation, and concealer bases (water-based, silicone-based, oil-based) and flags pilling/separation risks when incompatible bases are layered together.
-  - **Allergy & Sensitivity Checkboxes:** Lets users select allergens/sensitivities to avoid, automatically highlighting or filtering out matching products across the catalog, shelf, and routines.
-- **Trending Products & Ingredient Guide (`/trending`):** Lazy-loaded section (`loadComponent` / `loadChildren`) showcasing trending skincare and makeup products, what skin/makeup concerns they are for, key active ingredients, and one-click addition to the user's shelf.
-- **Allergy & Skin Profile (`/profile`):** Protected by a functional `canActivate` session guard (`/login?returnUrl=%2Fprofile`) where users configure their skin type and allergen exclusion checkboxes.
+- **December 14, 2026 checkpoint:** Deployed working skeleton with demo login (`authGuard`), a real-data catalog with URL-bound filters, and a personal shelf.
+- **December 27, 2026 final submission:** Complete application with AM/PM routines, full INCI parser and sourced compatibility engine with unit tests, trending products, allergy profile, accessibility requirements, and the checkpoint change request.
 
-### Nice to Have
+These are planned milestones, not evidence that the features have shipped or been deployed.
 
-- **Safe Alternative Suggester:** Recommends compatible-base or allergy-free substitutes from the product catalog whenever a routine conflict or allergen warning is triggered.
-- **Printable / Shareable Routine Summary:** Exports a clean formatted AM/PM routine checklist.
+## Data sources and attribution plan
 
----
+The following are the approved sources for future catalog and ingredient data integration:
 
-## Core Architecture & Compatibility Engine
+- **Planned product-data attribution:** Open Beauty Facts ([world.openbeautyfacts.org](https://world.openbeautyfacts.org)), licensed under the Open Database License (ODbL). The application footer must display this credit when the data is integrated; the footer attribution is a requirement and has not been implemented yet.
+- [Makeup API](http://makeup-api.herokuapp.com) for makeup catalog entries.
+- EU CosIng (European Commission Cosmetic Ingredient Inventory) to verify INCI names and synonyms.
 
-The main technical challenge is designing a deterministic, extensible **Multi-Layer Compatibility & Routine Sequencing Engine** in TypeScript that evaluates three separate rule dimensions simultaneously without tangling UI components:
+Product records are expected to retain the raw `ingredients_raw` and their `data_source`, so parsed attributes are traceable to their source. No claim is made that the catalog has been populated from these sources yet.
 
-1. Pairwise skincare active-ingredient conflicts and AM/PM constraints (such as missing SPF).
-2. Cross-step makeup formulation base mismatches (`water` vs. `silicone` vs. `oil`) across layered complexion products.
-3. Dynamic user-selected allergen exclusions matched against normalized product ingredient tags.
+## Technology and architecture target
 
-**Approach:** Every product is modeled with normalized active tags, formulation base metadata, allergen flags, and step-order ranks, and the rule evaluators are implemented as pure, side-effect-free TypeScript functions inside a dedicated `CompatibilityEngineService`. Exposing diagnostics via Angular `computed()` signals keeps the UI reactive, allows easy addition of new rules during the checkpoint change request, and makes the core logic straightforward to verify with comprehensive unit tests.
+- **Current baseline:** Angular 22 and TypeScript, standalone components, lazy-loaded feature routes, and Angular Signals in stores.
+- **Planned core logic:** `InciParserService` and `CompatibilityEngineService` under `src/app/core/services`, with typed product and warning models under `src/app/core/models`. Keep rule evaluation deterministic and separate from UI components.
+- **Planned persistence:** Supabase PostgreSQL for product data and user-owned shelf, routines, and profile data. Supabase is not connected to a project yet; local environment configuration contains placeholders only.
+- **Planned hosting:** Vercel with SPA rewrite handling. No live deployment is currently verified.
+- **Visuals and responsive design:** Component-scoped CSS and custom CSS/SVG product swatches are part of the target; visible text labels and descriptive accessible names are required.
 
----
+## Safety and accessibility requirements
 
-## Dataset & Persistence
+- Show a visible, non-dismissible **Not Medical Advice** notice in the global application footer, the profile view, and the routine diagnostics panel.
+- Never rely on color alone for warning severity. Each compatibility or allergen warning must include an inline SVG icon hidden from assistive technology (`aria-hidden="true"`) and the text label `High Risk`, `Caution`, or `Tip`.
+- Custom product swatches must display a shade/formula name and a base label (`Water-Based`, `Silicone-Based`, `Oil-Based`, or `Unknown Base`) as well as a descriptive `aria-label`.
+- Ingredient conflicts and exclusions are informational only and must be supported by sources; they must not be presented as medical advice.
 
-The catalog is populated with real skincare and makeup products (cleansers, toners, serums, moisturizers, sunscreens, primers, foundations, concealers, powders, blushes, etc.) extracted and normalized from open cosmetic datasets (**Open Beauty Facts** / **The Beauty API**). Each record includes brand, product name, category, routine step, formulation base, key active ingredients, allergen tags, PAO shelf-life duration (`6M`, `12M`, `24M`), and a functional summary of what the product is for, seeded into a Supabase PostgreSQL table alongside user-created shelf entries and routines.
+## Development and AI disclosure
 
----
+Follow the project conventions and implementation requirements in [AGENTS.md](./AGENTS.md). Keep [DEVLOG.md](./DEVLOG.md) current with actual progress, decisions, and corrections. Run focused tests for core logic as it is implemented; the existing smoke test alone is not sufficient.
 
-## Technologies & AI Usage Disclosure
-
-- **Angular 22 + TypeScript:** Covered in class; provides standalone components, Signals (`signal`, `computed`, `linkedSignal`) for reactive compatibility checks, `withComponentInputBinding()` for URL-driven search/filter and detail routes, lazy loading, and functional route guards (`canActivate`, `canDeactivate`).
-- **Component-Scoped CSS & Custom SVG/CSS Visuals:** Uses Angular's built-in component `.css` scoping alongside global CSS custom properties (`src/styles.css`) and custom SVG/CSS swatch cards—eliminating external styling dependencies and broken third-party product image URLs while keeping mobile and desktop layouts responsive.
-- **Supabase (PostgreSQL):** Stores the 300-product catalog, user shelf items, saved AM/PM routines, and allergy profiles, enabling real asynchronous requests with explicit loading, empty, and retryable error states.
-- **Vercel:** Static hosting connected to GitHub for automatic deployments and SPA rewrite rules (`vercel.json`) so deep links and query-parameter URLs work reliably on refresh.
-- **AI Tooling:** GitHub Copilot (Student Pro in VS Code, directed by a committed `AGENTS.md` instruction file) for incremental scaffolding and test generation, and Gemini for architecture planning and documentation.
+GitHub Copilot in VS Code has been used for incremental scaffolding and test-generation assistance, and Gemini for architecture planning and documentation.

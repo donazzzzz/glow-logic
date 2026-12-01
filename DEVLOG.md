@@ -8,3 +8,9 @@
 - The first test run found no tests. Added a root-component smoke test so the configured test runner has a test; this is only a setup check and does not satisfy the requirement for meaningful tests of core logic.
 - Production and development builds pass, and the smoke test passes. The catalog has no real product data, and the routines and backend flows remain incomplete.
 - AI assistance: GitHub Copilot in VS Code generated the initial Angular CLI baseline and helped add the environment setup and smoke test. I reviewed the generated setup and corrected the development environment replacement after noticing the configuration mismatch.
+
+## 2026-12-01
+
+- Reviewed the full professor approval feedback and documented its parser, compatibility, sourcing, accessibility, data, testing, and milestone requirements in `AGENTS.md` for a later implementation pass.
+- Updated `README.md` to distinguish the existing route and service scaffolding from approved but unfinished features, and to record the approved data-source attribution requirements.
+- This was a documentation-only change. No application features were implemented or tested; code implementation is deferred to a later run.
