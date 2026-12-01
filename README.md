@@ -8,7 +8,7 @@ GlowLogic is an Angular project for a personal skincare and makeup catalog, vani
 
 The current code provides standalone Angular feature routes and a basic application shell. The catalog has an in-memory search field, but its product store starts empty; the routines, trending, profile, and login views are placeholders. Shelf routes and an in-memory store exist, but there is no verified persistent shelf workflow. The profile route uses an auth guard, but authentication is not connected. Supabase service scaffolding exists, but no project is configured and the environment values are placeholders. The app has no verified live Vercel deployment or product dataset.
 
-The configured test setup currently has a root-component smoke test. It does not yet include the parser or compatibility-engine unit tests described below. See [DEVLOG.md](./DEVLOG.md) for recorded setup work and verification; do not treat planned or placeholder features as complete.
+An initial pure INCI parser and focused parser tests have now been added. Parsing is not yet integrated with a product data pipeline or UI, and the compatibility engine and its tests are not implemented. The configured tests also include a root-component smoke test. See [DEVLOG.md](./DEVLOG.md) for recorded setup work and verification; do not treat planned or placeholder features as complete.
 
 ## Approved project scope - not yet implemented
 
@@ -16,7 +16,7 @@ The professor-approved requirements below are the target for upcoming implementa
 
 - **Catalog and digital shelf:** Populate a real product catalog; support searchable, URL-shareable catalog filters; allow users to save products and track opened dates, PAO shelf life, and notes.
 - **AM/PM routines:** Build a routine planner for skincare and makeup order, with sourced, understandable compatibility diagnostics.
-- **INCI parsing and compatibility:** Parse raw ingredient lists to infer water, silicone, oil, or unknown bases; map INCI synonyms to active and allergen families; evaluate ingredient, time-of-day, makeup-base, and user-exclusion rules. Unknown or incomplete data must remain unknown rather than trigger guessed base warnings.
+- **INCI parsing and compatibility:** An initial standalone parser now normalizes raw ingredient lists, infers water, silicone, oil, or unknown bases, and maps the approved active/allergen names. Product-data integration and the separate compatibility engine for ingredient, time-of-day, makeup-base, and user-exclusion rules remain planned. Unknown or incomplete data must remain unknown rather than trigger guessed base warnings.
 - **Evidence for warnings:** Each warning must provide a verifiable source label and URL. The rule engine and parser are to be independently testable TypeScript services.
 - **Allergy profile, trending, and accessibility:** Add user-selected sensitivity exclusions, a curated trending-products and ingredient guide, explicit text and icon indicators for warning severity, visible labeled product swatches, and the required non-dismissible `Not Medical Advice` notices.
 - **Optional ideas:** A compatible/sensitivity-aware alternative suggester and a printable/shareable routine summary are nice-to-have, not required implementation claims.

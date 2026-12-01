@@ -1,8 +1,27 @@
+export type BaseType = "water" | "silicone" | "oil" | "unknown";
+
+export type ActiveFamily =
+  | "retinoid"
+  | "aha_bha"
+  | "vitamin_c"
+  | "benzoyl_peroxide"
+  | "copper_peptides"
+  | "niacinamide"
+  | "uv_filter";
+
+export type AllergenCategory =
+  "fragrance" | "essential_oils" | "drying_alcohol" | "lanolin" | "talc";
+
 export interface Product {
   id: string;
   name: string;
   brand: string;
   category: string;
+  baseType: BaseType;
+  ingredientsRaw: string | null;
+  dataSource: string;
+  detectedActives: ActiveFamily[];
+  detectedAllergens: AllergenCategory[];
   imageUrl?: string;
 }
 
