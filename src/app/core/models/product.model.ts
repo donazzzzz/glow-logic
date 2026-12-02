@@ -22,6 +22,8 @@ export interface Product {
   dataSource: string;
   detectedActives: ActiveFamily[];
   detectedAllergens: AllergenCategory[];
+  paoMonths?: number | null;
+  openedAt?: string | null;
   imageUrl?: string;
 }
 

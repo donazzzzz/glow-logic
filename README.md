@@ -4,20 +4,20 @@ GlowLogic is an Angular project for a personal skincare and makeup catalog, vani
 
 ## Current implementation status
 
-**This repository is a starter application, not the completed proposal.** Status checked against the application and `DEVLOG.md` on December 1, 2026.
+**This repository is an in-progress application, not the completed proposal.** Status checked against the application and `DEVLOG.md` on December 3, 2026.
 
-The current code provides standalone Angular feature routes and a basic application shell. The catalog has an in-memory search field, but its product store starts empty; the routines, trending, profile, and login views are placeholders. Shelf routes and an in-memory store exist, but there is no verified persistent shelf workflow. The profile route uses an auth guard, but authentication is not connected. Supabase service scaffolding exists, but no project is configured and the environment values are placeholders. The app has no verified live Vercel deployment or product dataset.
+The catalog has an in-memory search field, but its product store starts empty. The routines view now has an initial in-memory AM/PM builder with optional skincare and makeup slots, including Eyes & Brows and Lips after setting spray, custom product entry, diagnostics, and session-only saving. It is not connected to persistent storage. Trending and profile views remain placeholders; login is not connected. Shelf routes and an in-memory store exist, but there is no verified persistent shelf workflow. Supabase service scaffolding exists, but no project is configured and the environment values are placeholders. The app has no verified live Vercel deployment or product dataset.
 
-An initial pure INCI parser and focused parser tests have now been added. Parsing is not yet integrated with a product data pipeline or UI, and the compatibility engine and its tests are not implemented. The configured tests also include a root-component smoke test. See [DEVLOG.md](./DEVLOG.md) for recorded setup work and verification; do not treat planned or placeholder features as complete.
+An initial pure INCI parser and compatibility engine now have focused unit tests. The engine checks selected active combinations, AM SPF omissions, face-layer base mismatches, selected allergens, and opened-product PAO dates across all assigned routine slots, including eyes and lips. Warnings include source links and visible severity labels/icons. Raw INCI parsing is used for diagnostics; custom products and saved routines remain in memory, and user-selected profile settings are not yet integrated with a profile UI or database. The configured tests also include a root-component smoke test. See [DEVLOG.md](./DEVLOG.md) for recorded setup work and verification; do not treat planned or placeholder features as complete.
 
-## Approved project scope - not yet implemented
+## Approved project scope and remaining work
 
-The professor-approved requirements below are the target for upcoming implementation. The detailed implementation checklist is in [AGENTS.md](./AGENTS.md).
+The requirements below are the approved project scope. Initial routine, parsing, and compatibility functionality is implemented as described; catalog/profile integration, persistence, and other listed features remain planned. See the detailed checklist in [AGENTS.md](./AGENTS.md), and consult the application and [DEVLOG.md](./DEVLOG.md) before treating any item as complete.
 
 - **Catalog and digital shelf:** Populate a real product catalog; support searchable, URL-shareable catalog filters; allow users to save products and track opened dates, PAO shelf life, and notes.
-- **AM/PM routines:** Build a routine planner for skincare and makeup order, with sourced, understandable compatibility diagnostics.
-- **INCI parsing and compatibility:** An initial standalone parser now normalizes raw ingredient lists, infers water, silicone, oil, or unknown bases, and maps the approved active/allergen names. Product-data integration and the separate compatibility engine for ingredient, time-of-day, makeup-base, and user-exclusion rules remain planned. Unknown or incomplete data must remain unknown rather than trigger guessed base warnings.
-- **Evidence for warnings:** Each warning must provide a verifiable source label and URL. The rule engine and parser are to be independently testable TypeScript services.
+- **AM/PM routines:** An initial routine builder is implemented with optional slots, name-plus-product save validation, custom product entry, and session-only saving. Product persistence and richer routine management remain planned.
+- **INCI parsing and compatibility:** An initial standalone parser normalizes raw ingredient lists, infers water, silicone, oil, or unknown bases, and maps the approved active/allergen names. The initial compatibility engine covers ingredient, time-of-day, face-layer base, selected-allergen, and PAO checks with sourced, accessible warnings. Product-data/profile integration and broader verification remain planned. Unknown or incomplete data must remain unknown rather than trigger guessed base warnings.
+- **Evidence for warnings:** The initial engine emits sourced warnings and has focused unit tests. Broader rule verification and data integration remain planned.
 - **Allergy profile, trending, and accessibility:** Add user-selected sensitivity exclusions, a curated trending-products and ingredient guide, explicit text and icon indicators for warning severity, visible labeled product swatches, and the required non-dismissible `Not Medical Advice` notices.
 - **Optional ideas:** A compatible/sensitivity-aware alternative suggester and a printable/shareable routine summary are nice-to-have, not required implementation claims.
 
@@ -41,7 +41,7 @@ Product records are expected to retain the raw `ingredients_raw` and their `data
 ## Technology and architecture target
 
 - **Current baseline:** Angular 22 and TypeScript, standalone components, lazy-loaded feature routes, and Angular Signals in stores.
-- **Planned core logic:** `InciParserService` and `CompatibilityEngineService` under `src/app/core/services`, with typed product and warning models under `src/app/core/models`. Keep rule evaluation deterministic and separate from UI components.
+- **Implemented core logic:** `InciParserService` and `CompatibilityEngineService` under `src/app/core/services`, with typed product, routine, and warning models under `src/app/core/models`. Rule evaluation is deterministic and separate from UI components; broader verification and product-data integration remain planned.
 - **Planned persistence:** Supabase PostgreSQL for product data and user-owned shelf, routines, and profile data. Supabase is not connected to a project yet; local environment configuration contains placeholders only.
 - **Planned hosting:** Vercel with SPA rewrite handling. No live deployment is currently verified.
 - **Visuals and responsive design:** Component-scoped CSS and custom CSS/SVG product swatches are part of the target; visible text labels and descriptive accessible names are required.
