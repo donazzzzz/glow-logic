@@ -26,7 +26,7 @@
 - Hardened parenthetical annotation removal to handle labels attached without a space while preserving the explicit `bis(tripeptide-1)` INCI name. Verification at that stage: all 13 configured tests passed (12 parser tests and the application smoke test), and the production build passed.
 - A further review expanded regression tests to cover every explicitly listed silicone and carrier-oil name, all supported oil-esters, the specified water aliases, semicolon splitting, and silicone precedence in positions 2-3 and 4-5. Final verification: all 19 configured tests pass (18 parser tests and the application smoke test), the production build passes, Prettier checks pass for every changed source/doc file, and `git diff --check` is clean.
 
-## 2026-12-03
+## 2026-12-03 (previous session)
 
 - Read `AGENTS.md` and the available professor feedback. The specifically named `copilot_requirements_update.md` was not present in the repository or Downloads, so implementation was checked against the available `professor_feedback_copilot_requirements.md` and the detailed current task.
 - Added routine domain types and ordered metadata. Every skincare and makeup slot is optional; makeup now includes Eyes & Brows (order 8) and Lips (order 9) after Setting Spray (order 7).
@@ -43,6 +43,9 @@
 - Added the provided 234-product JSON file to `supabase/seed/products.json`, with a database migration for a catalog table and a repeatable, validated upsert importer. The importer supports dry-run validation and requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only when writing.
 - The local Supabase environment files still contain placeholders, so no remote database write was attempted. The source dataset has no INCI ingredient values; ingredient-derived tags will remain unavailable until ingredient data is supplied.
 - AI assistance: GitHub Copilot prepared the migration, import script, and documentation; the JSON record count, unique IDs, required fields, and empty ingredient-list status were checked before the importer was added.
+
+## 2026-12-03 (later session)
+
 - Added catalog search plus category and price-tier filters, synchronized to the `q`, `category`, and `tier` URL query parameters. Added store tests for case-insensitive search, combined filters, and invalid values, and component tests for restoring and updating URL state.
 - Added an optional product tier field to the product model to support filtering while keeping existing product fixtures compatible.
 - Clarified the current backend status: Supabase is not used by the running application. Catalog products remain in memory; the migration and seed importer are preparation only and have not been applied to a remote database. The local Supabase environment files still contain placeholders.
