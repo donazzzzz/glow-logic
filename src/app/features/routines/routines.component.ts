@@ -114,16 +114,14 @@ import {
         <fieldset>
           <legend>Makeup steps</legend>
           <p class="section-hint">
-            Eyes & Brows and Lips are optional finishing slots after setting
-            spray.
+            Eyes & Brows and Lips come before the optional final Setting Spray
+            step.
           </p>
           <div class="step-grid makeup-grid">
             @for (step of makeupSteps; track step.step) {
               <div
                 class="step-slot"
-                [class.final-slot]="
-                  step.step === 'eyes-brows' || step.step === 'lips'
-                "
+                [class.final-slot]="step.step === 'setting-spray'"
               >
                 <label class="step-label" [attr.for]="'step-' + step.step">
                   {{ step.label }} <span class="optional">(optional)</span>

@@ -7,9 +7,9 @@ export type MakeupStep =
   | "concealer"
   | "powder"
   | "blush-bronzer"
-  | "setting-spray"
   | "eyes-brows"
-  | "lips";
+  | "lips"
+  | "setting-spray";
 
 export type SkincareStep =
   "cleanser" | "toner" | "serum" | "eye-cream" | "moisturizer" | "spf";
@@ -85,20 +85,20 @@ export const MAKEUP_STEP_METADATA: readonly RoutineStepMetadata[] = [
     kind: "makeup",
   },
   {
-    step: "setting-spray",
-    label: "Setting Spray",
+    step: "eyes-brows",
+    label: "Eyes & Brows",
     order: 7,
     optional: true,
     kind: "makeup",
   },
+  { step: "lips", label: "Lips", order: 8, optional: true, kind: "makeup" },
   {
-    step: "eyes-brows",
-    label: "Eyes & Brows",
-    order: 8,
+    step: "setting-spray",
+    label: "Setting Spray",
+    order: 9,
     optional: true,
     kind: "makeup",
   },
-  { step: "lips", label: "Lips", order: 9, optional: true, kind: "makeup" },
 ];
 
 export const ROUTINE_STEP_METADATA: readonly RoutineStepMetadata[] = [

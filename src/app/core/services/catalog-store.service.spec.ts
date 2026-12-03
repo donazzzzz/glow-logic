@@ -1,0 +1,86 @@
+import { Product } from "../models/product.model";
+import { CatalogStoreService } from "./catalog-store.service";
+
+describe("CatalogStoreService", () => {
+  let store: CatalogStoreService;
+
+  const products: Product[] = [
+    {
+      id: "cream-a",
+      name: "Daily Moisturizer",
+      brand: "Glow Lab",
+      category: "skincare",
+      tier: "drugstore",
+      baseType: "water",
+      ingredientsRaw: null,
+      dataSource: "Test",
+      detectedActives: [],
+      detectedAllergens: [],
+      paoMonths: 12,
+    },
+    {
+      id: "cream-b",
+      name: "Night Cream",
+      brand: "Glow Lab",
+      category: "skincare",
+      tier: "high-end",
+      baseType: "oil",
+      ingredientsRaw: null,
+      dataSource: "Test",
+      detectedActives: [],
+      detectedAllergens: [],
+      paoMonths: 12,
+    },
+    {
+      id: "lip-a",
+      name: "Daily Lipstick",
+      brand: "Color House",
+      category: "makeup",
+      tier: "drugstore",
+      baseType: "unknown",
+      ingredientsRaw: null,
+      dataSource: "Test",
+      detectedActives: [],
+      detectedAllergens: [],
+      paoMonths: 24,
+    },
+  ];
+
+  beforeEach(() => {
+    store = new CatalogStoreService();
+    store.products.set(products);
+  });
+
+  it("searches product name, brand, and category without case sensitivity", () => {
+    store.setQuery("GLOW LAB");
+
+    expect(store.filteredProducts.map((product) => product.id)).toEqual([
+      "cream-a",
+      "cream-b",
+    ]);
+
+    store.setQuery("makeup");
+    expect(store.filteredProducts.map((product) => product.id)).toEqual([
+      "lip-a",
+    ]);
+  });
+
+  it("combines search, category, and price tier filters", () => {
+    store.setQuery("daily");
+    store.setCategory("skincare");
+    store.setTier("drugstore");
+
+    expect(store.filteredProducts.map((product) => product.id)).toEqual([
+      "cream-a",
+    ]);
+  });
+
+  it("ignores unsupported category and tier values", () => {
+    store.setCategory("invalid");
+    store.setTier("invalid");
+
+    expect(store.category()).toBe("all");
+    expect(store.tier()).toBe("all");
+    expect(store.filteredProducts).toHaveLength(3);
+  });
+});

@@ -323,6 +323,24 @@ describe("CompatibilityEngineService", () => {
     expect(orderWarning?.affectedProductIds).toEqual(["lip-1", "eye-1"]);
   });
 
+  it("accepts Eyes & Brows and Lips before Setting Spray", () => {
+    const warnings = engine.evaluate(
+      routine([
+        { step: "blush-bronzer", product: product("blush", "Blush", "") },
+        { step: "eyes-brows", product: product("eyes", "Mascara", "") },
+        { step: "lips", product: product("lips", "Lip color", "") },
+        {
+          step: "setting-spray",
+          product: product("spray", "Setting spray", ""),
+        },
+      ]),
+    );
+
+    expect(warnings.some((item) => item.id === "routine-step-order")).toBe(
+      false,
+    );
+  });
+
   it("uses the user's selected allergen categories", () => {
     const lip = product("lip-1", "Lip Balm", "Squalane, Tocopherol, Lanolin");
     const warnings = engine.evaluate(

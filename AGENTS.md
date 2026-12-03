@@ -40,7 +40,7 @@ The requirements below are approved project scope and an implementation checklis
 
 ### Routine builder
 
-- Keep every skincare and makeup slot optional (`product: Product | null`). The makeup routine ends with optional Eyes & Brows (order 8) and Lips (order 9) after Setting Spray (order 7).
+- Keep every skincare and makeup slot optional (`product: Product | null`). Makeup steps are ordered Skin Prep (1), Primer (2), Foundation (3), Concealer (4), Powder (5), Blush / Bronzer (6), Eyes & Brows (7), Lips (8), and Setting Spray (9).
 - Enable saving only when the routine name is non-empty and at least one slot is assigned.
 
 ### Compatibility engine and evidence

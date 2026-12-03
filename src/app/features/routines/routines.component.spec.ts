@@ -57,7 +57,7 @@ describe("RoutinesComponent", () => {
     );
   });
 
-  it("renders Eyes & Brows and Lips as accessible optional final slots", () => {
+  it("renders Eyes & Brows and Lips as accessible optional slots", () => {
     const fixture = TestBed.createComponent(RoutinesComponent);
     fixture.detectChanges();
 
@@ -84,15 +84,18 @@ describe("RoutinesComponent", () => {
     ).toBe("Lips product (optional)");
   });
 
-  it("places the optional final makeup slots after setting spray", () => {
+  it("places Eyes & Brows and Lips before the final Setting Spray step", () => {
     const component =
       TestBed.createComponent(RoutinesComponent).componentInstance;
-    const makeupSteps = component.makeupSteps.map(({ step }) => step);
+    const makeupSteps = component.makeupSteps.map(({ step, order }) => ({
+      step,
+      order,
+    }));
 
     expect(makeupSteps.slice(-3)).toEqual([
-      "setting-spray",
-      "eyes-brows",
-      "lips",
+      { step: "eyes-brows", order: 7 },
+      { step: "lips", order: 8 },
+      { step: "setting-spray", order: 9 },
     ]);
   });
 

@@ -151,9 +151,9 @@ export class CompatibilityEngineService {
       "concealer",
       "powder",
       "blush-bronzer",
-      "setting-spray",
       "eyes-brows",
       "lips",
+      "setting-spray",
     ]) {
       rank.set(step, order++);
     }

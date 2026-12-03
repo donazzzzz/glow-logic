@@ -1,4 +1,5 @@
 export type BaseType = "water" | "silicone" | "oil" | "unknown";
+export type ProductTier = "drugstore" | "high-end" | "pharmacy";
 
 export type ActiveFamily =
   | "retinoid"
@@ -17,6 +18,7 @@ export interface Product {
   name: string;
   brand: string;
   category: string;
+  tier?: ProductTier;
   baseType: BaseType;
   ingredientsRaw: string | null;
   dataSource: string;
