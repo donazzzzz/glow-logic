@@ -40,13 +40,14 @@
 - Updated the makeup presentation order per user request: Eyes & Brows (order 8) and Lips (order 9) now precede Setting Spray (order 7), which is displayed last. Updated the routine-order engine, accessible UI hint, README/checklist, and tests for the revised order.
 - Renumbered the reordered makeup steps consecutively as requested: Eyes & Brows 7, Lips 8, and Setting Spray 9. The displayed step sequence stays unchanged.
 - Simplified the README to focus on the app's goal, concise implementation status, data-source plan, safety, and development commands; the detailed approved checklist remains in `AGENTS.md`.
-- Added the provided 234-product JSON file to `supabase/seed/products.json`, with a database migration for a catalog table and a repeatable, validated upsert importer. The importer supports dry-run validation and requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only when writing.
-- The local Supabase environment files still contain placeholders, so no remote database write was attempted. The source dataset has no INCI ingredient values; ingredient-derived tags will remain unavailable until ingredient data is supplied.
+- Added the provided 234-product JSON file to `supabase/seed/products.json`, plus a proposed catalog-table migration and a repeatable upsert importer. The importer supports dry-run validation and requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` only when writing.
+- The seed importer dry run validated all 234 records. The migration was not applied, no database was populated, and the app catalog was not connected to Supabase. Local Supabase settings remain placeholders. The source dataset has no INCI ingredient values, so it cannot provide ingredient-derived tags.
 - AI assistance: GitHub Copilot prepared the migration, import script, and documentation; the JSON record count, unique IDs, required fields, and empty ingredient-list status were checked before the importer was added.
 
 ## 2026-12-03 (later session)
 
 - Added catalog search plus category and price-tier filters, synchronized to the `q`, `category`, and `tier` URL query parameters. Added store tests for case-insensitive search, combined filters, and invalid values, and component tests for restoring and updating URL state.
 - Added an optional product tier field to the product model to support filtering while keeping existing product fixtures compatible.
-- Clarified the current backend status: Supabase is not used by the running application. Catalog products remain in memory; the migration and seed importer are preparation only and have not been applied to a remote database. The local Supabase environment files still contain placeholders.
+- Catalog search and category/price-tier filters are URL-bound; product data remains in the in-memory catalog store. Supabase is not used by the running application, and there were no database writes in this session.
+- Split the December 3 log into earlier-session and current-session work so the routine/seed preparation is distinct from the catalog-filter implementation and its verification.
 - Verification after these changes: all 43 Angular tests pass, the production build passes, catalog files pass Prettier, and `git diff --check` is clean.
