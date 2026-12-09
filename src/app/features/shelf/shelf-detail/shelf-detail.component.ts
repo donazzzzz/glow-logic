@@ -13,6 +13,7 @@ import { AsyncStateComponent } from '../../../shared/async-state/async-state.com
       <p>{{ item.product.brand }} · {{ item.product.category }}</p>
       <p>{{ item.notes || 'No notes yet.' }}</p>
       <a [routerLink]="['/shelf', id, 'edit']">Edit item</a>
+      <button type="button" (click)="removeItem(item)">Remove from shelf</button>
     } @else {
       <glow-async-state emptyMessage="Shelf item not found." />
     }
@@ -21,4 +22,8 @@ import { AsyncStateComponent } from '../../../shared/async-state/async-state.com
 export class ShelfDetailComponent {
   @Input() id = '';
   readonly store = inject(ShelfStoreService);
+
+  removeItem(item: { id: string }): void {
+    this.store.removeItem(item.id);
+  }
 }

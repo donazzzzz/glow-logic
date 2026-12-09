@@ -40,7 +40,21 @@ nav a.active {
 main {
   width: min(100% - 2rem, 72rem);
   margin: 2.5rem auto;
+  min-height: 55vh;
 }
+
+footer {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.25rem clamp(1rem, 5vw, 4rem);
+  border-top: 1px solid #dfe5df;
+  background: #eef4f0;
+  color: #53615c;
+  font-size: 0.875rem;
+}
+
+footer p { margin: 0; }
+footer a { color: #17664f; }
 
 @media (max-width: 640px) {
   .topbar {

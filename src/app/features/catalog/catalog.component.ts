@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
+import { ShelfStoreService } from "../../core/services/shelf-store.service";
 
 @Component({
   selector: "glow-catalog",
@@ -51,10 +52,19 @@ import { ProductCardComponent } from "../../shared/product-card/product-card.com
         </div>
       </div>
       <p aria-live="polite">{{ store.filteredProducts.length }} products</p>
-      @if (store.filteredProducts.length) {
+      @if (store.loading()) {
+        <glow-async-state emptyMessage="Loading products..." />
+      } @else if (store.loadError()) {
+        <glow-async-state [emptyMessage]="store.loadError()" />
+      } @else if (store.filteredProducts.length) {
         <div class="product-grid">
           @for (product of store.filteredProducts; track product.id) {
-            <glow-product-card [product]="product" />
+            <div>
+              <glow-product-card [product]="product" />
+              <button type="button" (click)="toggleShelf(product)">
+                {{ shelf.hasProduct(product.id) ? "Remove from shelf" : "Add to shelf" }}
+              </button>
+            </div>
           }
         </div>
       } @else {
@@ -103,6 +113,7 @@ export class CatalogComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  readonly shelf = inject(ShelfStoreService);
 
   ngOnInit(): void {
     this.route.queryParamMap
@@ -127,6 +138,14 @@ export class CatalogComponent implements OnInit {
   updateTier(tier: string): void {
     this.store.setTier(tier);
     this.updateUrl();
+  }
+
+  toggleShelf(product: Parameters<ShelfStoreService["addProduct"]>[0]): void {
+    if (this.shelf.hasProduct(product.id)) {
+      this.shelf.removeProduct(product.id);
+    } else {
+      this.shelf.addProduct(product);
+    }
   }
 
   private updateUrl(): void {

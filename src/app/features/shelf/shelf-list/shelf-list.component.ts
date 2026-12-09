@@ -13,7 +13,10 @@ import { AsyncStateComponent } from '../../../shared/async-state/async-state.com
       @if (store.items().length) {
         <ul>
           @for (item of store.items(); track item.id) {
-            <li><a [routerLink]="['/shelf', item.id]">{{ item.product.name }}</a></li>
+            <li>
+              <a [routerLink]="['/shelf', item.id]">{{ item.product.name }}</a>
+              <button type="button" (click)="store.removeItem(item.id)">Remove</button>
+            </li>
           }
         </ul>
       } @else {

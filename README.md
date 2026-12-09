@@ -4,11 +4,13 @@ GlowLogic is a skincare and makeup companion designed to help people organize th
 
 ## Project status
 
-The Angular application currently includes an initial INCI parser, a sourced compatibility engine, a catalog with URL-bound search/category/price-tier filters, and an optional-step routine builder with Eyes & Brows (7), Lips (8), and Setting Spray (9) at the end of makeup routines. Catalog products, custom products, and saved routines are currently kept in memory. **The application does not use Supabase at runtime yet.** The 234-record product dataset and a Supabase migration/import script are prepared, but the app is not connected and no remote database has been populated. Profile, authentication, and persistent storage are still in progress.
+The Angular application currently includes an initial INCI parser, a sourced compatibility engine, a catalog with URL-bound search/category/price-tier filters, profile allergen exclusions, a global medical-disclaimer/footer, catalog spotlight products on Trending, and an optional-step routine builder with Eyes & Brows (7), Lips (8), and Setting Spray (9) at the end of makeup routines. The catalog loads the 234-record supplied seed dataset at runtime. Catalog products, custom products, saved routines, and shelf items are currently kept in memory. **The application does not use Supabase at runtime yet.** A Supabase migration/import script is prepared, but the app is not connected and no remote database has been populated. Profile and persistent storage are still in progress.
 
 Catalog filters use the `q`, `category`, and `tier` query parameters, so a filtered catalog can be bookmarked or shared.
 
 See [AGENTS.md](./AGENTS.md) for approved requirements and [DEVLOG.md](./DEVLOG.md) for implementation decisions and verification notes.
+
+The December 14 checkpoint is deployed at [GlowLogic on Vercel](https://glow-logic.vercel.app). It currently uses demo authentication and in-memory catalog/shelf state. The Vercel project is connected to the `donazzzzz/glow-logic` GitHub repository for automatic deployments.
 
 ## Data sources
 
