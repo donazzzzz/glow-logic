@@ -59,6 +59,7 @@
 - Added runtime catalog hydration from `supabase/seed/products.json` through a browser asset configured in `angular.json`. The catalog store now derives parser tags when INCI data is present and exposes loading/error states.
 - Deployed the working skeleton to Vercel at https://glow-logic.vercel.app. Verified the live `/assets/seed/products.json` endpoint serves all 234 records.
 - Connected the Vercel project to the `donazzzzz/glow-logic` GitHub repository. The Vercel GitHub App is installed and has repository access, enabling automatic deployments.
+- Fixed the Vercel production build by changing `SupabaseService` from the ignored local `environment.ts` import to the tracked `environment.development.ts` placeholder. This prevents GitHub clones from missing the module while keeping real credentials out of source control.
 - Added profile allergen exclusion controls backed by `SessionService`, plus a persistent global footer with the `Not Medical Advice` disclaimer and ODbL/Makeup API attribution.
 - Replaced the trending placeholder with a deterministic skincare catalog spotlight; it does not invent popularity rankings or metrics.
 - Verification: all 48 Angular tests pass, the production build succeeds, and `git diff --check` is clean.
