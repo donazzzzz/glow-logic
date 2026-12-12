@@ -1,0 +1,49 @@
+import { TestBed } from '@angular/core/testing';
+import { Product } from '../../core/models/product.model';
+import { ProductCardComponent } from './product-card.component';
+
+const product: Product = {
+  id: 'product-1',
+  name: 'Test Product',
+  brand: 'Test Brand',
+  category: 'skincare',
+  baseType: 'unknown',
+  ingredientsRaw: null,
+  dataSource: 'Test',
+  detectedActives: [],
+  detectedAllergens: [],
+};
+
+describe('ProductCardComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ProductCardComponent],
+    }).compileComponents();
+  });
+
+  it('shows a status when ingredient data is missing or blank', () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentInstance.product = product;
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent)
+      .toContain('INCI data unavailable');
+
+    fixture.componentInstance.product = { ...product, ingredientsRaw: '   ' };
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="status"]')?.textContent)
+      .toContain('ingredient checks limited');
+  });
+
+  it('omits the status when ingredient data is present', () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentInstance.product = {
+      ...product,
+      ingredientsRaw: 'Aqua, Glycerin, Propanediol',
+    };
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+  });
+});

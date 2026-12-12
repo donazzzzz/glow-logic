@@ -64,3 +64,9 @@
 - Replaced the trending placeholder with a deterministic skincare catalog spotlight; it does not invent popularity rankings or metrics.
 - Verification: all 48 Angular tests pass, the production build succeeds, and `git diff --check` is clean.
 - AI assistance: GitHub Copilot implemented demo login, shelf behavior, runtime seed loading, deployment setup, and verification. No Supabase credentials or remote authentication/persistence were added.
+
+## 2026-12-12
+
+- Added an accessible product-card status when INCI data is missing or blank, clarifying that ingredient checks are limited. Added focused component tests for missing, whitespace-only, and present ingredient data.
+- Verification: all 50 Angular tests pass, including the 2 product-card tests; the production build passes.
+- AI assistance: GitHub Copilot implemented the status and component tests.
