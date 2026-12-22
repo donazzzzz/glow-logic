@@ -77,6 +77,7 @@ describe("CatalogStoreService", () => {
 
   it("ignores unsupported category and tier values", () => {
     store.setCategory("invalid");
+    store.setTier("pharmacy");
     store.setTier("invalid");
 
     expect(store.category()).toBe("all");

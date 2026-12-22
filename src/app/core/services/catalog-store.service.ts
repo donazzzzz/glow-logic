@@ -7,14 +7,14 @@ interface SeedProduct {
   brand: string;
   name: string;
   category: string;
-  tier?: "drugstore" | "high-end" | "pharmacy";
+  tier?: "drugstore" | "high-end";
   paoMonths?: number | null;
   ingredientsRaw?: string | null;
   dataSource?: string;
 }
 
 export type CatalogCategory = "all" | "skincare" | "makeup";
-export type CatalogTier = "all" | "drugstore" | "high-end" | "pharmacy";
+export type CatalogTier = "all" | "drugstore" | "high-end";
 
 @Injectable({ providedIn: "root" })
 export class CatalogStoreService {
@@ -84,7 +84,7 @@ export class CatalogStoreService {
 
   setTier(tier: string | null): void {
     this.tier.set(
-      tier === "drugstore" || tier === "high-end" || tier === "pharmacy"
+      tier === "drugstore" || tier === "high-end"
         ? tier
         : "all",
     );

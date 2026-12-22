@@ -1,5 +1,5 @@
 export type BaseType = "water" | "silicone" | "oil" | "unknown";
-export type ProductTier = "drugstore" | "high-end" | "pharmacy";
+export type ProductTier = "drugstore" | "high-end";
 
 export type ActiveFamily =
   | "retinoid"

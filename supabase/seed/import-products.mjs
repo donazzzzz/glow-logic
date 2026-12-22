@@ -45,7 +45,7 @@ function validateProducts(value) {
     if (!['skincare', 'makeup'].includes(product.category)) {
       throw new Error(`Product at row ${row} has an unsupported category.`);
     }
-    if (!['drugstore', 'high-end', 'pharmacy'].includes(product.tier)) {
+    if (!['drugstore', 'high-end'].includes(product.tier)) {
       throw new Error(`Product at row ${row} has an unsupported tier.`);
     }
     if (

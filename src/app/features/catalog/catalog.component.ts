@@ -47,7 +47,6 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
             <option value="all">All price tiers</option>
             <option value="drugstore">Drugstore</option>
             <option value="high-end">High-end</option>
-            <option value="pharmacy">Pharmacy</option>
           </select>
         </div>
       </div>
