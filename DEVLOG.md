@@ -86,4 +86,12 @@
 - Reclassified the Tretinoin product from the unused `pharmacy` tier to the existing `drugstore` tier as the lower-price category, then removed `pharmacy` from the catalog tier options and importer validation.
 - Updated the README to distinguish the initial automated OBF coverage from the current hand-edited total. Added a local, gitignored `TODO.md` covering remaining ingredient work, authentication/persistence, homepage and visual polish, the routines-script reminder, and final verification.
 - The app still uses demo login and in-memory routine/shelf state; real authentication and persistence were not implemented in this slice.
-- Verification: the seed importer dry run validates all 234 current records; README, DEVLOG, and TODO formatting checks and `git diff --check` pass. No database writes were made.
+- Verification: all 52 Angular tests pass; the production build passes; Prettier and `git diff --check` pass. The seed importer dry run validates all 234 current records. No database writes were made.
+
+## 2026-12-23
+
+- Removed Skin Prep from makeup routines, split Blush and Bronzer into separate steps, renamed the existing `bronzer-highlighter` seed tag to `bronzer`, and filtered each routine dropdown by the product's `routineStep`. Updated compatibility ordering, focused dropdown coverage, and the approved step order.
+- Created the Home dashboard at `/` with live catalog, shelf, routine, and ingredient-coverage metrics, recent shelf/routine states, and links into the app. Reworked the shared navigation/footer and global typography, color tokens, focus styling, and responsive layout.
+- Used the user-provided makeup-swatches photo as the homepage hero image, stored locally at `public/images/homepage-makeup.webp` and verified in the browser.
+- Removed the Setting Spray-only dotted border, background, and padding so it matches the other routine steps.
+- Verification: all 53 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
