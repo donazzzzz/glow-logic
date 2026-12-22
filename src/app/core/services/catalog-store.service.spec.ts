@@ -84,4 +84,27 @@ describe("CatalogStoreService", () => {
     expect(store.tier()).toBe("all");
     expect(store.filteredProducts).toHaveLength(3);
   });
+
+  it("preserves routineStep values when hydrating products from the seed", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => [
+        {
+          id: "bronzer",
+          name: "Bronzer",
+          brand: "Test Brand",
+          category: "makeup",
+          routineStep: "bronzer",
+          ingredientsRaw: "",
+          dataSource: "Test",
+        },
+      ],
+    } as Response);
+    const seededStore = new CatalogStoreService();
+
+    await seededStore.loadSeedProducts();
+
+    expect(seededStore.products()[0].routineStep).toBe("bronzer");
+    fetchSpy.mockRestore();
+  });
 });

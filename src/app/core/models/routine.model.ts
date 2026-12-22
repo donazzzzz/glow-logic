@@ -1,12 +1,12 @@
 import { Product } from "./product.model";
 
 export type MakeupStep =
-  | "skin-prep"
   | "primer"
   | "foundation"
   | "concealer"
   | "powder"
-  | "blush-bronzer"
+  | "blush"
+  | "bronzer"
   | "eyes-brows"
   | "lips"
   | "setting-spray";
@@ -54,32 +54,32 @@ export const SKINCARE_STEP_METADATA: readonly RoutineStepMetadata[] = [
 ];
 
 export const MAKEUP_STEP_METADATA: readonly RoutineStepMetadata[] = [
-  {
-    step: "skin-prep",
-    label: "Skin Prep",
-    order: 1,
-    optional: true,
-    kind: "makeup",
-  },
-  { step: "primer", label: "Primer", order: 2, optional: true, kind: "makeup" },
+  { step: "primer", label: "Primer", order: 1, optional: true, kind: "makeup" },
   {
     step: "foundation",
     label: "Foundation",
-    order: 3,
+    order: 2,
     optional: true,
     kind: "makeup",
   },
   {
     step: "concealer",
     label: "Concealer",
-    order: 4,
+    order: 3,
     optional: true,
     kind: "makeup",
   },
-  { step: "powder", label: "Powder", order: 5, optional: true, kind: "makeup" },
+  { step: "powder", label: "Powder", order: 4, optional: true, kind: "makeup" },
   {
-    step: "blush-bronzer",
-    label: "Blush / Bronzer",
+    step: "blush",
+    label: "Blush",
+    order: 5,
+    optional: true,
+    kind: "makeup",
+  },
+  {
+    step: "bronzer",
+    label: "Bronzer",
     order: 6,
     optional: true,
     kind: "makeup",

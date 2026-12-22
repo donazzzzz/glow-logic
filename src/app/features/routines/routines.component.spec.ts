@@ -18,6 +18,7 @@ describe("RoutinesComponent", () => {
       name: "Daily Moisturizer",
       brand: "Test Brand",
       category: "skincare",
+      routineStep: "moisturizer",
       baseType: "water",
       ingredientsRaw: "Aqua, Glycerin, Propanediol",
       dataSource: "Test fixture",
@@ -97,6 +98,43 @@ describe("RoutinesComponent", () => {
       { step: "lips", order: 8 },
       { step: "setting-spray", order: 9 },
     ]);
+  });
+
+  it("filters product options by routineStep and separates blush and bronzer", () => {
+    const fixture = TestBed.createComponent(RoutinesComponent);
+    catalog.products.set([
+      { ...makeProduct(), id: "moisturizer", routineStep: "moisturizer" },
+      {
+        ...makeProduct(),
+        id: "blush-product",
+        name: "Blush",
+        category: "makeup",
+        routineStep: "blush",
+      },
+      {
+        ...makeProduct(),
+        id: "bronzer-product",
+        name: "Bronzer",
+        category: "makeup",
+        routineStep: "bronzer",
+      },
+      { ...makeProduct(), id: "lip-product", routineStep: "lips" },
+    ]);
+    fixture.detectChanges();
+
+    const optionValues = (step: string) =>
+      Array.from(
+        (
+          fixture.nativeElement.querySelector(
+            `#step-${step}`,
+          ) as HTMLSelectElement
+        ).options,
+      ).map((option) => option.value);
+
+    expect(fixture.nativeElement.querySelector("#step-skin-prep")).toBeNull();
+    expect(optionValues("blush")).toEqual(["", "blush-product"]);
+    expect(optionValues("bronzer")).toEqual(["", "bronzer-product"]);
+    expect(optionValues("moisturizer")).toEqual(["", "moisturizer"]);
   });
 
   it("allows saving a custom product in a slot when the catalog is empty", () => {

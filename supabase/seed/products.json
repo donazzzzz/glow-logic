@@ -2070,7 +2070,7 @@
     "name": "Melted Sun Cream Bronzer",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2082,7 +2082,7 @@
     "name": "Baby Got Bronze Cream Bronzer Stick",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2094,7 +2094,7 @@
     "name": "Drop of Sunshine Bronzing Drops",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2106,7 +2106,7 @@
     "name": "Wonder Stick Dual-Ended Cream Contour",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2118,7 +2118,7 @@
     "name": "Buttermelt Glaze Highlighter Stix",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2130,7 +2130,7 @@
     "name": "Murumuru Butter Bronzer",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 24,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2142,7 +2142,7 @@
     "name": "Halo Glow Silky Powder Highlighter",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2154,7 +2154,7 @@
     "name": "Pocket Bronze",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2166,7 +2166,7 @@
     "name": "SoftSculpt Transforming Skin Enhancer",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2178,7 +2178,7 @@
     "name": "Face Trace Cream Contour Stick",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2190,7 +2190,7 @@
     "name": "Hoola Matte Bronzer",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2202,7 +2202,7 @@
     "name": "Baume Essentiel Multi-Use Glow Stick",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 18,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2214,7 +2214,7 @@
     "name": "Soft Touch Bronzer",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2226,7 +2226,7 @@
     "name": "Sun Glow Matt Bronzing Powder",
     "category": "makeup",
     "tier": "drugstore",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 18,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
@@ -2238,7 +2238,7 @@
     "name": "Backstage Glow Face Palette",
     "category": "makeup",
     "tier": "high-end",
-    "routineStep": "bronzer-highlighter",
+    "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "",
     "dataSource": "Makeup API / Open Beauty Facts (ODbL)"

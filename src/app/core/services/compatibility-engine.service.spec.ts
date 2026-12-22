@@ -326,7 +326,7 @@ describe("CompatibilityEngineService", () => {
   it("accepts Eyes & Brows and Lips before Setting Spray", () => {
     const warnings = engine.evaluate(
       routine([
-        { step: "blush-bronzer", product: product("blush", "Blush", "") },
+        { step: "blush", product: product("blush", "Blush", "") },
         { step: "eyes-brows", product: product("eyes", "Mascara", "") },
         { step: "lips", product: product("lips", "Lip color", "") },
         {

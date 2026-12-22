@@ -18,6 +18,7 @@ export interface Product {
   name: string;
   brand: string;
   category: string;
+  routineStep?: string;
   tier?: ProductTier;
   baseType: BaseType;
   ingredientsRaw: string | null;

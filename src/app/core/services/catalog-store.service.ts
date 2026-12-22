@@ -7,6 +7,7 @@ interface SeedProduct {
   brand: string;
   name: string;
   category: string;
+  routineStep?: string;
   tier?: "drugstore" | "high-end";
   paoMonths?: number | null;
   ingredientsRaw?: string | null;
@@ -55,6 +56,7 @@ export class CatalogStoreService {
             name: item.name,
             brand: item.brand,
             category: item.category,
+            routineStep: item.routineStep,
             tier: item.tier,
             baseType: parsed.baseType,
             ingredientsRaw,
@@ -83,11 +85,7 @@ export class CatalogStoreService {
   }
 
   setTier(tier: string | null): void {
-    this.tier.set(
-      tier === "drugstore" || tier === "high-end"
-        ? tier
-        : "all",
-    );
+    this.tier.set(tier === "drugstore" || tier === "high-end" ? tier : "all");
   }
 
   get filteredProducts(): Product[] {

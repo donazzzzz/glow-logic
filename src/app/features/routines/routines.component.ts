@@ -75,7 +75,10 @@ import {
                   (change)="setSlotProduct(step.step, $event)"
                 >
                   <option value="">Unassigned</option>
-                  @for (product of catalog.products(); track product.id) {
+                  @for (
+                    product of productsForStep(step.step);
+                    track product.id
+                  ) {
                     <option [value]="product.id">
                       {{ product.name }} · {{ product.brand }}
                     </option>
@@ -119,10 +122,7 @@ import {
           </p>
           <div class="step-grid makeup-grid">
             @for (step of makeupSteps; track step.step) {
-              <div
-                class="step-slot"
-                [class.final-slot]="step.step === 'setting-spray'"
-              >
+              <div class="step-slot">
                 <label class="step-label" [attr.for]="'step-' + step.step">
                   {{ step.label }} <span class="optional">(optional)</span>
                 </label>
@@ -133,7 +133,10 @@ import {
                   (change)="setSlotProduct(step.step, $event)"
                 >
                   <option value="">Unassigned</option>
-                  @for (product of catalog.products(); track product.id) {
+                  @for (
+                    product of productsForStep(step.step);
+                    track product.id
+                  ) {
                     <option [value]="product.id">
                       {{ product.name }} · {{ product.brand }}
                     </option>
@@ -338,12 +341,6 @@ import {
         outline: 3px solid #1c6b53;
         outline-offset: 2px;
       }
-      .final-slot {
-        padding: 0.75rem;
-        border: 1px dashed #7b8b83;
-        border-radius: 0.5rem;
-        background: #f5f8f6;
-      }
       .custom-entry {
         display: grid;
         gap: 0.65rem;
@@ -477,6 +474,12 @@ export class RoutinesComponent {
     ),
   );
 
+  productsForStep(step: RoutineStep): Product[] {
+    return this.catalog
+      .products()
+      .filter((product) => product.routineStep === step);
+  }
+
   selectedProductId(step: RoutineStep): string {
     return this.slots().find((slot) => slot.step === step)?.product?.id ?? "";
   }
@@ -534,6 +537,7 @@ export class RoutinesComponent {
       name: draft.name.trim(),
       brand: "Custom",
       category: step,
+      routineStep: step,
       baseType: parsed.baseType,
       ingredientsRaw,
       dataSource: "User-entered (unverified)",
