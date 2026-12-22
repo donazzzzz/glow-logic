@@ -1,6 +1,15 @@
 <header class="topbar">
-  <a class="brand" routerLink="/catalog">GlowLogic</a>
+  <a class="brand" routerLink="/" aria-label="GlowLogic home">
+    <span class="brand-mark" aria-hidden="true">g</span>
+    <span>GlowLogic</span>
+  </a>
   <nav aria-label="Main navigation">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Home</a
+    >
     <a routerLink="/catalog" routerLinkActive="active">Catalog</a>
     <a routerLink="/shelf" routerLinkActive="active">My shelf</a>
     <a routerLink="/routines" routerLinkActive="active">Routines</a>
@@ -11,10 +20,30 @@
 <main>
   <router-outlet />
 </main>
-<footer>
-  <p><strong>Not Medical Advice:</strong> GlowLogic provides informational guidance and does not replace a dermatologist or medical professional.</p>
-  <p>
-    Product data: <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a> (ODbL) and
-    <a href="http://makeup-api.herokuapp.com" target="_blank" rel="noopener noreferrer">Makeup API</a>.
-  </p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="medical-note">
+      <strong>Not Medical Advice</strong>
+      <span
+        >GlowLogic offers informational guidance and does not replace advice
+        from a qualified professional.</span
+      >
+    </p>
+    <p class="data-note">
+      Product data:
+      <a
+        href="https://world.openbeautyfacts.org"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Open Beauty Facts</a
+      >
+      (Open Database License) and
+      <a
+        href="http://makeup-api.herokuapp.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Makeup API</a
+      >.
+    </p>
+  </div>
 </footer>

@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component } from "@angular/core";
+import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 
 @Component({
-  selector: 'glow-root',
+  selector: "glow-root",
   standalone: true,
-  imports: [RouterLink, RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  templateUrl: "./app.html",
+  styleUrl: "./app.css",
 })
 export class AppComponent {}
