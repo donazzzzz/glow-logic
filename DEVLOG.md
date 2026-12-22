@@ -70,3 +70,19 @@
 - Added an accessible product-card status when INCI data is missing or blank, clarifying that ingredient checks are limited. Added focused component tests for missing, whitespace-only, and present ingredient data.
 - Verification: all 50 Angular tests pass, including the 2 product-card tests; the production build passes.
 - AI assistance: GitHub Copilot implemented the status and component tests.
+
+## 2026-12-19
+
+- Reviewed the suggested Open Beauty Facts fetch script. Its hard-coded `public/data` path did not match the app's `supabase/seed/products.json` runtime data, and brand-substring matching could attach a different product's formula.
+- Added `npm run enrich:inci` with sequential full-name and simplified-name API queries, conservative brand and product-name matching, dry-run, limit, and targeted-product options, preservation of existing ingredient values, source attribution, and atomic JSON writes. A narrowly verified fallback accepts an exact brand-plus-product title when OBF's separate brand field is misspelled; product rows listing multiple numeric variants are skipped.
+- Retrieved ingredient lists for 21 of 234 products from Open Beauty Facts; 213 remained blank because no confident ingredient-bearing match was available. Broadened searches to try simplified product names, added the verified exact rose-hip oil listing, and rejected an SPF 50 candidate for the catalog's combined SPF 40 / 50 product. No formulas were guessed.
+- Verification: all 50 Angular tests passed, the production build passed, and the OBF seed importer dry run validated all 234 records. No database writes were made.
+- AI assistance: Gemini supplied the initial fetcher for review; GitHub Copilot tested and adapted it against the actual data path, API responses, and project field conventions.
+
+## 2026-12-22
+
+- Reviewed the later hand-edited runtime seed: 68 of 234 products now have ingredient text, and 166 remain blank. The 47 additions beyond the automated OBF set include manually researched entries; several lists are marked partial, version-specific, conflicting, or not normalized. Ingredient population remains a small, unfinished project task.
+- Checked product naming for duplicate IDs, duplicate normalized names, and close same-brand matches. No duplicate names were found; reviewed the distinct Dr. Althea mist/cream and e.l.f. primer variants. Flagged the Tretinoin entry because its title covers two strengths while the listed INCI is for 0.05% only, and noted version/normalization caveats on other products. The root JSON copy differs from the runtime seed and was not overwritten.
+- Updated the README to distinguish the initial automated OBF coverage from the current hand-edited total. Added a local, gitignored `TODO.md` covering remaining ingredient work, authentication/persistence, homepage and visual polish, the routines-script reminder, and final verification.
+- The app still uses demo login and in-memory routine/shelf state; real authentication and persistence were not implemented in this slice.
+- Verification: the seed importer dry run validates all 234 current records; README, DEVLOG, and TODO formatting checks and `git diff --check` pass. No database writes were made.

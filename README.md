@@ -14,7 +14,13 @@ The December 14 checkpoint is deployed at [GlowLogic on Vercel](https://glow-log
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL) and the [Makeup API](http://makeup-api.herokuapp.com). EU CosIng is the planned reference for checking INCI names and synonyms. The supplied records currently have empty INCI ingredient lists, so no ingredient-based tags can be derived from them.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL) and the [Makeup API](http://makeup-api.herokuapp.com). EU CosIng is the planned reference for checking INCI names and synonyms. The automated Open Beauty Facts pass retrieved ingredient lists for 21 of 234 catalog entries. Hand edits have since brought the runtime seed to 68 populated entries, leaving 166 blank. This is a small, incomplete part of ingredient population, not full catalog coverage; several populated lists are marked partial, version-specific, conflicting, or not normalized. Entries without a confident product-specific list remain blank rather than receiving guessed formulas.
+
+### Adding Open Beauty Facts ingredient lists
+
+Preview matches without changing the seed with `npm run enrich:inci -- --dry-run --limit=10`. Target a product with `npm run enrich:inci -- --dry-run --only="brand product name"`. Run `npm run enrich:inci` to check all currently blank entries in `supabase/seed/products.json`. The script tries a full and simplified name query, but still requires a strong brand and product-name match; names listing multiple numeric variants are skipped. It makes requests sequentially, records `Open Beauty Facts (ODbL)` as the source, only fills blank ingredient fields, and leaves missing or ambiguous matches unchanged. It can also be given a JSON file path after the command.
+
+The app loads the seed file at runtime, so newly enriched records are available to the INCI parser without a database import.
 
 ### Importing the product dataset into Supabase
 

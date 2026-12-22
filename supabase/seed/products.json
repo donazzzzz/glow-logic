@@ -8,7 +8,7 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Hexylene Glycol, Glycerin, Poloxamer 184, Disodium Cocoamphodiacetate, Disodium EDTA, Myrtrimonium Bromide",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -20,8 +20,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Pelargonium Graveolens Flower Oil, Rosa Damascena Flower Oil, Ethylhexylglycerin, Limonene, Linalool",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Sephora UK and Chemist Warehouse lists. Centella is in the product name but not in either list; YesStyle says 11 ingredients. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-003",
@@ -32,8 +32,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, PEG-40 Hydrogenated Castor Oil, Glycine, Vitis Vinifera Seed Oil, Panthenol, Pantolactone, Glycerin, Sorbitol, Polyquaternium-10, Trisodium EDTA, Phenoxyethanol, Cetrimonium Chloride, BHT",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Skinsort plus Nivea UK. Brand marketing names an amino acid complex and licorice extract that are not in the list shown. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-004",
@@ -44,8 +44,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Cocos Nucifera (Coconut) Oil",
+    "dataSource": "Single-ingredient product (INCI name)"
   },
   {
     "id": "skincare-005",
@@ -56,7 +56,7 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, PEG-6 Caprylic/Capric Glycerides, Fructooligosaccharides, Mannitol, Xylitol, Rhamnose, Cucumis Sativus (Cucumber) Fruit Extract, Propylene Glycol, Cetrimonium Bromide, Disodium EDTA",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -68,8 +68,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, PEG-6 Caprylic/Capric Glycerides, Avena Sativa (Oat) Kernel Oil, Candelilla Cera, Silica, Tocopherol, Biosaccharide Gum-4, Helianthus Annuus (Sunflower) Seed Oil, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Ascorbyl Palmitate",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Union of Incidecoder and Skinsort lists for the original balm. A newer reformulation has a different list, so check the pack. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-007",
@@ -80,8 +80,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Sorbitan Sesquioleate, Caprylic/Capric Triglyceride, Butyl Avocadate, Parfum, Helianthus Annuus Seed Oil, Azadirachta Bark Extract, Moringa Oleifera Seed Oil, Ocimum Sanctum Leaf Extract, Macadamia Ternifolia Seed Oil, Olea Europaea Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera Seed Oil, Heartleaf (Houttuynia Cordata) Extract",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Skinsort plus Soko Glam and Yami. Contains Parfum (fragrance). | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-008",
@@ -92,8 +92,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Acrylates/Methoxy PEG-15 Methacrylate Copolymer, Phenoxyethanol, Butylene Glycol, Onsen-Sui, Vitis Vinifera Seed Oil, Parfum",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Skinsort and Incidecoder; sources say 20 ingredients, about 11 found. Contains Parfum. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-009",
@@ -104,8 +104,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 24,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Ethylhexyl Palmitate, PEG-5 Glyceryl Triisostearate, Aqua/Water, Tocopherol, Phenoxyethanol",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Incidecoder; about 5 of roughly 9 ingredients found. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-010",
@@ -116,8 +116,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Ocimum Sanctum Leaf Extract, Aqua/Water, Butylene Glycol, Disodium Phosphate, Citric Acid, Phenoxyethanol, Citral, Limonene, Linalool",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Sephora listing for a 3.4oz version. Other pages list about 29 ingredients and disagree on the formula, so check the pack. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-011",
@@ -128,7 +128,7 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Caprylic/Capric Triglyceride, PEG-6 Caprylic/Capric Glycerides, PEG-8 Beeswax, Cetearyl Alcohol, Sorbitan Stearate, Sambucus Nigra (Elderberry) Seed Oil, PEG-60 Almond Glycerides, Silica, Avena Sativa (Oat) Kernel Oil, Triticum Vulgare (Wheat) Germ Oil, Butyrospermum Parkii (Shea) Butter, Citrus Aurantium Dulcis (Orange) Peel Cera (Wax), Glycerin, Lecithin, Padina Pavonica Thallus Extract, Borago Officinalis (Starflower) Seed Oil, Lavandula Angustifolia (Lavender) Oil, Phenoxyethanol, Linalool, Acacia Decurrens (Mimosa) Flower Wax, Cocos Nucifera (Coconut) Oil, Rosa Multiflora (Rose) Flower Cera (Wax), Lavandula Hybrida (Lavandin) Oil, Pelargonium Graveolens (Geranium) Flower Oil, Geraniol, Eucalyptus Globulus Leaf Oil, Tocopherol, Anthemis Nobilis (Chamomile) Flower Oil, Citronellol, Cinnamomum Camphora (Ho Wood) Wood Oil, Limonene, Mentha Arvensis (Mint) Leaf Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Citrus Aurantium Dulcis (Orange) Oil, Parfum, Vitis Vinifera (Grape) Seed Oil, Menthol, Eugenia Caryophyllus (Clove) Leaf Oil, Citric Acid",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -140,8 +140,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Olea Europaea Fruit Oil, Vitis Vinifera Seed Oil, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-8 Isostearate, Tocopheryl Acetate",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Skinsort and Skinsignal; sources say 18-19 ingredients. Sea buckthorn and persimmon are marketed but not in the list found. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-013",
@@ -152,8 +152,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Sodium Laureth Sulfate, PEG-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, PEG-120 Methyl Glucose Dioleate, Zinc PCA, Sodium Hydroxide, Caprylyl Glycol, Citric Acid, Sodium Benzoate, Phenoxyethanol",
+    "dataSource": "CONFLICT: Shopee listing shows no fragrance; Skincarisma says it contains fragrance. Check the box before allergen use. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-014",
@@ -164,7 +164,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Cocamidopropyl Hydroxysultaine, Glycerin, Sodium Lauroyl Sarcosinate, Propanediol, PEG-150 Pentaerythrityl Tetrastearate, Niacinamide, PEG-6 Caprylic/Capric Glycerides, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Sodium Methyl Cocoyl Taurate, Sodium Benzoate, Sodium Chloride, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Citric Acid, Tetrasodium EDTA, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -176,7 +176,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Sodium Cocoamphoacetate, Sodium Laureth Sulfate, Methylpropanediol, Disodium EDTA, Lactic Acid, Zinc Sulfate, Sodium Chloride, Copper Sulfate, Potassium Sorbate, Xylitol, Fructooligosaccharides, Mannitol, Rhamnose, Propylene Glycol, Sodium Hydroxide, Ginkgo Biloba Leaf Extract, Parfum",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -188,7 +188,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Zea Mays Oil, Sorbitol, Coco-Glucoside, Cetearyl Alcohol, Loess, Disodium Cocoyl Glutamate, Glycerin, Xanthan Gum, Sodium Cocoyl Glutamate, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Camellia Sinensis Leaf Extract, Helianthus Annuus (Sunflower) Seed Oil, Tocopherol, Maltodextrin, Citric Acid, Levulinic Acid, Sodium Anisate, Sodium Levulinate, Parfum, Linalool, Citronellol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -200,8 +200,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Sodium Cocoamphoacetate, Salicylic Acid",
+    "dataSource": "PARTIAL, verify on pack before allergen use. 3 of the 7-8 ingredients found across retailer and database pages. Incidecoder lists it under the older DermoPurifyer name. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-018",
@@ -212,7 +212,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Glycerin, Cetearyl Alcohol, PEG-40 Stearate, Stearyl Alcohol, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Glyceryl Stearate, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Disodium EDTA, Dipotassium Phosphate, Cholesterol, Phenoxyethanol, Xanthan Gum, Tocopherol, Phytosphingosine, Ethylhexylglycerin",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -224,7 +224,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Sodium Lauroyl Sarcosinate, Cocamidopropyl Hydroxysultaine, Glycerin, Niacinamide, Gluconolactone, Sodium Methyl Cocoyl Taurate, PEG-150 Pentaerythrityl Tetrastearate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Calcium Gluconate, Salicylic Acid, Sodium Benzoate, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Disodium EDTA, Tetrasodium EDTA, Hyaluronic Acid, Phytosphingosine, Xanthan Gum, Ethylhexylglycerin",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -236,8 +236,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Glycerin, Cetearyl Alcohol, Panthenol, Niacinamide, Pantolactone, Xanthan Gum, Sodium Cocoyl Isethionate, Sodium Benzoate, Citric Acid",
+    "dataSource": "cetaphil.com/us (brand site, US formula)"
   },
   {
     "id": "skincare-021",
@@ -248,8 +248,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Betaine Salicylate, Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Only actives found, from the gel cleanser listing. Do not use the non-gel 'Low pH Good Morning Cleanser' list, which is a different product. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-022",
@@ -260,8 +260,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, PEG-6 Caprylic/Capric Glycerides, Propanediol, Methyl Gluceth-20, Poloxamer 184, Caprylic/Capric Triglyceride, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Allantoin, Xylitylglucoside, Anhydroxylitol, Xylitol, Citric Acid, Phenoxyethanol, Ethylhexylglycerin, Panthenol, Glycerin, Glucose",
+    "dataSource": "Union of Skinsort, Skincarisma and Skin Skool Beauty. 17 names matches Skincarisma's count, so probably complete. Fragrance-free per Skincarisma. A 'Low pH Gentle Cleanser' listing may be this product under a new name, so check the box. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-023",
@@ -272,8 +272,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "1,2-Hexanediol, Caprylyl Glycol, Coco-Glucoside, Disodium EDTA, Glycerin, Mica, Aqua/Water, Sodium Chloride, Sodium Cocoyl Glycinate, Sodium Hydroxide, Styrene/Acrylates Copolymer, Titanium Dioxide",
+    "dataSource": "National Eczema Association list, in alphabetical order (not label order). 12 names matches Skinsort's count. Contains Mica and Titanium Dioxide. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-024",
@@ -284,8 +284,8 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Tetrahexyldecyl Ascorbate, Glycerin, Panthenol, Sodium Glycolate, Sodium Formate, Hexyl Cinnamal, Linalool, Limonene, Chlorophyllin-Copper Complex (CI 75810), Gluconolactone, Sodium Chloride, Citric Acid, Camellia Sinensis Leaf Extract, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Sodium Hydroxide, Parfum",
+    "dataSource": "PARTIAL, verify on pack before allergen use. 18 of about 35 ingredients found (Skincarisma, Sephora, Incidecoder). Contains fragrance. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-025",
@@ -296,7 +296,7 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Microcrystalline Cellulose, Propanediol, Sodium Cocoyl Glutamate, Glycerin, Acrylates Copolymer, Sodium Caproyl Methyltaurate, Coco-Betaine, Parfum, Saccharomyces/Camellia Sinensis Leaf/Cladosiphon Okamuranus/Rice Ferment Filtrate, Oryza Sativa (Rice) Powder, Chondrus Crispus Extract, Sodium Hyaluronate, Betaphycus Gelatinum Extract, Lauryl Glucoside, Potassium Hydroxide, Polyquaternium-39, Sodium Carbonate, Gluconolactone, Citrus Aurantium Bergamia Peel Oil, Citrus Limon Peel Oil, Lavandula Oil/Extract, Limonene, Linalool, Linalyl Acetate, Pinene, Phenoxyethanol, Ethylhexylglycerin, Sodium Benzoate, Alcohol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -308,8 +308,8 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Glycerin, Sorbitol, Propanediol, Coco-Glucoside, Caprylyl/Capryl Glucoside, Disodium Cocoamphodiacetate, Glyceryl Caprylate, Butylene Glycol, Camellia Sinensis Leaf Extract, Tocopherol",
+    "dataSource": "PARTIAL, verify on pack before allergen use. 11 of about 16 ingredients found, from Sephora, Skincarisma and Skinsort. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-027",
@@ -320,7 +320,7 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Coco-Glucoside, Butylene Glycol, Glycerin, Propanediol, Xanthan Gum, 1,2-Hexanediol, Polyglyceryl-10 Laurate, Centaurea Cyanus Flower Water, Cucumis Sativus (Cucumber) Fruit Extract, Helianthus Annuus (Sunflower) Seed Oil, Borago Officinalis Seed Oil, Hydrolyzed Soy Protein, Rosa Damascena Extract, Rosa Damascena Flower Water, Aloe Barbadensis Leaf Juice, Panax Ginseng Root Extract, Malva Sylvestris (Mallow) Flower Extract, Rosa Damascena Flower Oil, Tocopherol, Caprylic/Capric Triglyceride, Caprylyl Glycol, Hydrolyzed Jojoba Esters, Silica, Citric Acid, Pentylene Glycol, Caramel, Sodium Hydroxide, Sodium Benzoate, Potassium Sorbate",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -332,8 +332,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Glycolic Acid, Rosa Damascena Flower Water, Centaurea Cyanus Flower Water, Aloe Barbadensis Leaf Water, Propanediol, Glycerin, Triethanolamine, Aminomethyl Propanol, Panax Ginseng Root Extract, Tasmannia Lanceolata Fruit/Leaf Extract, Aspartic Acid, Alanine, Glycine, Serine, Valine, Isoleucine, Proline, Threonine, Histidine, Phenylalanine, Glutamic Acid, Arginine, PCA, Sodium PCA, Sodium Lactate, Fructose, Glucose, Sucrose, Urea, Hexyl Nicotinate, Dextrin, Citric Acid, Polysorbate 20, Gellan Gum, Trisodium Ethylenediamine Disuccinate, Sodium Chloride, Hexylene Glycol, Potassium Sorbate, Sodium Benzoate, 1,2-Hexanediol, Caprylyl Glycol",
+    "dataSource": "Retailer copy of the label (Next UK) through Sodium Chloride; the last five names are from Skinsort. Sources give different counts (42 vs about 46), so check the bottle. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-029",
@@ -344,7 +344,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Methylpropanediol, Triethylhexanoin, Hydrogenated Poly(C6-14 Olefin), 1,2-Hexanediol, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Portulaca Oleracea Extract, Ulmus Davidiana Root Extract, Oryza Sativa (Rice) Bran Extract, Amaranthus Caudatus Seed Extract, Hydrogenated Lecithin, Glycerin, Polyglyceryl-10 Myristate, Butylene Glycol, Ethylhexylglycerin, Adenosine, Cellulose Gum, Caprylyl Glycol, Toco Pherol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -356,8 +356,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Methylpropanediol, PEG-8, Glycerin, PEG-40 Hydrogenated Castor Oil, Salicylic Acid, Maris Sal, Niacinamide, Sodium Hydroxide, Phenoxyethanol, 1,2-Hexanediol, Caprylyl Glycol, Parfum",
+    "dataSource": "Ocado (Nivea UK). 13 names matches Skincarisma's count. Contains Parfum (fragrance). | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-031",
@@ -368,8 +368,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water, Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Oryza Sativa Powder, Salicylic Acid, Parfum",
+    "dataSource": "PARTIAL, verify on pack before allergen use. Tesco list is cut off; the rest is from Skincarisma and Skinsort (13 ingredients per Skincarisma). Contains alcohol (denat.) and Parfum. | Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-032",
@@ -380,7 +380,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Aqua/Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaurate-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -392,7 +392,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Methylpropanediol, Butylene Glycol, Salicylic Acid, Camellia Oleifera Leaf Extract, Polysorbate 20, Sodium Hydroxide, Tetrasodium EDTA",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -404,7 +404,7 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Houttuynia Cordata Flower/Leaf/Stem Water, Aqua/Water, 1,2-Hexanediol, Glycerin, Betaine, Butylene Glycol, Isopentyldiol, Panthenol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Disodium EDTA, Tromethamine, Centella Asiatica Extract, Arctium Lappa Root Extract, Phellinus Linteus Extract, Portulaca Oleracea Extract, Chamomilla Recutita (Matricaria) Flower Extract, Vitex Agnus-Castus Extract, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -416,8 +416,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Limnanthes Alba (Meadowfoam) Seed Oil, Polyglutamic Acid, Pullulan, Saccharide Isomerate, Xanthan Gum, Centella Asiatica Extract, Gluconolactone, Sphingolipids, Glucose Sesquistearate, Cetearyl Glucoside",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (16 of ~28): union of Boots.ie (14 names, 150ml Hydrating Milky Toner) and Ulta (2 names). Skinsort says 28 ingredients. Order after the first 14 unverified."
   },
   {
     "id": "skincare-036",
@@ -428,20 +428,20 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Glycolic Acid, Sodium Hydroxide, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Water, Alanine, Glutamic Acid, Aspartic Acid, Hexyl Nicotinate, Panax Ginseng Root Extract, Ethylhexylglycerin, Disodium EDTA, Biotin, Panthenol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Parfum, Caramel, CI 14700",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (22 of ~29): union of Next AF0119 PDF (truncated, 7 names) and Skinsort (15 names, first part missing). Sephora and Lookfantastic confirm colour CI 14700. Versions may differ; Parfum present per Skinsort. Check the bottle."
   },
   {
     "id": "skincare-037",
     "legacyCode": "S51",
     "brand": "Haruharu Wonder",
-    "name": "Black Rice Hyaluronic Toner (Fragrance-Free)",
+    "name": "Black Rice Hyaluronic Toner (Free of Alcohol & Fragrance)",
     "category": "skincare",
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Betaine, Glycerin, Propanediol, Scutellaria Baicalensis Root Extract, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Xanthan Gum, Cellulose Gum, 1,2-Hexanediol, Butylene Glycol, Pulsatilla Koreana Extract, Zanthoxylum Piperitum Fruit Extract, Usnea Barbata (Lichen) Extract, Aspergillus Ferment, Sodium Gluconate, Hyaluronic Acid, Beta-Glucan, Tamarindus Indica Seed Gum, Panax Ginseng Root Extract, Glucose, Cyclodextrin",
+    "dataSource": "Incidecoder (Free of Alcohol & Fragrance version, list supplied by user). Earlier Open Beauty Facts list was the scented version and has been replaced."
   },
   {
     "id": "skincare-038",
@@ -452,7 +452,7 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Niacinamide, Pentylene Glycol, 2,3-Butanediol, 1,2-Hexanediol, Betaine, Diethoxyethyl Succinate, Sodium DNA, Carbomer, Arginine, Panthenol, Ethylhexylglycerin, Adenosine, Hydrolyzed Corn Starch, Disodium EDTA, Allantoin, Sucrose, Lactobacillus Ferment, Pantothenic Acid, Alpha-Arbutin, Hydrolyzed Collagen, Centella Asiatica Extract, Propanediol, Tocopherol, Sodium Phytate, Sodium Hyaluronate, Hydrolyzed DNA, Caprylyl Glycol, Hydroxypropyltrimonium Hyaluronate, Acetyl Hexapeptide-8, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -464,7 +464,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Limnanthes Alba (Meadowfoam) Seed Oil, Isopentyldiol, 1,2-Hexanediol, Squalane, Polyglyceryl-10 Stearate, Glyceryl Stearate Citrate, Sodium Stearoyl Glutamate, Inulin Lauryl Carbamate, Glyceryl Caprylate, Ethylhexylglycerin, Propanediol, Disodium EDTA, Carbomer, Mannitol, Acrylates/Stearyl Methacrylate Copolymer, Tremella Fuciformis Sporocarp Extract, Hyaluronic Acid, Camellia Sinensis Leaf Extract, Xanthan Gum, Ceramide NP, Camellia Japonica Flower Extract, Tocopherol, Acetyl Tetrapeptide-11",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -476,8 +476,8 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Electrolyzed Water (H2o), Sodium Chloride (Nacl), Hypochlorous Acid (Hocl)",
+    "dataSource": "Open Beauty Facts (ODbL) | COMPLETE (3 of 3): Incidecoder list, matching the 3-ingredient count on Skinsort and Skincarisma."
   },
   {
     "id": "skincare-041",
@@ -488,8 +488,8 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Galactomyces Ferment Filtrate, Butylene Glycol, Sodium Benzoate, Sorbic Acid, Methylparaben",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (6 of 7): Skinsort and Skincarisma name the Pitera Original essence (7 ingredients); Incidecoder confirms Water and Galactomyces Ferment Filtrate. The 7th name is not found. Order after Water approximate."
   },
   {
     "id": "skincare-042",
@@ -500,7 +500,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, C12-15 Alkyl Benzoate, Coconut Alkanes, Glycerin, Polyglyceryl-3 Oleate, Polyglyceryl-10 Mono/Dioleate, Tocopheryl Acetate, Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Ceramide NP, Ceramide AP, Ceramide EOP, Beta-Glucan, Copper Gluconate, Magnesium Aspartate, Oleic Acid, Linoleic Acid, Linolenic Acid, Xanthan Gum, Zinc Gluconate, Euterpe Oleracea Sterols, Phosphatidylglycerol, Phytosphingosine, Caprylyl Glycol, Cholesterol, Coco-Caprylate/Caprate, PEG-7 Glyceryl Cocoate, Cetyl Hydroxyethylcellulose, Carbomer, Sodium Lauroyl Lactylate, Pentylene Glycol, 1,2-Hexanediol, Sodium Phytate, Phenoxyethanol, Ethylhexylglycerin, Sodium Benzoate, Chlorphenesin, Citric Acid",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -512,8 +512,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Hyaluronate, Panthenol, Arginine, Allantoin",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (8 of ~12): Mightyape first 5 names (list cut off at 'Sodium'), with Sodium Hyaluronate from its benefits text; Incidecoder confirms Panthenol and Arginine. Skinsort says 12 ingredients. Order after the first 5 unverified."
   },
   {
     "id": "skincare-044",
@@ -524,8 +524,8 @@
     "tier": "pharmacy",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Tretinoin, Polyethylene Glycol Stearate, Glyceryl Stearate, PEG-100 Stearate, Cetyl Alcohol, Stearyl Alcohol, Squalane, Butylhydroxyanisole, Butylhydroxytoluene, Propylparaben, Stearic Acid, Carbomer, Glycerin, Methylparaben, Disodium EDTA, Triethanolamine, Isopropyl Myristate, Sorbic Acid, Aqua/Water",
+    "dataSource": "Open Beauty Facts (ODbL) | CHECK: the list gives Tretinoin 0.05% only, but the product is 0.025% / 0.05%. Contains parabens. Prescription product: check the pharmacy label."
   },
   {
     "id": "skincare-045",
@@ -536,8 +536,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin",
+    "dataSource": "Open Beauty Facts (ODbL) | COMPLETE per one source (11 names): Next AF4859 PDF for the 60ml size. Single source; check the bottle."
   },
   {
     "id": "skincare-046",
@@ -548,8 +548,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Sodium Hyaluronate, Propanediol, Pentylene Glycol, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Trisodium Ethylenediamine Disuccinate, Citric Acid, Ethoxydiglycol, Caprylyl Glycol, Hexylene Glycol, Ethylhexylglycerin, Phenoxyethanol, Chlorphenesin",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL, VERSION CONFLICT: Original Formulation only. First 6 names from Next AF4757 PDF (truncated); remaining 8 from Cosmetics & Toiletries label read (ordering not verified). The Ordinary has several versions (with ceramides, 2024 reformulation); Skinsort lists 23 ingredients for a different version. Check the bottle."
   },
   {
     "id": "skincare-047",
@@ -560,7 +560,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Glycerin, Lactococcus Ferment Lysate, Copper Tripeptide-1, Acetyl Hexapeptide-8, Pentapeptide-18, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-38, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Acetylarginyltryptophyl Diphenylglycine, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Allantoin, Glycine, Alanine, Serine, Valine, Isoleucine, Proline, Threonine, Histidine, Phenylalanine, Arginine, Aspartic Acid, Trehalose, Fructose, Glucose, Maltose, Urea, Sodium PCA, PCA, Sodium Lactate, Citric Acid, Hydroxypropyl Cyclodextrin, Sodium Chloride, Sodium Hydroxide, Butylene Glycol, Pentylene Glycol, Acacia Senegal Gum, Xanthan Gum, Carbomer, Polysorbate 20, Dimethyl Isosorbide, Sodium Benzoate, Caprylyl Glycol, Ethylhexylglycerin, Phenoxyethanol, Chlorphenesin",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -572,7 +572,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Squalane, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Retinol, Solanum Lycopersicum (Tomato) Fruit Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydroxymethoxyphenyl Decanone, BHT",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -584,7 +584,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Glycolic Acid, Aqua/Water, Aloe Barbadensis Leaf Water, Sodium Hydroxide, Propanediol, Glycerin, Cocamidopropyl Dimethylamine, Salicylic Acid, Daucus Carota Sativa Juice, Lactic Acid, Tartaric Acid, Citric Acid, Panthenol, Sodium Hyaluronate Crosspolymer, Tasmannia Lanceolata Fruit/Leaf Extract, Pentylene Glycol, Xanthan Gum, Polysorbate 20, Trisodium Ethylenediamine Disuccinate, Potassium Sorbate, Sodium Benzoate, Ethylhexylglycerin, 1,2-Hexanediol, Caprylyl Glycol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -596,8 +596,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Glycerin, Alcohol Denat., Propylene Glycol, Panthenol, Pentylene Glycol, Dimethicone, PEG-6 Caprylic/Capric Glycerides, Alpinia Galanga Leaf Extract, Calcium Chloride, Glyceryl Isostearate, Madecassoside PPG-6-Decyltetradeceth-30, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Algin, Adenosine, Ammonium Polyacryloyldimethyl Taurate, Propanediol, Hydrolyzed Hyaluronic Acid, Hydroxyacetophenone, Caprylic/Capric Triglyceride, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Acetyl Glucosamine, Xanthan Gum, Butylene Glycol 1,2-Hexanediol, Tocopherol, Phenoxyethanol, Parfum",
+    "dataSource": "Open Beauty Facts (ODbL) | CHECK: list contains Parfum and Alcohol Denat. Earlier US and UK listings for this product differed, so check the box."
   },
   {
     "id": "skincare-051",
@@ -608,7 +608,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 2,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Cyclohexasiloxane, Glycerin, Alcohol Denat., Potassium Hydroxide, Polymethylsilsesquioxane, Polysilicone-11, Dimethicone, Propylene Glycol, Pentaerythrityl Tetraethylhexanoate, C13-14 Isoparaffin, PEG-20 Methyl Glucose Sesquistearate, Sodium Hyaluronate, Adenosine, Poloxamer 338, Ammonium Polyacryloyldimethyl Taurate, Disodium EDTA, Hydrolyzed Hyaluronic Acid, Caprylyl Glycol, Laureth-7, Acetyl Dipeptide-1 Cetyl Ester, Xanthan Gum, Toluene Sulfonic Acid, Polyacrylamide, Tocopherol, Salicylic Acid, Parfum",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -620,8 +620,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 3,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Ferulic Acid, Tocopherol, Ethylhexylglycerin, Sodium Hydroxide",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (6 of 10): Incidecoder (Aqua), German Drugstore and Skinsignal (Ascorbic Acid, Ferulic Acid, Tocopherol), Skincarisma (Ethylhexylglycerin, Sodium Hydroxide). Skincarisma says 10 total; no full list found. Order unverified. Fragrance-free per Skincarisma."
   },
   {
     "id": "skincare-053",
@@ -632,7 +632,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Oleyl Erucate, Glycerin, Triheptanoin, Cetearyl Olivate, Sorbitan Olivate, Cyclodextrin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Biosaccharide Gum-1, Allantoin, Retinal, Rubus Chamaemorus (Cloudberry) Seed Oil, Panthenol, Citric Acid, Tocopheryl Acetate, Disodium EDTA, Pentylene Glycol, Lonicera Japonica (Honeysuckle) Flower Extract, Lonicera Caprifolium (Honeysuckle) Flower Extract, Ethylhexylglycerin, Phenoxyethanol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -644,7 +644,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Propanediol, Dimethicone, Cetearyl Ethylhexanoate, Niacinamide, Ammonium Polyacryloyldimethyl Taurate, Dipotassium Glycyrrhizate, Hydrogenated Lecithin, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Cetearyl Alcohol, Behentrimonium Methosulfate, Dimethiconol, Lecithin, Sodium Citrate, Retinol, Sodium Hyaluronate, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Alcohol, Isopropyl Myristate, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Pentylene Glycol, Phytosphingosine, Xanthan Gum, Polysorbate 20, Ethylhexylglycerin",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -656,20 +656,20 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Benzoyl Peroxide, Carbomer Homopolymer Type C, Carbomer Interpolymer Type A, Decyl Glucoside, Dimethicone, Dioctyl Sodium Sulfosuccinate, Glycerin, Palmitic Acid, Polyacrylate Crosspolymer-6, Polyoxyl 40 Stearate, Propanediol, Aqua/Water, Silica, Sodium Chloride, Sodium Citrate, Sodium Hydroxide, Sodium Laurylglucosides Hydroxypropylsulfonate, Sorbitan Stearate, Stearic Acid, T-Butyl Alcohol, Xanthan Gum",
+    "dataSource": "Open Beauty Facts (ODbL) | Consistent with the current list on Skinsort (carbomer, sorbitan stearate, stearic acid, xanthan gum, laurylglucosides). The acne.org list with methylparaben and mineral oil is an older formula, so it is not used."
   },
   {
     "id": "skincare-056",
     "legacyCode": "S68",
     "brand": "SkinCeuticals",
-    "name": "C E Ferulic",
+    "name": "C E Ferulic (New Patent-Pending Formula)",
     "category": "skincare",
     "tier": "high-end",
     "routineStep": "serum",
     "paoMonths": 3,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Ethoxydiglycol, Ascorbic Acid, Glycerin, Propylene Glycol, Laureth-23, Tocopherol, Phenoxyethanol, Sodium Hydroxide, Ferulic Acid, Carnosine, Panthenol, Sodium Hyaluronate, Pentylene Glycol, Taraxacum Officinale Rhizome/Root Extract, Maltodextrin, Citric Acid, Eperua Falcata Bark Extract",
+    "dataSource": "Open Beauty Facts (ODbL) | Confirmed as the new patent-pending formula: its dandelion root, maltodextrin, citric acid and eperua falcata bark extract match the Dermstore listing for that formula."
   },
   {
     "id": "skincare-057",
@@ -680,8 +680,8 @@
     "tier": "high-end",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Glycerin, Ethylhexylglycerin, Stearic Acid, Polysorbate 60, Sorbitan Isostearate, BHT, Vanilla Planifolia Fruit Extract, Dipteryx Odorata Bean Extract, Coumarin, Retinaldehyde, Tocopherol, CI 14700, CI 77891",
+    "dataSource": "Open Beauty Facts (ODbL) | PARTIAL (at least 13 names, plus 2 actives): Skinsort list (13 names) is missing the retinal active. Retinaldehyde and Tocopherol (Vitamin E) come from Sephora's highlights; Hyaluronic Acid is also listed there but its INCI name and position are not confirmed. Order unverified. Contains Coumarin (fragrance allergen)."
   },
   {
     "id": "skincare-058",
@@ -776,7 +776,7 @@
     "tier": "drugstore",
     "routineStep": "eye-cream",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Niacinamide, Cetyl Alcohol, Caprylic/Capric Triglyceride, Glycerin, Propanediol, Isononyl Isononanoate, Jojoba Esters, PEG-20 Methyl Glucose Sesquistearate, Cetearyl Alcohol, Dimethicone, Methyl Glucose Sesquistearate, Asparagopsis Armata Extract, Ceramide NP, Ceramide AP, Potassium Sorbate, Ceramide EOP, Carbomer, Sorbitol, Zinc Citrate, Behentrimonium Methosulfate, Triethanolamine, Aloe Barbadensis Leaf Extract, Sodium Lauroyl Lactylate, Sodium Hydroxide, Equisetum Arvense Extract, Cholesterol, Phenoxyethanol, Prunus Amygdalus Dulcis Oil/Sweet Almond Oil, Tocopherol, Ascophyllum Nodosum Extract, Laureth-4, Hydrogenated Vegetable Oil, Tetrasodium EDTA, Hydrolyzed Hyaluronic Acid, Maltodextrin, Phytosphingosine, Xanthan Gum, Butylene Glycol, Ethylhexylglycerin, Chrysanthellum Indicum Extract",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -788,7 +788,7 @@
     "tier": "drugstore",
     "routineStep": "eye-cream",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Caffeine, Maltodextrin, Glycerin, Propanediol, Epigallocatechin Gallatyl Glucoside, Gallyl Glucoside, Hyaluronic Acid, Oxidized Glutathione, Melanin, Glycine Soja (Soybean) Seed Extract, Pentylene Glycol, Hydroxyethylcellulose, Polyacrylate Crosspolymer-6, Xanthan Gum, Lactic Acid, Dehydroacetic Acid, Trisodium Ethylenediamine Disuccinate, Propyl Gallate, Dimethyl Isosorbide, Benzylalcohol, 1,2-Hexanediol, Ethylhexylglycerin, Phenoxyethanol, Caprylyl Glycol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -812,7 +812,7 @@
     "tier": "high-end",
     "routineStep": "eye-cream",
     "paoMonths": 6,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Aqua/Water, Butyrospermum Parkii Butter / Shea Butter, Butylene Glycol, Tridecyl Stearate, PEG-30 Dipolyhydroxystearate, Isodecyl Salicylate, Tridecyl Trimellitate, Persea Gratissima Oil / Avocado Oil, Isocetyl Stearoyl Stearate, Propylene Glycol, Dipentaerythrityl Hexacaprylate/Hexacaprate, Sorbitan Sesquioleate, Magnesium Sulfate, Hydrogenated Castor Oil, Sodium PCA, Phenoxyethanol, Chlorphenesin, Hydrogenated Jojoba Oil, P-Anisic Acid, Tocopheryl Acetate, Isopropyl Palmitate, Disodium EDTA, Copper PCA, Helianthus Annuus Seed Oil / Sunflower Seed Oil, CI 40800 / Beta-Carotene, Citric Acid",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -944,7 +944,7 @@
     "tier": "drugstore",
     "routineStep": "moisturizer",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Rosa Canina Seed Oil",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -1172,8 +1172,8 @@
     "tier": "high-end",
     "routineStep": "spf",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Água, Óxido de zinco, Ácido láctico, Ácido glicólico, Ácido cítrico, Ácido hialurônico, Niacinamida, Pantenol, Tocoferol, Óleo de girassol, Polissorbato 20, Fenoxietanol, Etilexilglicerina.",
+    "dataSource": "Open Beauty Facts (ODbL) | NOT NORMALISED: list is in Portuguese and was left as-is. Needs an English INCI list."
   },
   {
     "id": "skincare-099",
@@ -1196,7 +1196,7 @@
     "tier": "high-end",
     "routineStep": "spf",
     "paoMonths": 12,
-    "ingredientsRaw": "",
+    "ingredientsRaw": "Zinc Oxide, Aqua/Water, C12-15 Alkyl Benzoate, Sorbitan Oleate Decylglucoside Crosspolymer, Argania Spinosa Kernel Oil, Tocopheryl Acetate, Ammonium Acryloyldimethyltaurate/Vp Copolymer, Glycerin, Caramel, Polyester-5, Squalane, Butyrospermum Parkii (Shea) Butter Extract, Bisabolol, Phospholipids, Tocopherol, Ethyl Ferulate, Urea, Ethylhexylglycerin, Gluconolactone, Triethoxycaprylylsilane, Dimethicone, Sodium Chloride, Benzyl Alcohol, Sodium Benzoate, Sorbic Acid, Chlorphenesin, Phenoxyethanol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -1664,8 +1664,8 @@
     "tier": "high-end",
     "routineStep": "concealer",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Aqua/Water, Dimethicone, Hydrogenated Polydecene, Propanediol, Butylene Glycol, PEG-9 Polydimethylsiloxyethyl Dimethicone, Glycerin, Disteardimonium Hectorite, PEG-10 Dimethicone, Polymethyl Methacrylate, Bis-Butyldimethicone Polyglyceryl-3, Sorbitan Sesquiisostearate, Dimethicone/Vinyl Dimethicone Crosspolymer, Aluminum Hydroxide, Isostearic Acid, Phenoxyethanol, Polysilicone-2, Maltodextrin, Trisodium EDTA, Lecithin, Silica, Tin Oxide, Triethoxycaprylylsilane, Tocopheryl Acetate, Sodium Metabisulfite, Magnolia Officinalis Bark Extract, Tocopherol, Vitis Vinifera (Grape) Seed Extract, [+/- (May Contain/Peut Contenir): Mica, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491), Iron Oxides (CI 77492), Iron Oxides (CI 77499)]",
+    "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "makeup-040",
@@ -2276,8 +2276,8 @@
     "tier": "drugstore",
     "routineStep": "setting-spray",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Alcohol Denat., Dimethyl Ether, Aqua/Water, Va/Crotonates/Vinyl Neodecanoate Copolymer, Aminomethyl Propanol, Triethyl Citrate, Octylacrylamide/Acrylates/Butylaminoethyl Methacrylate Copolymer, Parfum",
+    "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "makeup-091",
@@ -2384,8 +2384,8 @@
     "tier": "drugstore",
     "routineStep": "eyes-brows",
     "paoMonths": 6,
-    "ingredientsRaw": "",
-    "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "AQUA (WATER), CERA ALBA (BEESWAX), PARAFFIN, GLYCERYL STEARATE, ORYZA SATIVA (RICE) BRAN WAX, BUTYLENE GLYCOL, PALMITIC ACID, ACACIA SENEGAL GUM, POLYBUTENE, COPERNICIA CERIFERA CERA PHENOXYETHANOL, POTASSIUM SORBATE, CI 77499 (IRON OXIDES). (COPERNICIA CERIFERA (CARNAUBA) WAX), AMINOMETHYL PROPANOL, STEARIC ACID, VP/EICOSENE COPOLYMER, TOCOPHEROL, HYDROXYETHYLCELLULOSE, DIMETHICONE, POLYESTER-4, ETHYLHEXYLGLYCERIN, SODIUM NITRATE, cosnova Frankfurt (D-65843) - New York (NY 10003) - London (EC4A 4AB) www.essence.eu Made in Luxembourg 12 ml/0.40 fl. oz.e e\\ GM",
+    "dataSource": "Open Beauty Facts (ODbL) | NOT NORMALISED: packaging text (address, size) is mixed into the list and the carnauba wax name is split. Needs cleaning from the label."
   },
   {
     "id": "makeup-100",
@@ -2660,8 +2660,8 @@
     "tier": "high-end",
     "routineStep": "lips",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Hydrogenated Polyisobutene, Diisostearyl Malate, Butyrospermum Parkii (Shea) Butter, Polybutene, Microcrystalline Wax (Cera Microcristallina) (Cire Microcristalline), Synthetic Beeswax, Synthetic Wax, Octyldodecanol, Hydrogenated Poly(C6-14 Olefin), Polyglyceryl-2 Triisostearate, Dimer Dilinoleyl Dimer Dilinoleate, Glyceryl Behenate/Eicosadioate, Triethyl Citrate, Tocopherol, Tocopheryl Acetate, Tetrahexyldecyl Ascorbate, Palmitoyl Tripeptide-1, Orbignya Oleifera Seed Oil, Theobroma Grandiflorum Seed Butter, Lactic Acid, Tribehenin, Stevioside, Ethylhexyl Palmitate, Sorbitan Isostearate, Synthetic Fluorphlogopite, Disteardimonium Hectorite, O-Cymen-5-Ol, Parfum, Benzyl Benzoate, Dimethyl Phenethyl Acetate, Linalool, Benzaldehyde, Red 28 Lake (CI 45410), Red 7 (CI 15850), Blue 1 Lake (CI 42090)",
+    "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "makeup-123",
@@ -2792,8 +2792,8 @@
     "tier": "high-end",
     "routineStep": "lips",
     "paoMonths": 12,
-    "ingredientsRaw": "",
-    "dataSource": "Makeup API / Open Beauty Facts (ODbL)"
+    "ingredientsRaw": "Laneige product cream base and Lip sleeping mask mixed flavors.",
+    "dataSource": "Open Beauty Facts (ODbL) | NOT NORMALISED: this is a product description, not an ingredient list. Needs the real list."
   },
   {
     "id": "makeup-134",

@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "seed:products": "node supabase/seed/import-products.mjs"
+    "seed:products": "node supabase/seed/import-products.mjs",
+    "enrich:inci": "node supabase/seed/fetch-obf-inci.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
