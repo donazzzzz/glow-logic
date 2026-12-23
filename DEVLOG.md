@@ -123,3 +123,4 @@
 - Applied the `user_preferences`, `shelf_items`, and `routines` migrations to the production Supabase project through the SQL editor.
 - Verification confirmed that all three tables exist and RLS is enabled. Policy inspection found 11 owner-scoped policies covering preference, shelf, and routine insert/read/update/delete operations.
 - Browser verification on the deployed app confirmed account routine saving and refresh restoration, profile allergen selection and refresh restoration, and shelf add/remove plus refresh behavior. AM retinoid diagnostics correctly showed the missing-SPF caution and cleared it after SPF was assigned.
+- Removed the synthetic `Admin Persistence Check` routine after verification. Before cleanup, the SQL count returned one matching row; after the confirmed delete, the count returned zero, and the routine disappeared from the deployed app.
