@@ -90,8 +90,16 @@
 
 ## 2026-12-23
 
-- Removed Skin Prep from makeup routines, split Blush and Bronzer into separate steps, renamed the existing `bronzer-highlighter` seed tag to `bronzer`, and filtered each routine dropdown by the product's `routineStep`. Updated compatibility ordering, focused dropdown coverage, and the approved step order.
+- Removed Skin Prep from makeup routines, split Blush and Bronzer into separate steps, standardized the 15 bronzer/highlighter seed records to the `bronzer` routine tag, and filtered each routine dropdown by the product's `routineStep`. Updated compatibility ordering, focused dropdown coverage, and the approved step order.
 - Created the Home dashboard at `/` with live catalog, shelf, routine, and ingredient-coverage metrics, recent shelf/routine states, and links into the app. Reworked the shared navigation/footer and global typography, color tokens, focus styling, and responsive layout.
 - Used the user-provided makeup-swatches photo as the homepage hero image, stored locally at `public/images/homepage-makeup.webp` and verified in the browser.
 - Removed the Setting Spray-only dotted border, background, and padding so it matches the other routine steps.
-- Verification: all 53 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
+- Recovered 31 source caveats from the prior seed and stored them in `sourceNotes`. Added `needsPackVerification: true` to exactly those 31 records and badges in My Shelf list/detail views; shared Catalog and Trending cards remain uncluttered. The remaining records still require pack/reformulation verification and are not described as fully verified.
+- Rechecked compatibility diagnostics against populated catalog formulas: added catalog-based retinoid/acid, retinoid/benzoyl peroxide, vitamin C/copper peptide, and AM retinal/SPF coverage. Added retinoid `tretinoin` and vitamin C `3-o-ethyl ascorbic acid` parser synonyms found in the seed.
+- Verification: all 60 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
+
+## 2026-12-23 (data normalization)
+
+- Populated `supabase/seed/products.json` with the complete 234-record ingredient dataset and normalized all product data sources. Removed the unused duplicate root JSON copy.
+- Normalized every `dataSource` to the approved labels: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, or Manually added. Added the source labels to the product model and importer/migration validation.
+- Verification summary: 234 populated ingredient lists; 205 Open Beauty Facts, 14 Incidecoder, 6 Skinsort, 8 Manually added, and 1 Official brand/manufacturer record.

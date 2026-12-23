@@ -57,7 +57,7 @@ The requirements below are approved project scope and an implementation checklis
 ### Data sources, disclosure, and accessibility
 
 - Use Open Beauty Facts (`https://world.openbeautyfacts.org`) for product data and credit it in the README and application footer under the Open Database License (ODbL).
-- Use the Makeup API (`http://makeup-api.herokuapp.com`) for makeup catalog entries and EU CosIng (European Commission Cosmetic Ingredient Inventory) to verify INCI synonyms. Store a per-product data source such as `Open Beauty Facts (ODbL)` or `Makeup API`.
+- Use the Makeup API (`http://makeup-api.herokuapp.com`) for makeup catalog entries and EU CosIng (European Commission Cosmetic Ingredient Inventory) to verify INCI synonyms. Normalize every per-product `dataSource` to one approved label: `Open Beauty Facts (ODbL)`, `Makeup API`, `Official brand/manufacturer`, `Skinsort`, `Incidecoder`, or `Manually added`. Custom products use `User-entered (unverified)`.
 - Show a visible, non-dismissible `Not Medical Advice` disclaimer in the global footer (`app.html`), profile (`/profile`), and routine diagnostics (`/routines`).
 - Never convey warning severity through color alone. Each compatibility/allergen warning must show an inline SVG icon with `aria-hidden="true"` and an explicit severity label (`High Risk`, `Caution`, or `Tip`).
 - Every custom CSS/SVG product swatch must include a visible shade/formula name and base label (`Water-Based`, `Silicone-Based`, `Oil-Based`, or `Unknown Base`), alongside a descriptive `aria-label`.

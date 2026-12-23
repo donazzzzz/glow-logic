@@ -14,7 +14,7 @@ The December 14 checkpoint is deployed at [GlowLogic on Vercel](https://glow-log
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL) and the [Makeup API](http://makeup-api.herokuapp.com). EU CosIng is the planned reference for checking INCI names and synonyms. The automated Open Beauty Facts pass retrieved ingredient lists for 21 of 234 catalog entries. Hand edits have since brought the runtime seed to 68 populated entries, leaving 166 blank. This is a small, incomplete part of ingredient population, not full catalog coverage; several populated lists are marked partial, version-specific, conflicting, or not normalized. Entries without a confident product-specific list remain blank rather than receiving guessed formulas.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](http://makeup-api.herokuapp.com), and the official brand/manufacturer sources listed on each product. EU CosIng is the planned reference for checking INCI names and synonyms. All 234 catalog records now have an `ingredientsRaw` value, and every record has a normalized `dataSource`: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, or Manually added. Thirty-one records also retain `sourceNotes` and `needsPackVerification` for partial, conflicting, reformulated, or unnormalized formulas; users should verify those products against the pack.
 
 ### Adding Open Beauty Facts ingredient lists
 
