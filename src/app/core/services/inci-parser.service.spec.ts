@@ -219,6 +219,7 @@ describe("InciParserService", () => {
           "retinyl propionate",
           "hydroxypinacolone retinoate",
           "adapalene",
+          "tretinoin",
         ],
       ],
       [
@@ -242,6 +243,7 @@ describe("InciParserService", () => {
           "magnesium ascorbyl phosphate",
           "ascorbyl glucoside",
           "ethyl ascorbic acid",
+          "3-o-ethyl ascorbic acid",
           "tetrahexyldecyl ascorbate",
         ],
       ],

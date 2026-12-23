@@ -24,7 +24,7 @@ describe("CompatibilityEngineService", () => {
       category: "makeup",
       baseType: "unknown",
       ingredientsRaw,
-      dataSource: "Test fixture",
+      dataSource: "Manually added",
       detectedActives: [],
       detectedAllergens: [],
       ...overrides,
@@ -259,6 +259,109 @@ describe("CompatibilityEngineService", () => {
           item.sourceUrl.startsWith("https://"),
       ),
     ).toBe(true);
+  });
+
+  it("flags a real retinoid and acid catalog combination", () => {
+    const tretinoin = product(
+      "skincare-044",
+      "Tretin",
+      "Tretinoin, Aqua/Water, Glycerin, Squalane, Cetyl Alcohol",
+    );
+    const glycolicToner = product(
+      "skincare-028",
+      "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+      "Aqua/Water, Glycolic Acid, Rosa Damascena Flower Water, Glycerin",
+    );
+
+    const warning = engine
+      .evaluate(
+        routine([
+          { step: "serum", product: tretinoin },
+          { step: "toner", product: glycolicToner },
+        ]),
+      )
+      .find((item) => item.id === "retinoid-aha_bha");
+
+    expect(warning?.severityLabel).toBe("Caution");
+    expect(warning?.affectedProductIds).toEqual([
+      "skincare-044",
+      "skincare-028",
+    ]);
+  });
+
+  it("emits an AM SPF caution for a real retinal catalog product", () => {
+    const warning = engine
+      .evaluate(
+        routine(
+          [
+            {
+              step: "serum",
+              product: product(
+                "skincare-053",
+                "Geek & Gorgeous A-Game 5",
+                "Aqua/Water, Caprylic/Capric Triglyceride, Retinal, Glycerin",
+              ),
+            },
+          ],
+          "am",
+        ),
+      )
+      .find((item) => item.id === "morning-actives-without-spf");
+
+    expect(warning?.severityLabel).toBe("Caution");
+  });
+
+  it("flags a real retinoid and benzoyl peroxide catalog combination", () => {
+    const retinoid = product(
+      "skincare-048",
+      "The Ordinary Retinol 0.5% in Squalane",
+      "Squalane, Caprylic/Capric Triglyceride, Retinol, Tocopherol",
+    );
+    const benzoylPeroxide = product(
+      "skincare-055",
+      "PanOxyl Acne Foaming Wash",
+      "Benzoyl Peroxide, Carbomer, Aqua/Water, Glycerin",
+    );
+
+    const warning = engine
+      .evaluate(
+        routine([
+          { step: "serum", product: retinoid },
+          { step: "cleanser", product: benzoylPeroxide },
+        ]),
+      )
+      .find((item) => item.id === "retinoid-benzoyl_peroxide");
+
+    expect(warning?.severityLabel).toBe("Caution");
+    expect(warning?.affectedProductIds).toEqual([
+      "skincare-048",
+      "skincare-055",
+    ]);
+  });
+
+  it("flags a direct vitamin C and copper peptide catalog combination", () => {
+    const vitaminC = product(
+      "skincare-051",
+      "La Roche-Posay Pure Vitamin C10 Serum",
+      "Aqua/Water, Ascorbic Acid, Glycerin, Sodium Hyaluronate",
+    );
+    const copperPeptides = product(
+      "skincare-047",
+      "The Ordinary Multi-Peptide + Copper Peptides 1% Serum",
+      "Aqua/Water, Glycerin, Copper Tripeptide-1, Sodium Hyaluronate",
+    );
+
+    const warning = engine
+      .evaluate(
+        routine([
+          { step: "serum", product: vitaminC },
+          { step: "toner", product: copperPeptides },
+        ]),
+      )
+      .find((item) => item.id === "vitamin_c-copper_peptides");
+
+    expect(warning?.severityLabel).toBe("Caution");
+    expect(warning?.sourceUrl).toContain("bioevidencehub.com");
   });
 
   it("checks PAO expiration on optional eye and lip slots", () => {

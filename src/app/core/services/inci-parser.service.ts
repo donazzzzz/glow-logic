@@ -23,6 +23,7 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "retinyl propionate",
     "hydroxypinacolone retinoate",
     "adapalene",
+    "tretinoin",
   ],
   aha_bha: [
     "glycolic acid",
@@ -40,6 +41,7 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "magnesium ascorbyl phosphate",
     "ascorbyl glucoside",
     "ethyl ascorbic acid",
+    "3-o-ethyl ascorbic acid",
     "tetrahexyldecyl ascorbate",
   ],
   benzoyl_peroxide: ["benzoyl peroxide"],
