@@ -10,7 +10,7 @@ const skincare: Product = {
   category: 'skincare',
   baseType: 'unknown',
   ingredientsRaw: null,
-  dataSource: 'Test',
+  dataSource: 'Manually added',
   detectedActives: [],
   detectedAllergens: [],
 };

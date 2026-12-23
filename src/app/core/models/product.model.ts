@@ -1,6 +1,15 @@
 export type BaseType = "water" | "silicone" | "oil" | "unknown";
 export type ProductTier = "drugstore" | "high-end";
 
+export type ProductDataSource =
+  | "Open Beauty Facts (ODbL)"
+  | "Makeup API"
+  | "Official brand/manufacturer"
+  | "Skinsort"
+  | "Incidecoder"
+  | "Manually added"
+  | "User-entered (unverified)";
+
 export type ActiveFamily =
   | "retinoid"
   | "aha_bha"
@@ -22,7 +31,9 @@ export interface Product {
   tier?: ProductTier;
   baseType: BaseType;
   ingredientsRaw: string | null;
-  dataSource: string;
+  dataSource: ProductDataSource;
+  sourceNotes?: string;
+  needsPackVerification?: boolean;
   detectedActives: ActiveFamily[];
   detectedAllergens: AllergenCategory[];
   paoMonths?: number | null;

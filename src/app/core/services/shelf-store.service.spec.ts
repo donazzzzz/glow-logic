@@ -8,7 +8,7 @@ const product: Product = {
   category: 'skincare',
   baseType: 'water',
   ingredientsRaw: null,
-  dataSource: 'Test',
+  dataSource: 'Manually added',
   detectedActives: [],
   detectedAllergens: [],
 };

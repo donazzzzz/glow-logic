@@ -1,5 +1,5 @@
 import { Injectable, signal } from "@angular/core";
-import { Product } from "../models/product.model";
+import { Product, ProductDataSource } from "../models/product.model";
 import { InciParserService } from "./inci-parser.service";
 
 interface SeedProduct {
@@ -11,7 +11,9 @@ interface SeedProduct {
   tier?: "drugstore" | "high-end";
   paoMonths?: number | null;
   ingredientsRaw?: string | null;
-  dataSource?: string;
+  dataSource?: ProductDataSource;
+  sourceNotes?: string;
+  needsPackVerification?: boolean;
 }
 
 export type CatalogCategory = "all" | "skincare" | "makeup";
@@ -61,6 +63,8 @@ export class CatalogStoreService {
             baseType: parsed.baseType,
             ingredientsRaw,
             dataSource: item.dataSource ?? "Open Beauty Facts (ODbL)",
+            sourceNotes: item.sourceNotes?.trim() || undefined,
+            needsPackVerification: item.needsPackVerification === true,
             detectedActives: parsed.actives,
             detectedAllergens: parsed.allergens,
             paoMonths: item.paoMonths ?? null,

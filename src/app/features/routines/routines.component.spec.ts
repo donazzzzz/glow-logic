@@ -21,7 +21,7 @@ describe("RoutinesComponent", () => {
       routineStep: "moisturizer",
       baseType: "water",
       ingredientsRaw: "Aqua, Glycerin, Propanediol",
-      dataSource: "Test fixture",
+      dataSource: "Manually added",
       detectedActives: [],
       detectedAllergens: [],
     };
