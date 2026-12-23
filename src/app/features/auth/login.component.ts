@@ -16,7 +16,7 @@ import { SessionService } from "../../core/services/session.service";
       @if (!session.isConfigured) {
         <p class="configuration-note" role="status">
           Supabase authentication is not configured. Add your project URL and
-          public anon key to the local environment to enable sign in.
+          public anon key to the app environment to enable sign in.
         </p>
       }
 
