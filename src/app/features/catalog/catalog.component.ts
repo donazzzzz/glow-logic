@@ -37,6 +37,46 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
             <option value="makeup">Makeup</option>
           </select>
         </div>
+        @if (store.category() === "skincare") {
+          <div>
+            <label for="catalog-skincare-step">Skincare step</label>
+            <select
+              id="catalog-skincare-step"
+              [ngModel]="store.skincareStep()"
+              (ngModelChange)="updateSkincareStep($event)"
+            >
+              <option value="all">All skincare steps</option>
+              <option value="makeup-remover">Makeup Remover</option>
+              <option value="cleanser">Cleanser</option>
+              <option value="toner">Toner</option>
+              <option value="serum">Serum</option>
+              <option value="eye-cream">Eye Cream</option>
+              <option value="moisturizer">Moisturizer</option>
+              <option value="spf">SPF</option>
+            </select>
+          </div>
+        }
+        @if (store.category() === "makeup") {
+          <div>
+            <label for="catalog-makeup-step">Makeup step</label>
+            <select
+              id="catalog-makeup-step"
+              [ngModel]="store.makeupStep()"
+              (ngModelChange)="updateMakeupStep($event)"
+            >
+              <option value="all">All makeup steps</option>
+              <option value="primer">Primer</option>
+              <option value="foundation">Foundation</option>
+              <option value="concealer">Concealer</option>
+              <option value="powder">Powder</option>
+              <option value="blush">Blush</option>
+              <option value="bronzer">Bronzer</option>
+              <option value="eyes-brows">Eyes & Brows</option>
+              <option value="lips">Lips</option>
+              <option value="setting-spray">Setting Spray</option>
+            </select>
+          </div>
+        }
         <div>
           <label for="catalog-tier">Price tier</label>
           <select
@@ -61,7 +101,11 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
             <div>
               <glow-product-card [product]="product" />
               <button type="button" (click)="toggleShelf(product)">
-                {{ shelf.hasProduct(product.id) ? "Remove from shelf" : "Add to shelf" }}
+                {{
+                  shelf.hasProduct(product.id)
+                    ? "Remove from shelf"
+                    : "Add to shelf"
+                }}
               </button>
             </div>
           }
@@ -121,6 +165,8 @@ export class CatalogComponent implements OnInit {
         this.store.setQuery(params.get("q") ?? "");
         this.store.setCategory(params.get("category"));
         this.store.setTier(params.get("tier"));
+        this.store.setSkincareStep(params.get("skincareStep"));
+        this.store.setMakeupStep(params.get("makeupStep"));
       });
   }
 
@@ -131,6 +177,16 @@ export class CatalogComponent implements OnInit {
 
   updateCategory(category: string): void {
     this.store.setCategory(category);
+    this.updateUrl();
+  }
+
+  updateSkincareStep(step: string): void {
+    this.store.setSkincareStep(step);
+    this.updateUrl();
+  }
+
+  updateMakeupStep(step: string): void {
+    this.store.setMakeupStep(step);
     this.updateUrl();
   }
 
@@ -155,6 +211,16 @@ export class CatalogComponent implements OnInit {
         category:
           this.store.category() === "all" ? null : this.store.category(),
         tier: this.store.tier() === "all" ? null : this.store.tier(),
+        skincareStep:
+          this.store.category() === "skincare" &&
+          this.store.skincareStep() !== "all"
+            ? this.store.skincareStep()
+            : null,
+        makeupStep:
+          this.store.category() === "makeup" &&
+          this.store.makeupStep() !== "all"
+            ? this.store.makeupStep()
+            : null,
       },
       queryParamsHandling: "merge",
       replaceUrl: true,

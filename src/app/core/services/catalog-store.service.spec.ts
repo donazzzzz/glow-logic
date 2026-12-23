@@ -32,10 +32,25 @@ describe("CatalogStoreService", () => {
       paoMonths: 12,
     },
     {
+      id: "cleanser-a",
+      name: "Gentle Cleanser",
+      brand: "Skin Lab",
+      category: "skincare",
+      routineStep: "cleanser",
+      tier: "drugstore",
+      baseType: "water",
+      ingredientsRaw: null,
+      dataSource: "Manually added",
+      detectedActives: [],
+      detectedAllergens: [],
+      paoMonths: 12,
+    },
+    {
       id: "lip-a",
       name: "Daily Lipstick",
       brand: "Color House",
       category: "makeup",
+      routineStep: "lips",
       tier: "drugstore",
       baseType: "unknown",
       ingredientsRaw: null,
@@ -75,6 +90,30 @@ describe("CatalogStoreService", () => {
     ]);
   });
 
+  it("filters skincare products by routineStep", () => {
+    store.setCategory("skincare");
+    store.setSkincareStep("cleanser");
+
+    expect(store.filteredProducts.map((product) => product.id)).toEqual([
+      "cleanser-a",
+    ]);
+
+    store.setSkincareStep("invalid");
+    expect(store.skincareStep()).toBe("all");
+  });
+
+  it("filters makeup products by routineStep", () => {
+    store.setCategory("makeup");
+    store.setMakeupStep("lips");
+
+    expect(store.filteredProducts.map((product) => product.id)).toEqual([
+      "lip-a",
+    ]);
+
+    store.setMakeupStep("invalid");
+    expect(store.makeupStep()).toBe("all");
+  });
+
   it("ignores unsupported category and tier values", () => {
     store.setCategory("invalid");
     store.setTier("pharmacy");
@@ -82,7 +121,7 @@ describe("CatalogStoreService", () => {
 
     expect(store.category()).toBe("all");
     expect(store.tier()).toBe("all");
-    expect(store.filteredProducts).toHaveLength(3);
+    expect(store.filteredProducts).toHaveLength(4);
   });
 
   it("preserves routineStep values when hydrating products from the seed", async () => {

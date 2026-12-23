@@ -49,6 +49,48 @@ describe("CatalogComponent URL filters", () => {
     expect(router.url).toContain("tier=drugstore");
   });
 
+  it("restores and updates the skincare step filter", async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(
+      "/catalog?category=skincare&skincareStep=cleanser",
+    );
+
+    const fixture = TestBed.createComponent(CatalogComponent);
+    const store = TestBed.inject(CatalogStoreService);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(store.category()).toBe("skincare");
+    expect(store.skincareStep()).toBe("cleanser");
+
+    fixture.componentInstance.updateSkincareStep("serum");
+    await fixture.whenStable();
+
+    expect(store.skincareStep()).toBe("serum");
+    expect(router.url).toContain("skincareStep=serum");
+  });
+
+  it("restores and updates the makeup step filter", async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl("/catalog?category=makeup&makeupStep=lips");
+
+    const fixture = TestBed.createComponent(CatalogComponent);
+    const store = TestBed.inject(CatalogStoreService);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(store.category()).toBe("makeup");
+    expect(store.makeupStep()).toBe("lips");
+
+    fixture.componentInstance.updateMakeupStep("blush");
+    await fixture.whenStable();
+
+    expect(store.makeupStep()).toBe("blush");
+    expect(router.url).toContain("makeupStep=blush");
+  });
+
   it("omits default filters and ignores invalid query parameter values", async () => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl("/catalog?category=bad&tier=bad");

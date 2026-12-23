@@ -94,9 +94,10 @@
 - Created the Home dashboard at `/` with live catalog, shelf, routine, and ingredient-coverage metrics, recent shelf/routine states, and links into the app. Reworked the shared navigation/footer and global typography, color tokens, focus styling, and responsive layout.
 - Used the user-provided makeup-swatches photo as the homepage hero image, stored locally at `public/images/homepage-makeup.webp` and verified in the browser.
 - Removed the Setting Spray-only dotted border, background, and padding so it matches the other routine steps.
+- Replaced the navigation dropdown with a three-line hamburger button and accessible left-side navigation panel. Added separate URL-bound skincare and makeup step filters to the catalog, so switching category reveals the matching routine-step choices.
 - Recovered 31 source caveats from the prior seed and stored them in `sourceNotes`. Added `needsPackVerification: true` to exactly those 31 records and badges in My Shelf list/detail views; shared Catalog and Trending cards remain uncluttered. The remaining records still require pack/reformulation verification and are not described as fully verified.
 - Rechecked compatibility diagnostics against populated catalog formulas: added catalog-based retinoid/acid, retinoid/benzoyl peroxide, vitamin C/copper peptide, and AM retinal/SPF coverage. Added retinoid `tretinoin` and vitamin C `3-o-ethyl ascorbic acid` parser synonyms found in the seed.
-- Verification: all 60 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
+- Verification: all 65 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
 
 ## 2026-12-23 (data normalization)
 

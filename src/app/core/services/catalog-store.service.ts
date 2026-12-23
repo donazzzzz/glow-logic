@@ -18,6 +18,26 @@ interface SeedProduct {
 
 export type CatalogCategory = "all" | "skincare" | "makeup";
 export type CatalogTier = "all" | "drugstore" | "high-end";
+export type CatalogSkincareStep =
+  | "all"
+  | "makeup-remover"
+  | "cleanser"
+  | "toner"
+  | "serum"
+  | "eye-cream"
+  | "moisturizer"
+  | "spf";
+export type CatalogMakeupStep =
+  | "all"
+  | "primer"
+  | "foundation"
+  | "concealer"
+  | "powder"
+  | "blush"
+  | "bronzer"
+  | "eyes-brows"
+  | "lips"
+  | "setting-spray";
 
 @Injectable({ providedIn: "root" })
 export class CatalogStoreService {
@@ -28,6 +48,8 @@ export class CatalogStoreService {
   readonly query = signal("");
   readonly category = signal<CatalogCategory>("all");
   readonly tier = signal<CatalogTier>("all");
+  readonly skincareStep = signal<CatalogSkincareStep>("all");
+  readonly makeupStep = signal<CatalogMakeupStep>("all");
 
   constructor() {
     void this.loadSeedProducts();
@@ -83,13 +105,51 @@ export class CatalogStoreService {
   }
 
   setCategory(category: string | null): void {
-    this.category.set(
-      category === "skincare" || category === "makeup" ? category : "all",
-    );
+    const nextCategory =
+      category === "skincare" || category === "makeup" ? category : "all";
+    this.category.set(nextCategory);
+    if (nextCategory !== "makeup") this.makeupStep.set("all");
+    if (nextCategory !== "skincare") this.skincareStep.set("all");
   }
 
   setTier(tier: string | null): void {
     this.tier.set(tier === "drugstore" || tier === "high-end" ? tier : "all");
+  }
+
+  setSkincareStep(step: string | null): void {
+    const allowed: readonly CatalogSkincareStep[] = [
+      "makeup-remover",
+      "cleanser",
+      "toner",
+      "serum",
+      "eye-cream",
+      "moisturizer",
+      "spf",
+    ];
+    this.skincareStep.set(
+      step && allowed.includes(step as CatalogSkincareStep)
+        ? (step as CatalogSkincareStep)
+        : "all",
+    );
+  }
+
+  setMakeupStep(step: string | null): void {
+    const allowed: readonly CatalogMakeupStep[] = [
+      "primer",
+      "foundation",
+      "concealer",
+      "powder",
+      "blush",
+      "bronzer",
+      "eyes-brows",
+      "lips",
+      "setting-spray",
+    ];
+    this.makeupStep.set(
+      step && allowed.includes(step as CatalogMakeupStep)
+        ? (step as CatalogMakeupStep)
+        : "all",
+    );
   }
 
   get filteredProducts(): Product[] {
@@ -101,7 +161,15 @@ export class CatalogStoreService {
             .toLowerCase()
             .includes(query)) &&
         (this.category() === "all" || product.category === this.category()) &&
-        (this.tier() === "all" || product.tier === this.tier()),
+        (this.tier() === "all" || product.tier === this.tier()) &&
+        (this.skincareStep() === "all" ||
+          (this.category() === "skincare" &&
+            product.category === "skincare" &&
+            product.routineStep === this.skincareStep())) &&
+        (this.makeupStep() === "all" ||
+          (this.category() === "makeup" &&
+            product.category === "makeup" &&
+            product.routineStep === this.makeupStep())),
     );
   }
 }

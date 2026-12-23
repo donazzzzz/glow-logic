@@ -1,11 +1,31 @@
-import { Component } from "@angular/core";
-import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { Component, inject, signal } from "@angular/core";
+import { Router, RouterLink, RouterOutlet } from "@angular/router";
 
 @Component({
   selector: "glow-root",
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterOutlet],
   templateUrl: "./app.html",
   styleUrl: "./app.css",
 })
-export class AppComponent {}
+export class AppComponent {
+  private readonly router = inject(Router);
+  readonly menuOpen = signal(false);
+
+  toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  currentRoute(): string {
+    return `/${this.router.url.split("?")[0].split("/").filter(Boolean)[0] ?? ""}`;
+  }
+
+  navigateTo(path: string): void {
+    this.closeMenu();
+    void this.router.navigateByUrl(path);
+  }
+}
