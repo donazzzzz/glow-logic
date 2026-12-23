@@ -1,25 +1,31 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
-import { SessionService } from '../../core/services/session.service';
-import { LoginComponent } from './login.component';
+import { TestBed } from "@angular/core/testing";
+import { provideRouter } from "@angular/router";
+import { SessionService } from "../../core/services/session.service";
+import { LoginComponent } from "./login.component";
 
-describe('LoginComponent', () => {
+describe("LoginComponent", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
-      providers: [provideRouter([])]
+      providers: [
+        provideRouter([]),
+        { provide: SessionService, useValue: { isConfigured: false } },
+      ],
     }).compileComponents();
   });
 
-  it('starts a demo session and navigates to the catalog', async () => {
+  it("explains that Supabase is unconfigured and disables auth actions", () => {
     const fixture = TestBed.createComponent(LoginComponent);
-    const session = TestBed.inject(SessionService);
-    const router = TestBed.inject(Router);
-    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    fixture.detectChanges();
 
-    fixture.componentInstance.signInAsDemo();
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll("button"),
+    ) as HTMLButtonElement[];
 
-    expect(session.isAuthenticated()).toBe(true);
-    expect(router.navigate).toHaveBeenCalledWith(['/catalog']);
+    expect(
+      fixture.nativeElement.querySelector(".configuration-note")?.textContent,
+    ).toContain("Supabase authentication is not configured");
+    expect(buttons).toHaveLength(2);
+    expect(buttons.every((button) => button.disabled)).toBe(true);
   });
 });

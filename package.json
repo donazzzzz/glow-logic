@@ -3,8 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "prepare:supabase-env": "node scripts/prepare-supabase-environments.mjs",
+    "prestart": "npm run prepare:supabase-env",
     "start": "ng serve",
+    "prebuild": "npm run prepare:supabase-env",
     "build": "ng build",
+    "prewatch": "npm run prepare:supabase-env",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "seed:products": "node supabase/seed/import-products.mjs",

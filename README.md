@@ -4,13 +4,17 @@ GlowLogic is a skincare and makeup companion designed to help people organize th
 
 ## Project status
 
-The Angular application currently includes a Home dashboard with live catalog, shelf, routine, and ingredient-coverage counts; an initial INCI parser; a sourced compatibility engine; a catalog with URL-bound search/category/price-tier filters; profile allergen exclusions; a global medical-disclaimer/footer; catalog spotlight products on Trending; and an optional-step routine builder. The catalog loads the 234-record supplied seed dataset at runtime. Catalog products, custom products, saved routines, and shelf items are currently kept in memory. **The application does not use Supabase at runtime yet.** A Supabase migration/import script is prepared, but the app is not connected and no remote database has been populated. Profile and persistent storage are still in progress.
+The Angular application currently includes a Home dashboard with live catalog, shelf, routine, and ingredient-coverage counts; Supabase email/password sign-in/sign-up with persisted session restoration and guarded routes; an initial INCI parser; a sourced compatibility engine; a catalog with URL-bound search/category/price-tier/makeup-step filters; profile allergen exclusions; a global medical-disclaimer/footer; catalog spotlight products on Trending; and an optional-step routine builder. Local authentication is configured through the ignored `src/environments/environment.ts`, while checked-in environment files remain placeholders. Live account creation/sign-in has not yet been verified. The catalog loads the 234-record seed at runtime. Catalog products, custom products, saved routines, shelf items, and profile exclusions are not persisted to Supabase yet; the migration/importer are prepared but no remote database has been populated.
 
 Catalog filters use the `q`, `category`, and `tier` query parameters, so a filtered catalog can be bookmarked or shared.
 
 See [AGENTS.md](./AGENTS.md) for approved requirements and [DEVLOG.md](./DEVLOG.md) for implementation decisions and verification notes.
 
 The December 14 checkpoint is deployed at [GlowLogic on Vercel](https://glow-logic.vercel.app). It currently uses demo authentication and in-memory catalog/shelf state. The Vercel project is connected to the `donazzzzz/glow-logic` GitHub repository for automatic deployments.
+
+### Supabase authentication setup
+
+Email/password sign-in, signup, session restoration, sign-out, and the profile route guard are implemented. Local development uses the ignored `src/environments/environment.ts`; this workspace now has its Supabase Project URL and public anon/publishable key configured there. `npm start` prepares a development environment from that file. Production builds use `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`) supplied as Vercel build environment variables; without them the app safely builds with auth disabled. Enable email/password auth in Supabase and allow the local and deployed URLs in Auth redirect settings. Never put a service-role key in browser code. A real account sign-in has not yet been verified.
 
 ## Data sources
 

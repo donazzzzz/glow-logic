@@ -9,6 +9,8 @@
 
 # Local Supabase credentials
 src/environments/environment.ts
+src/environments/environment.development.generated.ts
+src/environments/environment.production.generated.ts
 
 # Logs and system files
 npm-debug.log

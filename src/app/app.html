@@ -84,6 +84,14 @@
       Profile
     </button>
   </nav>
+  @if (session.isAuthenticated()) {
+  <div class="signed-in-menu">
+    @if (session.userEmail()) {
+    <span>{{ session.userEmail() }}</span>
+    }
+    <button type="button" (click)="signOut()">Sign out</button>
+  </div>
+  }
 </aside>
 }
 

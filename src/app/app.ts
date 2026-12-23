@@ -1,5 +1,6 @@
 import { Component, inject, signal } from "@angular/core";
 import { Router, RouterLink, RouterOutlet } from "@angular/router";
+import { SessionService } from "./core/services/session.service";
 
 @Component({
   selector: "glow-root",
@@ -10,6 +11,7 @@ import { Router, RouterLink, RouterOutlet } from "@angular/router";
 })
 export class AppComponent {
   private readonly router = inject(Router);
+  readonly session = inject(SessionService);
   readonly menuOpen = signal(false);
 
   toggleMenu(): void {
@@ -27,5 +29,11 @@ export class AppComponent {
   navigateTo(path: string): void {
     this.closeMenu();
     void this.router.navigateByUrl(path);
+  }
+
+  async signOut(): Promise<void> {
+    const error = await this.session.signOut();
+    this.closeMenu();
+    if (!error) await this.router.navigateByUrl("/login");
   }
 }
