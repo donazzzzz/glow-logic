@@ -8,12 +8,20 @@ import { SessionService } from '../../core/services/session.service';
   template: `
     <section>
       <h1>Profile</h1>
+      @if (session.preferencesStatus() === 'loading') {
+        <p role="status">Loading saved preferences...</p>
+      } @else if (session.preferencesStatus() === 'saving') {
+        <p role="status">Saving preferences...</p>
+      } @else if (session.preferencesStatus() === 'error') {
+        <p role="alert">Could not sync preferences. Check your connection and try again.</p>
+      }
       <fieldset>
         <legend>Ingredient exclusions</legend>
         @for (option of allergenOptions; track option.value) {
           <label>
             <input
               type="checkbox"
+              [disabled]="session.preferencesStatus() === 'loading'"
               [checked]="session.excludedAllergens().includes(option.value)"
               (change)="toggleAllergen(option.value)"
             />
@@ -45,7 +53,7 @@ export class ProfileComponent {
 
   toggleAllergen(category: AllergenCategory): void {
     const selected = this.session.excludedAllergens();
-    this.session.excludedAllergens.set(
+    void this.session.updateExcludedAllergens(
       selected.includes(category)
         ? selected.filter((value) => value !== category)
         : [...selected, category],

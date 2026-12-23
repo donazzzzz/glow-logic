@@ -112,6 +112,7 @@ export interface RoutineSlot {
 }
 
 export interface Routine {
+  id?: string;
   name: string;
   period: RoutinePeriod;
   slots: RoutineSlot[];

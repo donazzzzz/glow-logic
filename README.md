@@ -4,17 +4,17 @@ GlowLogic is a skincare and makeup companion designed to help people organize th
 
 ## Project status
 
-The Angular application currently includes a Home dashboard with live catalog, shelf, routine, and ingredient-coverage counts; Supabase email/password sign-in/sign-up with persisted session restoration and guarded routes; an initial INCI parser; a sourced compatibility engine; a catalog with URL-bound search/category/price-tier/makeup-step filters; profile allergen exclusions; a global medical-disclaimer/footer; catalog spotlight products on Trending; and an optional-step routine builder. Local authentication is configured through the ignored `src/environments/environment.ts`, while checked-in environment files remain placeholders. Live account creation/sign-in has not yet been verified. The catalog loads the 234-record seed at runtime. Catalog products, custom products, saved routines, shelf items, and profile exclusions are not persisted to Supabase yet; the migration/importer are prepared but no remote database has been populated.
+The Angular application currently includes a Home dashboard with live catalog, shelf, routine, and ingredient-coverage counts; Supabase email/password sign-in/sign-up with persisted session restoration and guarded routes; an initial INCI parser; a sourced compatibility engine; a catalog with URL-bound search/category/price-tier/makeup-step filters; profile allergen exclusions; a global medical-disclaimer/footer; catalog spotlight products on Trending; and an optional-step routine builder. A production account has been created, and the guarded profile route remained available after refresh. The catalog loads the 234-record seed at runtime. Profile exclusions, shelf items, and routines persist through Supabase; the production migrations and owner-scoped RLS policies are applied.
 
 Catalog filters use the `q`, `category`, and `tier` query parameters, so a filtered catalog can be bookmarked or shared.
 
 See [AGENTS.md](./AGENTS.md) for approved requirements and [DEVLOG.md](./DEVLOG.md) for implementation decisions and verification notes.
 
-The December 14 checkpoint is deployed at [GlowLogic on Vercel](https://glow-logic.vercel.app). It currently uses demo authentication and in-memory catalog/shelf state. The Vercel project is connected to the `donazzzzz/glow-logic` GitHub repository for automatic deployments.
+The app is deployed at [GlowLogic on Vercel](https://glow-logic.vercel.app) with Supabase email/password authentication. Catalog state is loaded from the local seed, shelf/routine state remains in-memory for signed-out use, and authenticated account data syncs through Supabase. The Vercel project is connected to the `donazzzzz/glow-logic` GitHub repository for automatic deployments.
 
 ### Supabase authentication setup
 
-Email/password sign-in, signup, session restoration, sign-out, and the profile route guard are implemented. Local development uses the ignored `src/environments/environment.ts`; this workspace now has its Supabase Project URL and public anon/publishable key configured there. `npm start` prepares a development environment from that file. Production builds use `SUPABASE_URL` and `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`) supplied as Vercel build environment variables; without them the app safely builds with auth disabled. Enable email/password auth in Supabase and allow the local and deployed URLs in Auth redirect settings. Never put a service-role key in browser code. A real account sign-in has not yet been verified.
+Email/password sign-in, signup, session restoration, sign-out, and the profile route guard are implemented. Local development uses the ignored `src/environments/environment.ts`; production uses `SUPABASE_URL` and `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY` from Vercel. Production auth is configured, and the Supabase Site URL is `https://glow-logic.vercel.app` with the production and local URLs in the redirect allowlist. A production account was created, the profile route remained accessible after refresh, and sign-out plus fresh account creation were confirmed. A separate fresh sign-in with existing credentials and the phone confirmation-link flow remain to be checked. Never put a secret or service-role key in browser code.
 
 ## Data sources
 
@@ -33,6 +33,15 @@ The app loads the seed file at runtime, so newly enriched records are available 
 3. Run `npm run seed:products` to upsert `supabase/seed/products.json` by product ID. To validate the data without connecting to Supabase, run `npm run seed:products -- --dry-run`.
 
 The migration allows public read access to catalog records; writes are performed by the one-time importer using the service-role key.
+
+### Applying account-persistence migrations
+
+In the Supabase SQL Editor, apply these migrations in timestamp order:
+
+1. `supabase/migrations/20261223220000_create_user_preferences.sql`
+2. `supabase/migrations/20261223230000_create_user_persistence.sql`
+
+These migrations enable user-owned row-level security for allergen preferences, shelf items, and routines. After applying them, verify refresh persistence and cross-user isolation with separate authenticated accounts.
 
 ## Safety and accessibility
 

@@ -97,12 +97,28 @@
 - Replaced the navigation dropdown with a three-line hamburger button and accessible left-side navigation panel. Added separate URL-bound skincare and makeup step filters to the catalog, so switching category reveals the matching routine-step choices.
 - Recovered 31 source caveats from the prior seed and stored them in `sourceNotes`. Added `needsPackVerification: true` to exactly those 31 records and badges in My Shelf list/detail views; shared Catalog and Trending cards remain uncluttered. The remaining records still require pack/reformulation verification and are not described as fully verified.
 - Rechecked compatibility diagnostics against populated catalog formulas: added catalog-based retinoid/acid, retinoid/benzoyl peroxide, vitamin C/copper peptide, and AM retinal/SPF coverage. Added retinoid `tretinoin` and vitamin C `3-o-ethyl ascorbic acid` parser synonyms found in the seed.
-- Replaced the demo login action with Supabase email/password sign-in and account creation, session restoration, sign-out, and an auth guard that waits for session initialization. Added a build-time config generator: local development reads ignored `environment.ts`, while production reads Vercel environment variables and falls back to placeholders without failing the build.
-- Created the Supabase project, confirmed email/password signup and email confirmation are enabled, set local/deployed auth redirect URLs, and configured the ignored local environment with the public project URL/key. Restarted `ng serve`; the login form now enables. No real account sign-in has been performed yet; Vercel variables and production redirects still need setup.
-- Verification: all 65 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
 
 ## 2026-12-23 (data normalization)
 
 - Populated `supabase/seed/products.json` with the complete 234-record ingredient dataset and normalized all product data sources. Removed the unused duplicate root JSON copy.
 - Normalized every `dataSource` to the approved labels: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, or Manually added. Added the source labels to the product model and importer/migration validation.
 - Verification summary: 234 populated ingredient lists; 205 Open Beauty Facts, 14 Incidecoder, 6 Skinsort, 8 Manually added, and 1 Official brand/manufacturer record.
+
+## 2026-12-23 (later session)
+
+- Replaced the demo login action with Supabase email/password sign-in and account creation, session restoration, sign-out, and an auth guard that waits for session initialization. Added a build-time config generator: local development reads ignored `environment.ts`, while production reads Vercel environment variables and falls back to placeholders without failing the build.
+- Created the Supabase project, confirmed email/password signup and email confirmation are enabled, set local/deployed auth redirect URLs, and configured the ignored local environment with the public project URL/key. Restarted `ng serve`; the login form now enables. No real account sign-in has been performed yet; Vercel variables and production redirects still need setup.
+- Verification: all 65 Angular tests pass, the production build includes the WebP asset, and browser checks at 1440px and 390px confirm the image loads, dashboard metrics fit in the desktop first view, mobile navigation has no horizontal overflow, and Setting Spray uses the standard slot style. Prettier and `git diff --check` pass.
+- Committed and pushed the Supabase authentication and Vercel build-environment setup (`dc9c7fc`), followed by a production auth-status copy correction (`8861296`). Vercel reports the latest production deployment as Ready.
+- Added the Supabase project URL and publishable key to Vercel Production variables. Set the Supabase Site URL to `https://glow-logic.vercel.app`; the redirect allowlist retains the production domain and local development URL.
+- The user created an account. Verified the production `/profile` route loads and remains available after a browser refresh, confirming the guarded route and session restoration. The user subsequently confirmed sign-out and fresh account creation work. A separate fresh sign-in with existing credentials and the phone confirmation-link flow remain to be checked.
+- One HTTP 400 appeared in the browser log during profile testing, but the page rendered and survived refresh. Its request source was not identified and should be checked if it recurs.
+- Verification: the full 65-test suite and production build passed during the auth implementation; the focused login test passed after the final copy edit; Vercel completed the latest production deployment. No shelf, routine, or profile data persistence to the database was added.
+
+## 2026-12-23 (persistence continuation)
+
+- Added a Supabase migration for authenticated shelf items and routines with row-level security. Shelf items store the full product snapshot and notes; routines store the routine name, AM/PM period, and slot selection.
+- Updated the shelf and routine stores to load account-owned records after authentication and clear local account data on sign-out. Signed-out users retain in-memory behavior, and routine saves now disclose whether the save is local or account-synced.
+- Profile exclusions continue to use the existing `user_preferences` table and RLS policies.
+- Applied the `user_preferences`, `shelf_items`, and `routines` migrations to the production Supabase project through the SQL editor.
+- Verification confirmed that all three tables exist and RLS is enabled. Policy inspection found 11 owner-scoped policies covering preference, shelf, and routine insert/read/update/delete operations.

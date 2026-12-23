@@ -235,7 +235,7 @@ import {
 
       @if (savedRoutines().length) {
         <section class="saved-routines" aria-labelledby="saved-title">
-          <h2 id="saved-title">Saved in this session</h2>
+          <h2 id="saved-title">Saved routines</h2>
           <ul>
             @for (routine of savedRoutines(); track $index) {
               <li>
@@ -554,6 +554,10 @@ export class RoutinesComponent {
   saveRoutine(): void {
     if (!this.canSave()) return;
     this.routineStore.save(this.currentRoutine());
-    this.saveMessage.set("Routine saved for this session.");
+    this.saveMessage.set(
+      this.session.isAuthenticated()
+        ? "Routine saved to your account."
+        : "Routine saved for this browser session. Sign in to sync.",
+    );
   }
 }
