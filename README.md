@@ -18,7 +18,9 @@ Email/password sign-in, signup, session restoration, sign-out, and the profile r
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](http://makeup-api.herokuapp.com), and the official brand/manufacturer sources listed on each product. EU CosIng is the planned reference for checking INCI names and synonyms. All 234 catalog records now have an `ingredientsRaw` value, and every record has a normalized `dataSource`: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, or Manually added. Thirty-one records also retain `sourceNotes` and `needsPackVerification` for partial, conflicting, reformulated, or unnormalized formulas; users should verify those products against the pack.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API` and its ingredient source remains `Open Beauty Facts (ODbL)`. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. Searches in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) confirmed `RETINAL`, `3-O-ETHYL ASCORBIC ACID`, `RETINOL`, `RETINYL PALMITATE`, and the Tretinoin (INN) record. A full audit of product INCI entries and aliases remains in progress. CosIng is an information database, not regulatory approval for an ingredient or product.
+
+Thirty-one records previously carried outdated package-verification caveats; they were manually reviewed against INKEEDecoder and use the approved `Incidecoder` source label. The stale caveats and verification flags have been removed.
 
 ### Adding Open Beauty Facts ingredient lists
 
@@ -28,7 +30,7 @@ The app loads the seed file at runtime, so newly enriched records are available 
 
 ### Importing the product dataset into Supabase
 
-1. Apply `supabase/migrations/20261203182000_create_products.sql` in the Supabase SQL Editor.
+1. Apply `supabase/migrations/20261203182000_create_products.sql`, then `supabase/migrations/20261224010000_add_ingredients_source.sql` in the Supabase SQL Editor.
 2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in your local shell. Do not commit the service-role key.
 3. Run `npm run seed:products` to upsert `supabase/seed/products.json` by product ID. To validate the data without connecting to Supabase, run `npm run seed:products -- --dry-run`.
 

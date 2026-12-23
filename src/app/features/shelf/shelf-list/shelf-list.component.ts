@@ -22,9 +22,6 @@ import { AsyncStateComponent } from "../../../shared/async-state/async-state.com
                   <p class="source-data-note">
                     Source note: {{ item.product.sourceNotes }}
                   </p>
-                  @if (item.product.needsPackVerification) {
-                    <p class="pack-review-note">Pack verification required</p>
-                  }
                 }
               </div>
               <button type="button" (click)="store.removeItem(item.id)">
@@ -47,15 +44,6 @@ import { AsyncStateComponent } from "../../../shared/async-state/async-state.com
         gap: 1rem;
         padding: 0.85rem 0;
         border-bottom: 1px solid #dfe5df;
-      }
-      .pack-review-note {
-        display: inline-block;
-        margin: 0.35rem 0 0;
-        padding: 0.25rem 0.45rem;
-        background: #f8ece5;
-        color: #8a4d32;
-        font-size: 0.72rem;
-        font-weight: 700;
       }
       .source-data-note {
         max-width: 52rem;

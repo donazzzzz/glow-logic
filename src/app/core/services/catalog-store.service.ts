@@ -12,8 +12,8 @@ interface SeedProduct {
   paoMonths?: number | null;
   ingredientsRaw?: string | null;
   dataSource?: ProductDataSource;
+  ingredientsSource?: ProductDataSource;
   sourceNotes?: string;
-  needsPackVerification?: boolean;
 }
 
 export type CatalogCategory = "all" | "skincare" | "makeup";
@@ -85,8 +85,11 @@ export class CatalogStoreService {
             baseType: parsed.baseType,
             ingredientsRaw,
             dataSource: item.dataSource ?? "Open Beauty Facts (ODbL)",
+            ingredientsSource:
+              item.ingredientsSource ??
+              item.dataSource ??
+              "Open Beauty Facts (ODbL)",
             sourceNotes: item.sourceNotes?.trim() || undefined,
-            needsPackVerification: item.needsPackVerification === true,
             detectedActives: parsed.actives,
             detectedAllergens: parsed.allergens,
             paoMonths: item.paoMonths ?? null,

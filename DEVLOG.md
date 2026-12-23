@@ -124,3 +124,12 @@
 - Verification confirmed that all three tables exist and RLS is enabled. Policy inspection found 11 owner-scoped policies covering preference, shelf, and routine insert/read/update/delete operations.
 - Browser verification on the deployed app confirmed account routine saving and refresh restoration, profile allergen selection and refresh restoration, and shelf add/remove plus refresh behavior. AM retinoid diagnostics correctly showed the missing-SPF caution and cleared it after SPF was assigned.
 - Removed the synthetic `Admin Persistence Check` routine after verification. Before cleanup, the SQL count returned one matching row; after the confirmed delete, the count returned zero, and the routine disappeared from the deployed app.
+
+## 2026-12-24 (product data review)
+
+- Applied the user's updated ingredient records and normalized the names of all 31 package-verification records. Changed the Tretin product name to `Tretinoin Cream 0.05%`; the waterproof Lash Princess name was already present in the user's JSON update.
+- Updated the 31 flagged products to the approved `Incidecoder` data-source label based on the user's manual INKEEDecoder review. Kept package-verification flags because online manual review does not confirm the exact package/formula in hand.
+- Follow-up: removed the obsolete `needsPackVerification` flags and stale `sourceNotes` from those 31 reviewed seed records, along with the shelf badge and importer flag mapping. Updated the README and source-note tests; no claim of in-person package verification is made.
+- Checked all 134 makeup catalog records against the 931-record Makeup API response. Only Benefit Hoola Matte Bronzer had an exact brand/name/product-type match; retained existing source labels for ambiguous candidates. Added a distinct `ingredientsSource` so Hoola can credit the Makeup API catalog entry without obscuring its Open Beauty Facts ingredient-list source.
+- Queried the [official EU CosIng advanced search](https://ec.europa.eu/growth/tools-databases/cosing/advanced) for `RETINAL`, `3-O-ETHYL ASCORBIC ACID`, `RETINOL`, `RETINYL PALMITATE`, and Tretinoin (INN). These records support the parser's existing mappings; the broader seed ingredient/synonym audit remains unfinished. CosIng is informational and does not establish regulatory approval.
+- Added an importer fallback and a products-table migration to backfill and persist `ingredients_source`. The migration has not been applied to the production Supabase project.

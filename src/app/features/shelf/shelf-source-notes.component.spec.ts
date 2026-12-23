@@ -12,10 +12,9 @@ const shelfProduct = {
   baseType: "oil" as const,
   ingredientsRaw: "Simmondsia Chinensis Seed Oil, Helianthus Annuus Seed Oil",
   dataSource: "Open Beauty Facts (ODbL)" as const,
-  sourceNotes: "Partial ingredient list; verify against the pack.",
+  sourceNotes: "Ingredient list manually reviewed against INKEEDecoder.",
   detectedActives: [],
   detectedAllergens: [],
-  needsPackVerification: true,
 };
 
 describe("Shelf source notes", () => {
@@ -34,10 +33,7 @@ describe("Shelf source notes", () => {
 
     expect(
       fixture.nativeElement.querySelector(".source-data-note")?.textContent,
-    ).toContain("Partial ingredient list");
-    expect(
-      fixture.nativeElement.querySelector(".pack-review-note")?.textContent,
-    ).toContain("Pack verification required");
+    ).toContain("manually reviewed against INKEEDecoder");
   });
 
   it("shows source notes on the shelf detail", () => {
@@ -50,9 +46,6 @@ describe("Shelf source notes", () => {
 
     expect(
       fixture.nativeElement.querySelector(".source-data-note")?.textContent,
-    ).toContain("verify against the pack");
-    expect(
-      fixture.nativeElement.querySelector(".pack-review-note")?.textContent,
-    ).toContain("Pack verification required");
+    ).toContain("manually reviewed against INKEEDecoder");
   });
 });

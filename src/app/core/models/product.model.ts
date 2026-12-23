@@ -32,8 +32,8 @@ export interface Product {
   baseType: BaseType;
   ingredientsRaw: string | null;
   dataSource: ProductDataSource;
+  ingredientsSource?: ProductDataSource;
   sourceNotes?: string;
-  needsPackVerification?: boolean;
   detectedActives: ActiveFamily[];
   detectedAllergens: AllergenCategory[];
   paoMonths?: number | null;

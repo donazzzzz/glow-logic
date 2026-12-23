@@ -15,6 +15,14 @@ if (args.filter((arg) => arg !== "--dry-run").length > 1) {
 }
 
 const products = JSON.parse(await readFile(dataPath, "utf8"));
+const dataSources = [
+  "Open Beauty Facts (ODbL)",
+  "Makeup API",
+  "Official brand/manufacturer",
+  "Skinsort",
+  "Incidecoder",
+  "Manually added",
+];
 
 function validateProducts(value) {
   if (!Array.isArray(value) || value.length === 0) {
@@ -47,24 +55,23 @@ function validateProducts(value) {
     ) {
       throw new Error(`Product at row ${row} has an invalid sourceNotes.`);
     }
+    if (!dataSources.includes(product.dataSource)) {
+      throw new Error(`Product at row ${row} has an unsupported dataSource.`);
+    }
+    if (
+      product.ingredientsSource !== undefined &&
+      !dataSources.includes(product.ingredientsSource)
+    ) {
+      throw new Error(
+        `Product at row ${row} has an unsupported ingredientsSource.`,
+      );
+    }
 
     if (!["skincare", "makeup"].includes(product.category)) {
       throw new Error(`Product at row ${row} has an unsupported category.`);
     }
     if (!["drugstore", "high-end"].includes(product.tier)) {
       throw new Error(`Product at row ${row} has an unsupported tier.`);
-    }
-    if (
-      ![
-        "Open Beauty Facts (ODbL)",
-        "Makeup API",
-        "Official brand/manufacturer",
-        "Skinsort",
-        "Incidecoder",
-        "Manually added",
-      ].includes(product.dataSource)
-    ) {
-      throw new Error(`Product at row ${row} has an unsupported dataSource.`);
     }
     if (
       product.paoMonths !== null &&
@@ -88,8 +95,8 @@ function validateProducts(value) {
       pao_months: product.paoMonths,
       ingredients_raw: product.ingredientsRaw,
       data_source: product.dataSource,
+      ingredients_source: product.ingredientsSource ?? product.dataSource,
       source_notes: product.sourceNotes?.trim() || null,
-      needs_pack_verification: product.needsPackVerification === true,
     };
   });
 }

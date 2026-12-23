@@ -21,9 +21,7 @@
     "routineStep": "makeup-remover",
     "paoMonths": 12,
     "ingredientsRaw": "Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Pelargonium Graveolens Flower Oil, Rosa Damascena Flower Oil, Ethylhexylglycerin, Limonene, Linalool",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Sephora UK and Chemist Warehouse lists. Centella is in the product name but not in either list; YesStyle says 11 ingredients.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-003",
@@ -34,10 +32,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "Aqua/Water, PEG-40 Hydrogenated Castor Oil, Glycine, Vitis Vinifera Seed Oil, Panthenol, Pantolactone, Glycerin, Sorbitol, Polyquaternium-10, Trisodium EDTA, Phenoxyethanol, Cetrimonium Chloride, BHT",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Skinsort plus Nivea UK. Brand marketing names an amino acid complex and licorice extract that are not in the list shown.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Aqua (Water), Poloxamer 184, Glycerin, Arginine Hcl, Glycyrrhiza Glabra Root Extract (Licorice Extract), Panthenol (Provitamin B5), Pantolactone, Disodium Cocoyl Glutamate, Sodium Cocoamphoacetate, Propylene Glycol, 1,2-Hexanediol, Citric Acid, Trisodium EDTA, Sodium Chloride, Phenoxyethanol, Cetrimonium Chloride",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-004",
@@ -72,10 +68,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, PEG-6 Caprylic/Capric Glycerides, Avena Sativa (Oat) Kernel Oil, Candelilla Cera, Silica, Tocopherol, Biosaccharide Gum-4, Helianthus Annuus (Sunflower) Seed Oil, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Ascorbyl Palmitate",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Union of Incidecoder and Skinsort lists for the original balm. A newer reformulation has a different list, so check the pack.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, PEG-6 Caprylic/​Capric Glycerides, Avena Sativa (Oat) Kernel Oil 3.0%, Candelilla Cera (Cire De Candelilla), Silica, Sorbitan Stearate, Tribehenin, PEG-60 Almond Glycerides, Avena Sativa (Oat) Kernel Flour 1.0%, Aqua (Water/​Eau), Benzyl Alcohol, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Ascorbyl Palmitate, Tocopherol, Biosaccharide Gum-4, Helianthus Annuus (Sunflower) Seed Oil",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-007",
@@ -86,10 +80,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Sorbitan Sesquioleate, Caprylic/Capric Triglyceride, Butyl Avocadate, Parfum, Helianthus Annuus Seed Oil, Azadirachta Bark Extract, Moringa Oleifera Seed Oil, Ocimum Sanctum Leaf Extract, Macadamia Ternifolia Seed Oil, Olea Europaea Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera Seed Oil, Heartleaf (Houttuynia Cordata) Extract",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Skinsort plus Soko Glam and Yami. Contains Parfum (fragrance).",
-    "needsPackVerification": true
+    "ingredientsRaw": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Sorbitan Sesquioleate, Caprylic/​Capric Triglyceride, Butyl Avocadate, Fragrance, Helianthus Annuus (Sunflower) Seed Oil, Macadamia Ternifolia Seed Oil, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Caprylyl Glycol, Ethylhexylglycerin, Curcuma Longa (Turmeric) Root Extract, Melia Azadirachta Flower Extract, Tocopherol, Melia Azadirachta Leaf Extract, Houttuynia Cordata Extract, Corallina Officinalis Extract, Melia Azadirachta Bark Extract, Moringa Oleifera Seed Oil, Ocimum Sanctum Leaf Extract",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-008",
@@ -100,10 +92,8 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Acrylates/Methoxy PEG-15 Methacrylate Copolymer, Phenoxyethanol, Butylene Glycol, Onsen-Sui, Vitis Vinifera Seed Oil, Parfum",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Skinsort and Incidecoder; sources say 20 ingredients, about 11 found. Contains Parfum.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Onsen-Sui, Phenoxyethanol, Butylene Glycol, Lithospermum Erythrorhizon Root Extract, Tocopheryl Acetate, Fragrance, Ethylhexylglycerin, Water, 1,2-Hexanediol, Bambusa Vulgaris Leaf/​Stem Extract, Aspalathus Linearis Extract, Angelica Archangelica Root Extract, Malpighia Glabra (Acerola) Fruit Extract, Polydiethyleneglycol Adipate/​Ipdi Copolymer, Acrylates/​Ammonium Methacrylate Copolymer, Acrylates/​Methoxy PEG-15 Methacrylate Copolymer",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-009",
@@ -114,10 +104,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 24,
-    "ingredientsRaw": "Ethylhexyl Palmitate, PEG-5 Glyceryl Triisostearate, Aqua/Water, Tocopherol, Phenoxyethanol",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Incidecoder; about 5 of roughly 9 ingredients found.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Ethylhexyl Palmitate, Carthamus Tinctorius (Safflower) Seed Oil, Caprylic/​Capric Triglyceride, Sorbeth-30 Tetraoleate, Polyethylene, Peg-5 Glyceryl Triisostearate, Water, Tocopherol, Phenoxyethanol",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-010",
@@ -128,10 +116,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Ocimum Sanctum Leaf Extract, Aqua/Water, Butylene Glycol, Disodium Phosphate, Citric Acid, Phenoxyethanol, Citral, Limonene, Linalool",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Sephora listing for a 3.4oz version. Other pages list about 29 ingredients and disagree on the formula, so check the pack.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Cetyl Ethylhexanoate, Caprylic/​Capric Triglyceride, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Polyethylene, Phenoxyethanol, Sorbitan Sesquioleate, Citrus Aurantifolia (Lime) Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Amino Esters-1, Citrus Aurantium Dulcis (Orange) Peel Oil, Amber Powder, Cananga Odorata Flower Oil, Coccinia Indica Fruit Extract, Solanum Melongena (Eggplant) Fruit Extract, Curcuma Longa (Turmeric) Root Extract, Ocimum Sanctum Leaf Extract, Corallina Officinalis Extract, Moringa Oleifera Seed Oil, Zingiber Officinale (Ginger) Root Oil, Helianthus Annuus (Sunflower) Seed Oil, Water/​Aqua/​Eau, Glycerin, Butylene Glycol, Echinacea Purpurea Root Extract, Carica Papaya (Papaya) Fruit Extract, Moringa Pterygosperma Seed Extract, Disodium Phosphate, Citric Acid",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-011",
@@ -154,10 +140,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Olea Europaea Fruit Oil, Vitis Vinifera Seed Oil, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-8 Isostearate, Tocopheryl Acetate",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Skinsort and Skinsignal; sources say 18-19 ingredients. Sea buckthorn and persimmon are marketed but not in the list found.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Olea Europaea (Olive) Fruit Oil, Vitis Vinifera (Grape) Seed Oil, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-8 Isostearate, Cera Microcristallina (Microcrystalline Wax/​Cire Microcristalline), Hippophae Rhamnoides Fruit Oil, Ceresin, Synthetic Wax, Orbignya Oleifera Seed Oil, Diospyros Kaki Fruit Extract, Aniba Rosaeodora (Rosewood) Wood Oil, Citrus Paradisi (Grapefruit) Peel Oil, Rosmarinus Officinalis Leaf Oil, Tocopheryl Acetate, 1,2-Hexanediol, Bis-Diglyceryl Polyacyladipate-2, Ethylene/​Propylene Copolymer",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-013",
@@ -168,10 +152,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Sodium Laureth Sulfate, PEG-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, PEG-120 Methyl Glucose Dioleate, Zinc PCA, Sodium Hydroxide, Caprylyl Glycol, Citric Acid, Sodium Benzoate, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "CONFLICT: Shopee listing shows no fragrance; Skincarisma says it contains fragrance. Check the box before allergen use.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Water, Sodium Laureth Sulfate, Peg-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, Peg-120 Methyl Glucose Dioleate, Zinc Pca, Sodium Hydroxide, Citric Acid, Sodium Benzoate, Phenoxyethanol, Caprylyl Glycol, Parfum/​Fragrance",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-014",
@@ -218,10 +200,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Sodium Cocoamphoacetate, Salicylic Acid",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. 3 of the 7-8 ingredients found across retailer and database pages. Incidecoder lists it under the older DermoPurifyer name.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Aqua, Sodium Cocoamphoacetate, Propylene Glycol, Sodium Laureth Sulfate, Sodium Chloride, Citric Acid, Sodium Benzoate, Salicylic Acid",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-018",
@@ -268,10 +248,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Betaine Salicylate, Melaleuca Alternifolia (Tea Tree) Leaf Oil",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Only actives found, from the gel cleanser listing. Do not use the non-gel 'Low pH Good Morning Cleanser' list, which is a different product.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Sodium Chloride, Polysorbate 20, Styrax Japonicus Branch/​Fruit/​Leaf Extract, Butylene Glycol, Saccharomyces Ferment, Cryptomeria Japonica Leaf Extract, Nelumbo Nucifera Leaf Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Allantoin, Caprylyl Glycol, Ethylhexylglycerin, Betaine Salicylate, Citric Acid, Ethyl Hexanediol, 1,2-Hexanediol, Trisodium Ethylenediamine Disuccinate, Sodium Benzoate, Disodium EDTA",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-022",
@@ -282,10 +260,8 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, PEG-6 Caprylic/Capric Glycerides, Propanediol, Methyl Gluceth-20, Poloxamer 184, Caprylic/Capric Triglyceride, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Allantoin, Xylitylglucoside, Anhydroxylitol, Xylitol, Citric Acid, Phenoxyethanol, Ethylhexylglycerin, Panthenol, Glycerin, Glucose",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "Union of Skinsort, Skincarisma and Skin Skool Beauty. 17 names matches Skincarisma's count, so probably complete. Fragrance-free per Skincarisma. A 'Low pH Gentle Cleanser' listing may be this product under a new name, so check the box.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Water, PEG-6 Caprylic/​Capric Glycerides, Propanediol, Methyl Gluceth-20, Poloxamer 184, Caprylic/​Capric Triglyceride, Hydroxyethyl Acrylate/​Sodium Acryloyldimethyl Taurate Copolymer, Ammonium Acryloyldimethyltaurate/​VP Copolymer, Panthenol, Allantoin, Xylitylglucoside, Anhydroxylitol, Xylitol, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-023",
@@ -308,10 +284,8 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Tetrahexyldecyl Ascorbate, Glycerin, Panthenol, Sodium Glycolate, Sodium Formate, Hexyl Cinnamal, Linalool, Limonene, Chlorophyllin-Copper Complex (CI 75810), Gluconolactone, Sodium Chloride, Citric Acid, Camellia Sinensis Leaf Extract, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Sodium Hydroxide, Parfum",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. 18 of about 35 ingredients found (Skincarisma, Sephora, Incidecoder). Contains fragrance.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Water/​Aqua/​Eau (Aqua), Sodium Cocoyl Glutamate, Cocamidopropyl Betaine, Panthenol (Vitamin B5), Tocopheryl Acetate (Vitamin E), Ascorbic Acid (Vitamin C), Butylene Glycol, Brassica Oleracea (Kale) Leaf Extract, Spinacia Oleracea (Spinach) Leaf Extract, Camellia Sinensis (Green Tea) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Medicago Sativa (Alfalfa) Extract, Aloe Barbadensis (Aloe Vera) Leaf Extract, Lecithin, Hydroxypropyl Methylcellulose, Phenoxyethanol, Potassium Sorbate, Glycerin, Sodium Benzoate, Natural Fragrance, Ci 75810 (Chlorophyll)",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-025",
@@ -334,10 +308,8 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Glycerin, Sorbitol, Propanediol, Coco-Glucoside, Caprylyl/Capryl Glucoside, Disodium Cocoamphodiacetate, Glyceryl Caprylate, Butylene Glycol, Camellia Sinensis Leaf Extract, Tocopherol",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. 11 of about 16 ingredients found, from Sephora, Skincarisma and Skinsort.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Purified Water, Glycerin, Sorbitol, Propanediol, Coco-Glucoside, Caprylyl/​Capryl Glucoside, Disodium Cocoamphodiacetate, Disodium Cocoyl Glutamate, Sodium Chloride, Citric Acid, Glyceryl Caprylate, Disodium EDTA, Ethylhexylglycerin, Butylene Glycol, Tocopherol, Camellia Sinensis Leaf Extract",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-027",
@@ -361,9 +333,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycolic Acid, Rosa Damascena Flower Water, Centaurea Cyanus Flower Water, Aloe Barbadensis Leaf Water, Propanediol, Glycerin, Triethanolamine, Aminomethyl Propanol, Panax Ginseng Root Extract, Tasmannia Lanceolata Fruit/Leaf Extract, Aspartic Acid, Alanine, Glycine, Serine, Valine, Isoleucine, Proline, Threonine, Histidine, Phenylalanine, Glutamic Acid, Arginine, PCA, Sodium PCA, Sodium Lactate, Fructose, Glucose, Sucrose, Urea, Hexyl Nicotinate, Dextrin, Citric Acid, Polysorbate 20, Gellan Gum, Trisodium Ethylenediamine Disuccinate, Sodium Chloride, Hexylene Glycol, Potassium Sorbate, Sodium Benzoate, 1,2-Hexanediol, Caprylyl Glycol",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "Retailer copy of the label (Next UK) through Sodium Chloride; the last five names are from Skinsort. Sources give different counts (42 vs about 46), so check the bottle.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-029",
@@ -398,10 +368,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water, Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Oryza Sativa Powder, Salicylic Acid, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, verify on pack before allergen use. Tesco list is cut off; the rest is from Skincarisma and Skinsort (13 ingredients per Skincarisma). Contains alcohol (denat.) and Parfum.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water (Grape Fruit Water), Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Salicylic Acid, and Parfum/Fragrance",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-032",
@@ -448,10 +416,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Limnanthes Alba (Meadowfoam) Seed Oil, Polyglutamic Acid, Pullulan, Saccharide Isomerate, Xanthan Gum, Centella Asiatica Extract, Gluconolactone, Sphingolipids, Glucose Sesquistearate, Cetearyl Glucoside",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL (16 of ~28): union of Boots.ie (14 names, 150ml Hydrating Milky Toner) and Ulta (2 names). Skinsort says 28 ingredients. Order after the first 14 unverified.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Aqua, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Limnanthes Alba (Meadowfoam) Seed Oil, Polyglutamic Acid, Pullulan, Saccharide Isomerate, Xanthan Gum, Centella Asiatica Extract, Gluconolactone, Sphingolipids, Sodium Citrate, Beta-Glucan, Tocopherol, Ceramide NP, Citric Acid, Carbomer, Ethylhexylglycerin, Polyglyceryl-3 Methylglucose Distearate, Tromethamine, Symphytum Officinale Root Extract, Hydrogenated Lecithin, Sodium Phytate, Sodium Hyaluronate, Methyl Glucose Sesquistearate, Cetearyl Glucoside",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-036",
@@ -463,9 +429,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycolic Acid, Sodium Hydroxide, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Water, Alanine, Glutamic Acid, Aspartic Acid, Hexyl Nicotinate, Panax Ginseng Root Extract, Ethylhexylglycerin, Disodium EDTA, Biotin, Panthenol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Parfum, Caramel, CI 14700",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL (22 of ~29): union of Next AF0119 PDF (truncated, 7 names) and Skinsort (15 names, first part missing). Sephora and Lookfantastic confirm colour CI 14700. Versions may differ; Parfum present per Skinsort. Check the bottle.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-037",
@@ -477,9 +441,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Betaine, Glycerin, Propanediol, Scutellaria Baicalensis Root Extract, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Xanthan Gum, Cellulose Gum, 1,2-Hexanediol, Butylene Glycol, Pulsatilla Koreana Extract, Zanthoxylum Piperitum Fruit Extract, Usnea Barbata (Lichen) Extract, Aspergillus Ferment, Sodium Gluconate, Hyaluronic Acid, Beta-Glucan, Tamarindus Indica Seed Gum, Panax Ginseng Root Extract, Glucose, Cyclodextrin",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "Incidecoder (Free of Alcohol & Fragrance version, list supplied by user). Earlier Open Beauty Facts list was the scented version and has been replaced.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-038",
@@ -527,9 +489,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Galactomyces Ferment Filtrate, Butylene Glycol, Sodium Benzoate, Sorbic Acid, Methylparaben",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL (6 of 7): Skinsort and Skincarisma name the Pitera Original essence (7 ingredients); Incidecoder confirms Water and Galactomyces Ferment Filtrate. The 7th name is not found. Order after Water approximate.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-042",
@@ -553,23 +513,19 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Hyaluronate, Panthenol, Arginine, Allantoin",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL (8 of ~12): Mightyape first 5 names (list cut off at 'Sodium'), with Sodium Hyaluronate from its benefits text; Incidecoder confirms Panthenol and Arginine. Skinsort says 12 ingredients. Order after the first 5 unverified.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-044",
     "legacyCode": "S16",
     "brand": "Tretin",
-    "name": "Tretinoin Cream / Gel (0.025% / 0.05%)",
+    "name": "Tretinoin Cream 0.05%",
     "category": "skincare",
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "Tretinoin, Polyethylene Glycol Stearate, Glyceryl Stearate, PEG-100 Stearate, Cetyl Alcohol, Stearyl Alcohol, Squalane, Butylhydroxyanisole, Butylhydroxytoluene, Propylparaben, Stearic Acid, Carbomer, Glycerin, Methylparaben, Disodium EDTA, Triethanolamine, Isopropyl Myristate, Sorbic Acid, Aqua/Water",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "CHECK: the list gives Tretinoin 0.05% only, but the product is 0.025% / 0.05%. Contains parabens. Prescription product: check the pharmacy label.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Tretinoin, PEG-4 Olivate, Olive Oil PEG-7 Esters, Methyl Hydroxybenzoate, Propyl Hydroxybenzoate, Propylene Glycol, Silicon Oil, Caprylic/​Capric Triglyceride, Carbomer, Triethanolamine, Purified Water",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-045",
@@ -581,9 +537,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "COMPLETE per one source (11 names): Next AF4859 PDF for the 60ml size. Single source; check the bottle.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-046",
@@ -595,9 +549,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Sodium Hyaluronate, Propanediol, Pentylene Glycol, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Trisodium Ethylenediamine Disuccinate, Citric Acid, Ethoxydiglycol, Caprylyl Glycol, Hexylene Glycol, Ethylhexylglycerin, Phenoxyethanol, Chlorphenesin",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL, VERSION CONFLICT: Original Formulation only. First 6 names from Next AF4757 PDF (truncated); remaining 8 from Cosmetics & Toiletries label read (ordering not verified). The Ordinary has several versions (with ceramides, 2024 reformulation); Skinsort lists 23 ingredients for a different version. Check the bottle.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-047",
@@ -645,9 +597,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Alcohol Denat., Propylene Glycol, Panthenol, Pentylene Glycol, Dimethicone, PEG-6 Caprylic/Capric Glycerides, Alpinia Galanga Leaf Extract, Calcium Chloride, Glyceryl Isostearate, Madecassoside PPG-6-Decyltetradeceth-30, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Algin, Adenosine, Ammonium Polyacryloyldimethyl Taurate, Propanediol, Hydrolyzed Hyaluronic Acid, Hydroxyacetophenone, Caprylic/Capric Triglyceride, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Acetyl Glucosamine, Xanthan Gum, Butylene Glycol, 1,2-Hexanediol, Tocopherol, Phenoxyethanol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "CHECK: list contains Parfum and Alcohol Denat. Earlier US and UK listings for this product differed, so check the box.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-051",
@@ -671,9 +621,7 @@
     "routineStep": "serum",
     "paoMonths": 3,
     "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Ferulic Acid, Tocopherol, Ethylhexylglycerin, Sodium Hydroxide",
-    "dataSource": "Incidecoder",
-    "sourceNotes": "PARTIAL (6 of 10): Incidecoder (Aqua), German Drugstore and Skinsignal (Ascorbic Acid, Ferulic Acid, Tocopherol), Skincarisma (Ethylhexylglycerin, Sodium Hydroxide). Skincarisma says 10 total; no full list found. Order unverified. Fragrance-free per Skincarisma.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-053",
@@ -708,10 +656,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "Benzoyl Peroxide, Carbomer Homopolymer Type C, Carbomer Interpolymer Type A, Decyl Glucoside, Dimethicone, Dioctyl Sodium Sulfosuccinate, Glycerin, Palmitic Acid, Polyacrylate Crosspolymer-6, Polyoxyl 40 Stearate, Propanediol, Aqua/Water, Silica, Sodium Chloride, Sodium Citrate, Sodium Hydroxide, Sodium Laurylglucosides Hydroxypropylsulfonate, Sorbitan Stearate, Stearic Acid, T-Butyl Alcohol, Xanthan Gum",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "Consistent with the current list on Skinsort (carbomer, sorbitan stearate, stearic acid, xanthan gum, laurylglucosides). The acne.org list with methylparaben and mineral oil is an older formula, so it is not used.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Benzoyl Peroxide, Cetearyl Alcohol, Cocamidopropyl Betaine, Glycerin, Glycolic Acid, Hydrogenated Castor Oil, Imidurea, Lactic Acid, Methylparaben, Mineral Oil, PEG-14M, Potassium Lauryl Sulfate, Potassium Phosphate, Purified Water, Sodium Hydroxide, Sodium Lauryl Sulfate, Sodium PCA, Titanium Dioxide, Zea Mays (Corn) Starch",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-056",
@@ -735,9 +681,7 @@
     "routineStep": "serum",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Glycerin, Ethylhexylglycerin, Stearic Acid, Polysorbate 60, Sorbitan Isostearate, BHT, Vanilla Planifolia Fruit Extract, Dipteryx Odorata Bean Extract, Coumarin, Retinaldehyde, Tocopherol, CI 14700, CI 77891",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "PARTIAL (at least 13 names, plus 2 actives): Skinsort list (13 names) is missing the retinal active. Retinaldehyde and Tocopherol (Vitamin E) come from Sephora's highlights; Hyaluronic Acid is also listed there but its INCI name and position are not confirmed. Order unverified. Contains Coumarin (fragrance allergen).",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-058",
@@ -1229,9 +1173,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Zinc Oxide, Lactic Acid, Glycolic Acid, Citric Acid, Hyaluronic Acid, Niacinamide, Panthenol, Tocopherol, Helianthus Annuus Seed Oil, Polysorbate 20, Phenoxyethanol, Ethylhexylglycerin",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "NOT NORMALISED: list is in Portuguese and was left as-is. Needs an English INCI list.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-099",
@@ -2251,7 +2193,8 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Synthetic Fluorphlogopite, Mica, Calcium Carbonate, Lauroyl Lysine, Zinc Stearate, Boron Nitride, Caprylic/Capric Triglyceride, Silica, Oryza Sativa (Rice) Bran Wax, Bis-Diglyceryl Polyacyladipate-2, Ethylhexylglycerin, Sodium Dehydroacetate, Passiflora Edulis Seed Oil, Tocopherol, Helianthus Annuus (Sunflower) Seed Oil, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide), CI 15850 (Red 7), CI 77007 (Ultramarines), CI 19140 (Yellow 5 Lake), CI 42090 (Blue 1 Lake), CI 77742 (Manganese Violet)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Makeup API",
+    "ingredientsSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "makeup-084",
@@ -2437,15 +2380,13 @@
     "id": "makeup-099",
     "legacyCode": "M80",
     "brand": "essence",
-    "name": "Lash Princess False Lash Effect Mascara",
+    "name": "Lash Princess False Lash Effect Waterproof Mascara",
     "category": "makeup",
     "tier": "drugstore",
     "routineStep": "eyes-brows",
     "paoMonths": 6,
-    "ingredientsRaw": "Aqua/Water, Cera Alba (Beeswax), Paraffin, Glyceryl Stearate, Oryza Sativa (Rice) Bran Wax, Butylene Glycol, Palmitic Acid, Acacia Senegal Gum, Polybutene, Copernicia Cerifera (Carnauba) Wax, Phenoxyethanol, Potassium Sorbate, CI 77499, Aminomethyl Propanol, Stearic Acid, VP/Eicosene Copolymer, Tocopherol, Hydroxyethylcellulose, Dimethicone, Polyester-4, Ethylhexylglycerin, Sodium Nitrate",
-    "dataSource": "Open Beauty Facts (ODbL)",
-    "sourceNotes": "NOT NORMALISED: packaging text (address, size) is mixed into the list and the carnauba wax name is split. Needs cleaning from the label.",
-    "needsPackVerification": true
+    "ingredientsRaw": "Isododecane, Cera Microcristallina (Microcrystalline Wax), Aqua (Water), Vp/​Eicosene Copolymer, Euphorbia Cerifera (Candelilla) Wax, Trimethylsiloxysilicate, Talc, Copernicia Cerifera (Carnauba) Wax, Disteardimonium Hectorite, Propylene Glycol, Silica, Sorbitan Isostearate, Panthenol, Simmondsia Chinensis (Jojoba) Seed Oil, Tocopherol, Propylene Carbonate, Trimethyl Pentanyl Diisobutyrate, Ethylhexylglycerin, Phenoxyethanol, Potassium Sorbate, Ci 77499 (Iron Oxides)",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-100",
@@ -2853,9 +2794,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Diisostearyl Malate, Hydrogenated Polyisobutene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Hydrogenated Poly(C6-14 Olefin), Polybutene, Microcrystalline Wax / Cera Microcristallina, Butyrospermum Parkii (Shea) Butter, Synthetic Wax, Ethylene/Propylene/Styrene Copolymer, Sucrose Tetrastearate Triacetate, Mica, Euphorbia Cerifera (Candelilla) Wax, Candelilla Wax Esters, Astrocaryum Murumuru Seed Butter, Titanium Dioxide (CI 77891), Parfum, Glyceryl Caprylate, Polyglyceryl-2 Diisostearate, Butylene/Ethylene/Styrene Copolymer, Copernicia Cerifera (Carnauba) Wax, Methicone, Polyglyceryl-2 Triisostearate, Cocos Nucifera (Coconut) Oil, Yellow 6 Lake (CI 15985), Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Red 6 (CI 15850), Ascorbic Acid, Aqua/Water, Glycerin, Propanediol, BHT, Punica Granatum Fruit Juice, Rubus Idaeus (Raspberry) Juice, Vitis Vinifera (Grape) Juice",
-    "dataSource": "Manually added",
-    "sourceNotes": "NOT NORMALISED: this is a product description, not an ingredient list. Needs the real list.",
-    "needsPackVerification": true
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-134",

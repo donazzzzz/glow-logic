@@ -135,7 +135,8 @@ describe("CatalogStoreService", () => {
           category: "makeup",
           routineStep: "bronzer",
           ingredientsRaw: "",
-          dataSource: "Manually added",
+          dataSource: "Makeup API",
+          ingredientsSource: "Open Beauty Facts (ODbL)",
         },
       ],
     } as Response);
@@ -144,6 +145,10 @@ describe("CatalogStoreService", () => {
     await seededStore.loadSeedProducts();
 
     expect(seededStore.products()[0].routineStep).toBe("bronzer");
+    expect(seededStore.products()[0].dataSource).toBe("Makeup API");
+    expect(seededStore.products()[0].ingredientsSource).toBe(
+      "Open Beauty Facts (ODbL)",
+    );
     fetchSpy.mockRestore();
   });
 });

@@ -43,7 +43,7 @@ describe("ProductCardComponent", () => {
     fixture.componentInstance.product = {
       ...product,
       ingredientsRaw: "Aqua, Glycerin, Propanediol",
-      sourceNotes: "Partial ingredient list; verify against the pack.",
+      sourceNotes: "Ingredient list manually reviewed against INKEEDecoder.",
     };
     fixture.detectChanges();
 
