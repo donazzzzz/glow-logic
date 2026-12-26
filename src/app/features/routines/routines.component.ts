@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+import { AlternativeFinderService } from "../../core/services/alternative-finder.service";
 import { CompatibilityEngineService } from "../../core/services/compatibility-engine.service";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { InciParserService } from "../../core/services/inci-parser.service";
@@ -17,11 +18,17 @@ import {
 } from "../../core/models/routine.model";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
+import { RoutineAlternativesComponent } from "./routine-alternatives.component";
 
 @Component({
   selector: "glow-routines",
   standalone: true,
-  imports: [FormsModule, AsyncStateComponent, WarningListComponent],
+  imports: [
+    FormsModule,
+    AsyncStateComponent,
+    WarningListComponent,
+    RoutineAlternativesComponent,
+  ],
   template: `
     <section class="routine-builder" aria-labelledby="routine-title">
       <header class="page-header">
@@ -281,7 +288,10 @@ import { WarningListComponent } from "../../shared/warning-list/warning-list.com
       </form>
 
       <section class="diagnostics" aria-labelledby="diagnostics-title">
-        <h2 id="diagnostics-title">Routine diagnostics</h2>
+        <h2 #diagnosticsTitle id="diagnostics-title" tabindex="-1">
+          Routine diagnostics
+        </h2>
+        <p role="status">{{ swapMessage() }}</p>
         @if (session.preferencesLoadFailed()) {
           <p role="status">
             The ingredients you avoid could not be loaded, so this routine was
@@ -292,6 +302,15 @@ import { WarningListComponent } from "../../shared/warning-list/warning-list.com
           <glow-warning-list [warnings]="warnings()" />
         } @else {
           <p>No compatibility warnings for the currently assigned products.</p>
+        }
+        @if (alternatives().length) {
+          <glow-routine-alternatives
+            [alternatives]="alternatives()"
+            (choose)="
+              useAlternative($event.step, $event.product);
+              diagnosticsTitle.focus()
+            "
+          />
         }
       </section>
     </section>
@@ -445,6 +464,7 @@ import { WarningListComponent } from "../../shared/warning-list/warning-list.com
 export class RoutinesComponent {
   readonly catalog = inject(CatalogStoreService);
   private readonly compatibilityEngine = inject(CompatibilityEngineService);
+  private readonly alternativeFinder = inject(AlternativeFinderService);
   private readonly inciParser = inject(InciParserService);
   readonly routineStore = inject(RoutineStoreService);
   private readonly shelf = inject(ShelfStoreService);
@@ -464,6 +484,7 @@ export class RoutinesComponent {
   readonly saveMessage = signal("");
   readonly saving = signal(false);
   readonly listMessage = signal("");
+  readonly swapMessage = signal("");
   readonly customDrafts = signal<
     Partial<Record<RoutineStep, { name: string; ingredients: string }>>
   >({});
@@ -480,11 +501,27 @@ export class RoutinesComponent {
     period: this.period(),
     slots: this.slots(),
   }));
+  private readonly checkedRoutine = computed<Routine>(() => ({
+    ...this.currentRoutine(),
+    slots: this.slotsWithOpenedDates(),
+  }));
   readonly warnings = computed(() =>
     this.compatibilityEngine.evaluate(
-      { ...this.currentRoutine(), slots: this.slotsWithOpenedDates() },
+      this.checkedRoutine(),
       this.session.excludedAllergens(),
     ),
+  );
+  /** Not offered while it is unknown which ingredients the user avoids. */
+  readonly alternatives = computed(() =>
+    this.session.preferencesLoadFailed() ||
+    this.session.preferencesStatus() === "loading"
+      ? []
+      : this.alternativeFinder.find(
+          this.checkedRoutine(),
+          this.warnings(),
+          this.catalog.products(),
+          this.session.excludedAllergens(),
+        ),
   );
 
   /** Opened dates belong to the shelf, so routines read them from there. */
@@ -527,10 +564,22 @@ export class RoutinesComponent {
     if (!(target instanceof HTMLSelectElement)) return;
     const product =
       this.catalog.products().find((item) => item.id === target.value) ?? null;
+    this.assignProduct(step, product);
+  }
+
+  useAlternative(step: RoutineStep, product: Product): void {
+    this.assignProduct(step, product);
+    this.swapMessage.set(
+      `${product.name} is now in this routine. Save the routine to keep it.`,
+    );
+  }
+
+  private assignProduct(step: RoutineStep, product: Product | null): void {
     this.slots.update((slots) =>
       slots.map((slot) => (slot.step === step ? { ...slot, product } : slot)),
     );
     this.saveMessage.set("");
+    this.swapMessage.set("");
   }
 
   customName(step: RoutineStep): string {
@@ -583,15 +632,13 @@ export class RoutinesComponent {
       detectedAllergens: parsed.allergens,
     };
 
-    this.slots.update((slots) =>
-      slots.map((slot) => (slot.step === step ? { ...slot, product } : slot)),
-    );
-    this.saveMessage.set("");
+    this.assignProduct(step, product);
   }
 
   async saveRoutine(): Promise<void> {
     if (!this.canSave() || this.saving()) return;
     this.saveMessage.set("");
+    this.swapMessage.set("");
     this.listMessage.set("");
     this.saving.set(true);
     const routine = this.currentRoutine();
@@ -662,6 +709,7 @@ export class RoutinesComponent {
     this.slots.set(slots);
     this.customDrafts.set(drafts);
     this.saveMessage.set("");
+    this.swapMessage.set("");
     this.listMessage.set("");
     this.cleanForm = JSON.stringify(this.currentRoutine());
   }

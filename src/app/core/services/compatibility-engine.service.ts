@@ -10,10 +10,11 @@ import {
   WarningSeverityLabel,
 } from "../models/compatibility.model";
 import { Routine, RoutineSlot, RoutineStep } from "../models/routine.model";
-import { InciParserService } from "./inci-parser.service";
+import { InciParseResult, InciParserService } from "./inci-parser.service";
 import { isPastUseBy } from "./shelf-life";
 
-const FACE_BASE_STEPS = new Set<RoutineStep>([
+/** Steps whose formula bases are compared with each other. */
+export const FACE_BASE_STEPS: ReadonlySet<RoutineStep> = new Set<RoutineStep>([
   "moisturizer",
   "spf",
   "primer",
@@ -144,6 +145,9 @@ interface ParsedSlot {
 
 @Injectable({ providedIn: "root" })
 export class CompatibilityEngineService {
+  /** Comparing alternatives checks the same ingredient lists many times. */
+  private readonly parsedLists = new Map<string | null, InciParseResult>();
+
   constructor(private readonly inciParser: InciParserService) {}
 
   evaluate(
@@ -173,9 +177,7 @@ export class CompatibilityEngineService {
     excludedAllergens: readonly AllergenCategory[],
     now: Date = new Date(),
   ): CompatibilityWarning[] {
-    const { allergenIngredients } = this.inciParser.parse(
-      product.ingredientsRaw,
-    );
+    const { allergenIngredients } = this.parse(product.ingredientsRaw);
     return [
       ...this.evaluateAllergenExclusions(
         [{ product, allergenIngredients }],
@@ -185,8 +187,17 @@ export class CompatibilityEngineService {
     ];
   }
 
+  private parse(ingredientsRaw: string | null): InciParseResult {
+    let parsed = this.parsedLists.get(ingredientsRaw);
+    if (!parsed) {
+      parsed = this.inciParser.parse(ingredientsRaw);
+      this.parsedLists.set(ingredientsRaw, parsed);
+    }
+    return parsed;
+  }
+
   private parseSlot(slot: RoutineSlot & { product: Product }): ParsedSlot {
-    const parsed = this.inciParser.parse(slot.product.ingredientsRaw);
+    const parsed = this.parse(slot.product.ingredientsRaw);
     return {
       slot,
       product: slot.product,

@@ -385,4 +385,45 @@ describe("RoutinesComponent", () => {
       component.currentRoutine().slots.some(({ product }) => product?.openedAt),
     ).toBe(false);
   });
+
+  it("offers an alternative for a warning and swaps it in", () => {
+    const scented: Product = {
+      ...makeProduct(),
+      id: "scented",
+      name: "Scented Cream",
+      ingredientsRaw: "Aqua, Glycerin, Parfum",
+    };
+    const session = TestBed.inject(SessionService);
+    session.excludedAllergens.set(["fragrance"]);
+    catalog.products.set([scented, makeProduct()]);
+    const fixture = TestBed.createComponent(RoutinesComponent);
+    const component = fixture.componentInstance;
+    const page: HTMLElement = fixture.nativeElement;
+    component.slots.update((slots) =>
+      slots.map((slot) =>
+        slot.step === "moisturizer" ? { ...slot, product: scented } : slot,
+      ),
+    );
+    session.preferencesLoadFailed.set(true);
+    fixture.detectChanges();
+    expect(page.querySelector("glow-routine-alternatives")).toBeNull();
+
+    session.preferencesLoadFailed.set(false);
+    fixture.detectChanges();
+    const panel = page.querySelector("glow-routine-alternatives")!;
+    expect(panel.textContent).toContain("instead of Scented Cream");
+    const use = panel.querySelector("button")!;
+    expect(use.getAttribute("aria-label")).toBe(
+      "Use Daily Moisturizer as Moisturizer",
+    );
+
+    use.click();
+    fixture.detectChanges();
+    expect(component.selectedProductId("moisturizer")).toBe("product-1");
+    expect(component.warnings()).toEqual([]);
+    expect(page.querySelector("glow-routine-alternatives")).toBeNull();
+    expect(page.querySelector(".diagnostics")?.textContent).toContain(
+      "Daily Moisturizer is now in this routine",
+    );
+  });
 });
