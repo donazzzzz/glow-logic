@@ -6,17 +6,17 @@ GlowLogic is a skincare and makeup companion designed to help people organize th
 
 The Angular application currently includes:
 
-- **Accounts:** Supabase email/password sign-in and sign-up with a display name, restored sessions, and a guarded profile page.
-- **Catalog:** 234 products loaded from the seed file, with search and filters stored in the URL, and a base label (water, silicone, oil, or unknown) on each product.
+- **Accounts:** Supabase email/password sign-in and sign-up with a display name, restored sessions, and a guarded profile page that opens after signing in.
+- **Catalog:** 234 products loaded from the seed file, with search and filters stored in the URL, and a base label (water, silicone, oil, or unknown) on each product. Products can be filtered by base, and products with ingredients the user avoids are marked and can be hidden.
 - **Shelf:** saved products with notes, an editable opened date, and a use-by date. A product counts as opened on the day it is added until the date is changed.
-- **Routines:** an AM/PM builder with optional skincare and makeup steps and custom products. Saved routines can be edited and deleted.
+- **Routines:** an AM/PM builder with optional skincare and makeup steps and custom products. Saved routines can be edited and deleted. When a warning comes up, up to three catalog products that would avoid it are suggested and can be swapped in.
 - **Ingredient checks:** an INCI parser and a compatibility engine with sourced warnings for active combinations, missing morning SPF, base layering, avoided ingredients, and products past their period after opening.
-- **Profile:** 11 ingredient groups to avoid, checked on the shelf and in routines.
-- **Home and Trending:** Home shows collection counts and ingredient coverage. Trending shows a fixed selection from the catalog, not real popularity data.
+- **Profile:** 11 ingredient groups to avoid, checked in the catalog, on Trending, on the shelf, and in routines. The skin type setting from the proposal was dropped because no ingredient check would use it.
+- **Home and Trending:** Home shows collection counts and ingredient coverage. Trending shows one popular catalog product for each routine step, picked by hand from public sales estimates and brand claims in December 2026. It is not live popularity data.
 
 Exclusions, shelf items, and routines are stored per account in Supabase with owner-scoped row-level security. Failed loads and saves are reported, and loads can be tried again.
 
-Catalog filters use the `q`, `category`, and `tier` query parameters, so a filtered catalog can be bookmarked or shared.
+Catalog filters use the `q`, `category`, `tier`, `base`, `allergySafe`, `skincareStep`, and `makeupStep` query parameters, so a filtered catalog can be bookmarked or shared.
 
 See [AGENTS.md](./AGENTS.md) for approved requirements and [DEVLOG.md](./DEVLOG.md) for implementation decisions and verification notes.
 

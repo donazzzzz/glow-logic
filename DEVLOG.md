@@ -118,7 +118,19 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Took the "Not Medical Advice" card off profile and routines since it's already in the footer on every page.
 - Front end/css changes: all pages match Home now, fixed the phone layout, base color dots on product cards, rounded corners, button and warning colors. Catalog shows 24 products at a time because it was way too long on a phone.
 - Went over the 500 kB limit while doing the css, moved the Home styles out of the global file and it's just under again (499 kB).
-- 136 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
+- Asked the professor about removing Trending, he said to keep it since it already works. So only the products changed: it was just the first 12 skincare ones, now it's one popular product for each routine step (15).
+- Picked those with Claude Code from what we could find online: mostly Amazon US sales estimates from ASINSIGHT (July and August 2026). Foundation, blush, bronzer and lips are based on brand or Sephora numbers instead, because the Amazon lists didn't really cover ours. It's a fixed list, so it won't update by itself.
+- Catalog has the two filters from the proposal that were still missing: base, and hiding products with ingredients I avoid. Both are in the URL (?base= and ?allergySafe=true).
+- Products with something you avoid get a red High Risk box in the catalog and on Trending, it opens to show the exact ingredients and the source.
+- The hide filter also hides products with no ingredient list, because nothing was checked there so it can't be called safe. If your allergies didn't load it says so instead of pretending it filtered.
+- Dropped the skin type setting from my proposal. None of the checks use it, they only look at the ingredients and what was marked as avoided, so it would just be a field that does nothing. Making it useful would need new rules with sources for each skin type, and there's no need to do that properly.
+- Catalog has a "Try again" button now too if the products don't load.
+- After logging in (or confirming a new account) you land on Profile instead of Home, so you can pick your allergies right away. The proposal had it going back to the page you came from, but this is simpler and more useful for a new account.
+- Skipped page numbers in the catalog link (?page=1 in the proposal), the "Show more" button already does that job.
+- Did the first nice to have, safe alternatives. When a routine has a warning it suggests up to 3 products from the catalog for that step, with a button to swap them in. It puts each product into the routine and runs the normal checks again, so there's no second set of rules.
+- Eyes, lips and bronzer steps mix different things, so it only suggests the same kind of product there (a mascara for a mascara, not a brow gel).
+- It was slow on a full routine because it kept reading the same ingredient lists over and over, so it remembers them now.
+- 149 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
 
 ## AI usage
 
