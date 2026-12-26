@@ -1,8 +1,10 @@
 import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
+import { AvoidedIngredientsService } from "../../core/services/avoided-ingredients.service";
+import { SessionService } from "../../core/services/session.service";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
 import { ShelfStoreService } from "../../core/services/shelf-store.service";
@@ -12,7 +14,7 @@ const PAGE_SIZE = 24;
 @Component({
   selector: "glow-catalog",
   standalone: true,
-  imports: [FormsModule, AsyncStateComponent, ProductCardComponent],
+  imports: [FormsModule, RouterLink, AsyncStateComponent, ProductCardComponent],
   template: `
     <section>
       <h1>Product catalog</h1>
@@ -91,6 +93,44 @@ const PAGE_SIZE = 24;
             <option value="high-end">High-end</option>
           </select>
         </div>
+        <div>
+          <label for="catalog-base">Base</label>
+          <select
+            id="catalog-base"
+            [ngModel]="store.base()"
+            (ngModelChange)="updateBase($event)"
+          >
+            <option value="all">All bases</option>
+            <option value="water">Water-Based</option>
+            <option value="silicone">Silicone-Based</option>
+            <option value="oil">Oil-Based</option>
+          </select>
+        </div>
+        <label class="allergy-safe">
+          <input
+            id="catalog-allergy-safe"
+            type="checkbox"
+            [ngModel]="store.allergySafe()"
+            (ngModelChange)="updateAllergySafe($event)"
+          />
+          Hide products with ingredients I avoid
+        </label>
+        @if (store.allergySafe()) {
+          <p class="allergy-note" role="status">
+            @if (session.preferencesLoadFailed()) {
+              The ingredients you avoid could not be loaded, so nothing is
+              hidden. <a routerLink="/profile">Try again</a> in your profile.
+            } @else if (session.preferencesStatus() === "loading") {
+              Loading the ingredients you avoid...
+            } @else if (!session.excludedAllergens().length) {
+              Nothing is hidden yet.
+              <a routerLink="/profile">Choose ingredients to avoid</a> in your
+              profile.
+            } @else {
+              Based on the listed ingredients. Check the packaging too.
+            }
+          </p>
+        }
       </div>
       <p class="count" aria-live="polite">
         {{ store.filteredProducts.length }} products
@@ -98,14 +138,20 @@ const PAGE_SIZE = 24;
       @if (store.loading()) {
         <glow-async-state emptyMessage="Loading products..." />
       } @else if (store.loadError()) {
-        <glow-async-state [emptyMessage]="store.loadError()" />
+        <glow-async-state
+          [error]="store.loadError()"
+          (retry)="store.loadSeedProducts()"
+        />
       } @else if (store.filteredProducts.length) {
         <div class="product-grid">
           @for (
             product of store.filteredProducts.slice(0, visibleCount());
             track product.id
           ) {
-            <glow-product-card [product]="product">
+            <glow-product-card
+              [product]="product"
+              [warnings]="avoided.warnings().get(product.id) ?? []"
+            >
               <button
                 type="button"
                 class="button"
@@ -174,6 +220,26 @@ const PAGE_SIZE = 24;
         font-size: 0.85rem;
         font-weight: 700;
       }
+      .filters > .allergy-safe {
+        display: flex;
+        flex: 1 0 100%;
+        align-items: center;
+        gap: 0.65rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+      .allergy-safe input {
+        flex-shrink: 0;
+        width: 1.2rem;
+        height: 1.2rem;
+        margin: 0;
+        accent-color: var(--color-brand-dark);
+      }
+      .allergy-note {
+        flex: 1 0 100%;
+        color: var(--color-muted);
+        font-size: 0.9rem;
+      }
       .count,
       .show-more p {
         color: var(--color-muted);
@@ -212,6 +278,8 @@ export class CatalogComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   readonly shelf = inject(ShelfStoreService);
+  readonly session = inject(SessionService);
+  readonly avoided = inject(AvoidedIngredientsService);
   readonly visibleCount = signal(PAGE_SIZE);
 
   ngOnInit(): void {
@@ -222,6 +290,8 @@ export class CatalogComponent implements OnInit {
         this.store.setQuery(params.get("q") ?? "");
         this.store.setCategory(params.get("category"));
         this.store.setTier(params.get("tier"));
+        this.store.setBase(params.get("base"));
+        this.store.setAllergySafe(params.get("allergySafe") === "true");
         this.store.setSkincareStep(params.get("skincareStep"));
         this.store.setMakeupStep(params.get("makeupStep"));
       });
@@ -256,6 +326,16 @@ export class CatalogComponent implements OnInit {
     this.updateUrl();
   }
 
+  updateBase(base: string): void {
+    this.store.setBase(base);
+    this.updateUrl();
+  }
+
+  updateAllergySafe(allergySafe: boolean): void {
+    this.store.setAllergySafe(allergySafe);
+    this.updateUrl();
+  }
+
   toggleShelf(product: Parameters<ShelfStoreService["addProduct"]>[0]): void {
     if (this.shelf.hasProduct(product.id)) {
       this.shelf.removeProduct(product.id);
@@ -272,6 +352,8 @@ export class CatalogComponent implements OnInit {
         category:
           this.store.category() === "all" ? null : this.store.category(),
         tier: this.store.tier() === "all" ? null : this.store.tier(),
+        base: this.store.base() === "all" ? null : this.store.base(),
+        allergySafe: this.store.allergySafe() ? true : null,
         skincareStep:
           this.store.category() === "skincare" &&
           this.store.skincareStep() !== "all"

@@ -1,4 +1,5 @@
 import { Component, Input } from "@angular/core";
+import { CompatibilityWarning } from "../../core/models/compatibility.model";
 import { BASE_LABELS, Product } from "../../core/models/product.model";
 
 /** Product summary. Put action buttons between the tags to show them inside. */
@@ -27,6 +28,38 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
         <p class="ingredient-data-note" role="status">
           INCI data unavailable · ingredient checks limited.
         </p>
+      }
+      @if (warnings.length) {
+        <details class="avoided">
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 3 2.8 20h18.4L12 3Zm0 5.2v5.6m0 3.2v.1"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              />
+            </svg>
+            <span>
+              <strong>{{ warnings[0].severityLabel }}</strong>
+              Contains ingredients you avoid.
+              <span class="more">See which</span>
+            </span>
+          </summary>
+          @for (warning of warnings; track warning.id) {
+            <p>
+              {{ warning.explanation }}
+              <a
+                [href]="warning.sourceUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Source: {{ warning.sourceLabel }}</a
+              >
+            </p>
+          }
+        </details>
       }
       <div class="actions"><ng-content /></div>
     </article>
@@ -97,6 +130,44 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
       .ingredient-data-note {
         margin-top: 0.75rem;
       }
+      .avoided {
+        margin-top: 0.75rem;
+        padding: 0 0.6rem;
+        border: 1px solid var(--color-danger);
+        border-radius: var(--radius);
+        background: #fbe3df;
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+      }
+      .avoided summary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding: 0.4rem 0;
+        cursor: pointer;
+      }
+      .avoided svg {
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--color-danger);
+      }
+      .avoided strong {
+        display: block;
+        color: var(--color-danger);
+      }
+      .avoided .more {
+        text-decoration: underline;
+      }
+      .avoided p {
+        margin-bottom: 0.6rem;
+        color: inherit;
+        font-size: inherit;
+      }
+      .avoided a {
+        display: block;
+      }
       .actions {
         display: grid;
         margin-top: auto;
@@ -107,5 +178,7 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
 })
 export class ProductCardComponent {
   @Input({ required: true }) product!: Product;
+  /** Matches with the ingredients the user avoids. */
+  @Input() warnings: readonly CompatibilityWarning[] = [];
   readonly baseLabels = BASE_LABELS;
 }

@@ -1,6 +1,7 @@
-import { Injectable, signal } from "@angular/core";
-import { Product, ProductDataSource } from "../models/product.model";
+import { Injectable, Optional, signal } from "@angular/core";
+import { BaseType, Product, ProductDataSource } from "../models/product.model";
 import { InciParserService } from "./inci-parser.service";
+import { SessionService } from "./session.service";
 
 interface SeedProduct {
   id: string;
@@ -18,6 +19,7 @@ interface SeedProduct {
 
 export type CatalogCategory = "all" | "skincare" | "makeup";
 export type CatalogTier = "all" | "drugstore" | "high-end";
+export type CatalogBase = "all" | Exclude<BaseType, "unknown">;
 export type CatalogSkincareStep =
   | "all"
   | "makeup-remover"
@@ -48,10 +50,15 @@ export class CatalogStoreService {
   readonly query = signal("");
   readonly category = signal<CatalogCategory>("all");
   readonly tier = signal<CatalogTier>("all");
+  readonly base = signal<CatalogBase>("all");
+  /** Hides products with ingredients the user avoids. */
+  readonly allergySafe = signal(false);
   readonly skincareStep = signal<CatalogSkincareStep>("all");
   readonly makeupStep = signal<CatalogMakeupStep>("all");
 
-  constructor() {
+  constructor(
+    @Optional() private readonly session: SessionService | null = null,
+  ) {
     void this.loadSeedProducts();
   }
 
@@ -119,6 +126,16 @@ export class CatalogStoreService {
     this.tier.set(tier === "drugstore" || tier === "high-end" ? tier : "all");
   }
 
+  setBase(base: string | null): void {
+    this.base.set(
+      base === "water" || base === "silicone" || base === "oil" ? base : "all",
+    );
+  }
+
+  setAllergySafe(allergySafe: boolean): void {
+    this.allergySafe.set(allergySafe);
+  }
+
   setSkincareStep(step: string | null): void {
     const allowed: readonly CatalogSkincareStep[] = [
       "makeup-remover",
@@ -165,6 +182,8 @@ export class CatalogStoreService {
             .includes(query)) &&
         (this.category() === "all" || product.category === this.category()) &&
         (this.tier() === "all" || product.tier === this.tier()) &&
+        (this.base() === "all" || product.baseType === this.base()) &&
+        (!this.allergySafe() || this.isAllergySafe(product)) &&
         (this.skincareStep() === "all" ||
           (this.category() === "skincare" &&
             product.category === "skincare" &&
@@ -173,6 +192,16 @@ export class CatalogStoreService {
           (this.category() === "makeup" &&
             product.category === "makeup" &&
             product.routineStep === this.makeupStep())),
+    );
+  }
+
+  /** Without an ingredient list nothing was checked, so it is not "safe". */
+  private isAllergySafe(product: Product): boolean {
+    const avoided = this.session?.excludedAllergens() ?? [];
+    if (!avoided.length) return true;
+    return (
+      !!product.ingredientsRaw?.trim() &&
+      !product.detectedAllergens.some((allergen) => avoided.includes(allergen))
     );
   }
 }

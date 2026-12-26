@@ -1,5 +1,7 @@
-import { Product } from "../models/product.model";
+import { signal } from "@angular/core";
+import { AllergenCategory, Product } from "../models/product.model";
 import { CatalogStoreService } from "./catalog-store.service";
+import { SessionService } from "./session.service";
 
 describe("CatalogStoreService", () => {
   let store: CatalogStoreService;
@@ -112,6 +114,40 @@ describe("CatalogStoreService", () => {
 
     store.setMakeupStep("invalid");
     expect(store.makeupStep()).toBe("all");
+  });
+
+  it("filters by formula base and ignores unsupported values", () => {
+    store.setBase("oil");
+    expect(store.filteredProducts.map(({ id }) => id)).toEqual(["cream-b"]);
+
+    store.setBase("unknown");
+    expect(store.base()).toBe("all");
+    expect(store.filteredProducts).toHaveLength(4);
+  });
+
+  it("hides products that contain, or were not checked for, avoided ingredients", () => {
+    const excludedAllergens = signal<AllergenCategory[]>([]);
+    store = new CatalogStoreService({
+      excludedAllergens,
+    } as unknown as SessionService);
+    const [unchecked, scented, plain] = products;
+    store.products.set([
+      unchecked,
+      {
+        ...scented,
+        ingredientsRaw: "Aqua, Glycerin, Parfum",
+        detectedAllergens: ["fragrance"],
+      },
+      { ...plain, ingredientsRaw: "Aqua, Glycerin, Panthenol" },
+    ]);
+    store.setAllergySafe(true);
+    expect(store.filteredProducts).toHaveLength(3);
+
+    excludedAllergens.set(["fragrance"]);
+    expect(store.filteredProducts.map(({ id }) => id)).toEqual([plain.id]);
+
+    store.setAllergySafe(false);
+    expect(store.filteredProducts).toHaveLength(3);
   });
 
   it("ignores unsupported category and tier values", () => {
