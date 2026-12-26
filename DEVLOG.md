@@ -130,7 +130,10 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Did the first nice to have, safe alternatives. When a routine has a warning it suggests up to 3 products from the catalog for that step, with a button to swap them in. It puts each product into the routine and runs the normal checks again, so there's no second set of rules.
 - Eyes, lips and bronzer steps mix different things, so it only suggests the same kind of product there (a mascara for a mascara, not a brow gel).
 - It was slow on a full routine because it kept reading the same ingredient lists over and over, so it remembers them now.
-- 149 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
+- Second nice to have, saved routines have a Print button. It prints a checklist with only the steps you use, no menu or forms, and you can save it as a PDF to send to someone. With all 15 steps the last line went to a second page, so I made the spacing smaller.
+- Clicking "Use this" in the alternatives made the page jump up to the warnings. Now it stays where you were.
+- Checked accessibility. Grey text and the focus outline were a bit too light so I made them slightly darker, every page has its own tab title now, and with the menu open Tab stays inside it. Also fixed the names screen readers get for the "Use this" buttons. Automatic check (axe) finds nothing now.
+- 152 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
 
 ## AI usage
 
