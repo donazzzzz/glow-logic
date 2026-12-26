@@ -43,6 +43,7 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "ethyl ascorbic acid",
     "3-o-ethyl ascorbic acid",
     "tetrahexyldecyl ascorbate",
+    "ascorbyl tetraisopalmitate",
   ],
   benzoyl_peroxide: ["benzoyl peroxide"],
   copper_peptides: ["copper tripeptide-1", "bis(tripeptide-1) copper acetate"],
@@ -51,11 +52,19 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "zinc oxide",
     "titanium dioxide",
     "avobenzone",
+    "butyl methoxydibenzoylmethane",
     "octinoxate",
+    "octisalate",
+    "ethylhexyl salicylate",
     "octocrylene",
     "homosalate",
     "ethylhexyl methoxycinnamate",
     "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+    "diethylamino hydroxybenzoyl hexyl benzoate",
+    "diethylhexyl butamido triazone",
+    "drometrizole trisiloxane",
+    "ethylhexyl triazone",
+    "phenylbenzimidazole sulfonic acid",
   ],
 };
 
@@ -65,7 +74,16 @@ const ALLERGEN_INGREDIENTS: Readonly<
   fragrance: [
     "parfum",
     "fragrance",
+    "natural fragrance",
+    "perfume",
     "aroma",
+    "alpha-isomethyl ionone",
+    "amyl cinnamal",
+    "benzyl benzoate",
+    "cinnamyl alcohol",
+    "citral",
+    "farnesol",
+    "hydroxycitronellal",
     "linalool",
     "limonene",
     "citronellol",
@@ -83,6 +101,7 @@ const ALLERGEN_INGREDIENTS: Readonly<
     "eucalyptus globulus leaf oil",
   ],
   drying_alcohol: [
+    "alcohol",
     "alcohol denat.",
     "sd alcohol 40-b",
     "isopropyl alcohol",
@@ -90,90 +109,228 @@ const ALLERGEN_INGREDIENTS: Readonly<
   ],
   lanolin: ["lanolin", "lanolin alcohol", "acetylated lanolin"],
   talc: ["talc"],
+  parabens: [],
+  sulfates: [],
+  bee_products: [],
+  dyes: ["carmine", "cochineal"],
+  metals: [],
+  propylene_glycol: ["propylene glycol", "1,2-propanediol"],
 };
 
-const SILICONE_INGREDIENTS = [
-  "dimethicone",
-  "cyclopentasiloxane",
-  "cyclohexasiloxane",
-  "trisiloxane",
-  "phenyl trimethicone",
-  "polysilicone-11",
-];
+/** Families with too many label variants to list by name. */
+const ALLERGEN_PATTERNS: Partial<Record<AllergenCategory, RegExp>> = {
+  // Aromatic plants whose distilled or pressed oils are essential oils. Their
+  // seed oils are carrier oils, so those are excluded.
+  essential_oils:
+    /^(?:aniba|anthemis|cananga|cinnamomum|citrus|cymbopogon|eucalyptus|eugenia|foeniculum|lavandula|melaleuca|mentha|pelargonium|rosa damascena|rosmarinus|zingiber)\b(?!.*\bseed\b).*\boil(?:\/extract)?$/,
+  drying_alcohol: /^sd alcohol \d+/,
+  parabens:
+    /parabens?$|^(?:sodium |potassium )?(?:methyl|ethyl|propyl|butyl|isobutyl|isopropyl|benzyl|phenyl) (?:p-|para)?hydroxybenzoate$/,
+  // Cleansing agents only. Mineral salts such as magnesium sulfate and
+  // conditioners such as behentrimonium methosulfate are not included.
+  sulfates:
+    /\b(?:lauryl|laureth(?:-\d+)?|coco|cocoyl|cetearyl|cetyl|decyl|myreth|myristyl|octyl|oleyl|pareth(?:-\d+)?|stearyl|trideceth(?:-\d+)?)[ -]sul(?:f|ph)ate$/,
+  bee_products:
+    /^(?!synthetic ).*(?:\bpropolis\b|\bhoney\b|\broyal ?jelly\b|\bbeeswax\b|\bbee (?:venom|pollen)\b)|^mel(?: extract)?$|^cera (?:alba|flava)$|^apis mellifera\b/,
+  // Colour Index numbers starting with 77 are mineral pigments, not dyes.
+  dyes: /^ci (?!77)\d{5}(?::\d)?$|^(?:(?:fd&c|d&c|ext\. d&c|acid|basic|disperse|hc) )?(?:red|yellow|blue|orange|green|violet|brown) (?:no\. ?)?\d+(?: (?:aluminum )?lake)?$/,
+  // The pigments are chromium oxides, cobalt aluminum oxide, copper and gold.
+  metals:
+    /\b(?:nickel|cobalt|chromium|(?:di)?chromate|copper|cupric)\b|\bgold\b(?! of pleasure)|^ci 77(?:288|289|346|400|480)$/,
+};
 
-const OIL_INGREDIENTS = [
-  "caprylic/capric triglyceride",
-  "squalane",
-  "helianthus annuus seed oil",
-  "simmondsia chinensis seed oil",
-  "isododecane",
-  "ricinus communis seed oil",
-];
+const SILICONE_PATTERN =
+  /methicone|siloxane|\bsilicone\b|^silicon oil$|polysilicone-11/;
 
-const OIL_ESTER_INGREDIENTS = [
+const WATER_PATTERN =
+  /^(?:maris )?aqua$|^eau(?: de mer)?$|\b(?:water|hydrosol)$|^snail secretion filtrate$/;
+
+const OIL_PATTERN =
+  /\boil$|\b(?:butter|wax|beeswax|cera)$|^cera (?:alba|microcristallina)$|\btriglycerides?$|^c\d+-\d+ (?:alkane|isoparaffin)$|^(?:hydrogenated )?poly(?:isobutene|butene|decene|\(c6-14 olefin\))$/;
+
+/** Ethoxylated oils and waxes are water-soluble emulsifiers, not oil phase. */
+const EMULSIFIER_PATTERN = /\b(?:peg|ppg|polyglyceryl)-\d/;
+
+/** Oil-phase hydrocarbons and esters whose names do not reveal their type. */
+const OIL_INGREDIENTS = new Set([
+  "bis-diglyceryl polyacyladipate-2",
+  "butylene glycol dicaprylate/dicaprate",
   "c12-15 alkyl benzoate",
+  "cetearyl ethylhexanoate",
+  "cetyl ethylhexanoate",
+  "coco-caprylate",
   "coco-caprylate/caprate",
+  "coconut alkanes",
+  "diisostearyl malate",
   "ethylhexyl palmitate",
+  "ethylhexyl stearate",
+  "hexyl laurate",
   "isoamyl laurate",
+  "isocetyl stearate",
+  "isocetyl stearoyl stearate",
+  "isododecane",
+  "isohexadecane",
+  "isononyl isononanoate",
+  "isopropyl isostearate",
   "isopropyl myristate",
   "isopropyl palmitate",
-];
+  "isostearyl isostearate",
+  "isostearyl neopentanoate",
+  "neopentyl glycol dicaprylate/dicaprate",
+  "octyldodecanol",
+  "octyldodecyl stearoyl stearate",
+  "paraffin",
+  "paraffinum liquidum",
+  "pentaerythrityl tetraisostearate",
+  "petrolatum",
+  "phytosteryl/isostearyl/cetyl/stearyl/behenyl dimer dilinoleate",
+  "phytosteryl/octyldodecyl lauroyl glutamate",
+  "squalane",
+  "squalene",
+  "tridecyl trimellitate",
+  "triethylhexanoin",
+  "triisodecyl trimellitate",
+  "trimethylolpropane triisostearate",
+]);
+
+const ZERO_WIDTH_CHARACTERS = /[\u00ad\u200b-\u200d\u2060\ufeff]/g;
+
+/**
+ * Separators between ingredients: commas and semicolons outside brackets,
+ * except commas inside numbers such as "1,2-hexanediol" or "0,5%".
+ */
+const INGREDIENT_SEPARATOR =
+  /(?:;|,(?!(?<=\d,)(?:\d+(?:,\d+)*-[a-z]|\d+\s*%)))(?![^()]*\))/;
+
+/** Brackets that belong to a chemical name, such as "bis(tripeptide-1)". */
+const NAME_BRACKETS = /\b(poly|bis|tri|tris|tetrakis)\(([^()]*)\)/g;
+
+interface Ingredient {
+  name: string;
+  /** Names given in brackets, such as "water" in "Aqua (Water)". */
+  bracketed: string[];
+  /** Whether the label has a Colour Index number, which marks a pigment. */
+  isColorant: boolean;
+}
+
+type IngredientTest = (name: string) => boolean;
 
 @Injectable({ providedIn: "root" })
 export class InciParserService {
   parse(ingredientsRaw: string | null | undefined): InciParseResult {
     const ingredients = this.tokenize(ingredientsRaw);
+    const normalizedIngredients = ingredients.map(({ name }) => name);
     if (ingredients.length < 3) {
+      // Short lists are treated as incomplete, except a single pure oil such
+      // as coconut oil: with an oil listed first, the base is oil either way.
+      const isPureOil = ingredients.length === 1 && this.isOil(ingredients[0]);
       return {
-        baseType: "unknown",
+        baseType: isPureOil ? "oil" : "unknown",
         actives: [],
         allergens: [],
-        normalizedIngredients: ingredients,
+        normalizedIngredients,
         activeIngredients: {},
         allergenIngredients: {},
       };
     }
 
+    // Titanium dioxide and zinc oxide are also pigments. Labelled as a
+    // colorant (CI 77891, CI 77947), they are not evidence of a UV filter.
     const activeIngredients = this.matchIngredientFamilies(
-      ingredients,
+      ingredients.filter(({ isColorant }) => !isColorant),
       ACTIVE_INGREDIENTS,
     );
     const allergenIngredients = this.matchIngredientFamilies(
       ingredients,
       ALLERGEN_INGREDIENTS,
+      ALLERGEN_PATTERNS,
     );
 
     return {
       baseType: this.inferBase(ingredients),
       actives: Object.keys(activeIngredients) as ActiveFamily[],
       allergens: Object.keys(allergenIngredients) as AllergenCategory[],
-      normalizedIngredients: ingredients,
+      normalizedIngredients,
       activeIngredients,
       allergenIngredients,
     };
   }
 
-  private tokenize(ingredientsRaw: string | null | undefined): string[] {
+  private tokenize(ingredientsRaw: string | null | undefined): Ingredient[] {
     if (!ingredientsRaw?.trim()) return [];
 
     return ingredientsRaw
-      .split(/[;,]/)
-      .map((ingredient) =>
-        ingredient
-          .toLowerCase()
-          .replace(/bis\(tripeptide-1\)/g, "bis__tripeptide_1__")
-          .replace(/\([^)]*\)/g, " ")
-          .replace(/\b\d+(?:[.,]\d+)?\s*%/g, " ")
-          .replace(/\s+/g, " ")
-          .replace(/bis__tripeptide_1__/g, "bis(tripeptide-1)")
-          .trim(),
+      .replace(ZERO_WIDTH_CHARACTERS, "")
+      .toLowerCase()
+      .replace(/\bc\.?i\.? ?(?=\d{5}\b)/g, "ci ")
+      .split(INGREDIENT_SEPARATOR)
+      .map((label) => this.readLabel(label))
+      .filter(({ name }) => /[a-z]{2,}/.test(name));
+  }
+
+  private readLabel(label: string): Ingredient {
+    const bracketed: string[] = [];
+    let name = label.replace(NAME_BRACKETS, "$1<$2>");
+    while (/\([^()]*\)/.test(name)) {
+      name = name.replace(/\(([^()]*)\)/g, (_match, content: string) => {
+        bracketed.push(
+          ...content.split(/[,;/]/).map((part) => this.clean(part)),
+        );
+        return " ";
+      });
+    }
+    return {
+      name: this.clean(name),
+      bracketed: bracketed.filter(Boolean),
+      isColorant: /\bci \d{5}\b/.test(label),
+    };
+  }
+
+  private clean(text: string): string {
+    const name = text
+      .replace(/[()]/g, " ")
+      .replace(/</g, "(")
+      .replace(/>/g, ")")
+      .replace(/\b\d+(?:[.,]\d+)?\s*%/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(
+        /^(?:and |(?:may contain|(?:(?:in)?active )?ingredients?)\s*:\s*)/,
+        "",
       )
-      .filter((ingredient) => /[a-z]{2,}/.test(ingredient));
+      .replace(/[.*]+$/, "")
+      .trim();
+    return name === "alcohol denat" ? "alcohol denat." : name;
+  }
+
+  /**
+   * Finds which of an ingredient's label names pass the test. Labels often
+   * give synonyms: "Aqua/Water", "Aroma / Flavor" or "Parfum
+   * (Fragrance)". A slash without spaces can also be part of one name, such as
+   * "Lactic Acid/Glycolic Acid Copolymer", so there every part has to pass.
+   */
+  private matchingNames(
+    { name, bracketed }: Ingredient,
+    test: IngredientTest,
+  ): string[] {
+    if (test(name)) return [name];
+
+    const synonym = name.split(" / ").find(test);
+    if (synonym) return [synonym];
+
+    if (
+      name.includes("/") &&
+      name.split("/").every((part) => test(part.trim()))
+    )
+      return [name];
+
+    return bracketed.filter(test);
   }
 
   private matchIngredientFamilies<Family extends string>(
-    ingredients: readonly string[],
+    ingredients: readonly Ingredient[],
     familyIngredients: Readonly<Record<Family, readonly string[]>>,
+    familyPatterns: Partial<Record<Family, RegExp>> = {},
   ): Partial<Record<Family, string[]>> {
     const matches: Partial<Record<Family, string[]>> = {};
 
@@ -181,71 +338,83 @@ export class InciParserService {
       Family,
       readonly string[],
     ][]) {
-      const found = ingredients.filter((ingredient) =>
-        names.includes(ingredient),
+      const pattern = familyPatterns[family];
+      const found = ingredients.flatMap((ingredient) =>
+        this.matchingNames(
+          ingredient,
+          (name) => names.includes(name) || (pattern?.test(name) ?? false),
+        ),
       );
-      if (found.length) matches[family] = found;
+      if (found.length) matches[family] = [...new Set(found)];
     }
 
     return matches;
   }
 
-  private inferBase(ingredients: readonly string[]): BaseType {
-    const topFive = ingredients.slice(0, 5);
+  private inferBase(ingredients: readonly Ingredient[]): BaseType {
+    // Some labels list active ingredients before the rest of the formula, so
+    // the base starts at the first ingredient that is not an active.
+    const start = ingredients.findIndex(
+      (ingredient) => !this.isActive(ingredient),
+    );
+    if (start < 0) return "unknown";
+
+    const topFive = ingredients.slice(start, start + 5);
     const topThree = topFive.slice(0, 3);
     const firstIngredient = topFive[0];
-    const hasWaterInTopThree = topThree.some((ingredient) =>
-      this.isWater(ingredient),
-    );
-    const siliconesInTopThree = topThree.filter((ingredient) =>
-      this.isSilicone(ingredient),
-    );
-    const siliconesInTopFive = topFive.filter((ingredient) =>
-      this.isSilicone(ingredient),
+    const hasWaterInTopThree = topThree.some((item) => this.isWater(item));
+    const hasSiliconeInTopThree = topThree.some((item) =>
+      this.isSilicone(item),
     );
 
-    if (this.isWater(firstIngredient) && siliconesInTopThree.length === 0)
-      return "water";
+    if (this.isWater(firstIngredient) && !hasSiliconeInTopThree) return "water";
     if (
-      siliconesInTopThree.length > 0 ||
-      (!hasWaterInTopThree && siliconesInTopFive.length > 0)
+      hasSiliconeInTopThree ||
+      (!hasWaterInTopThree && topFive.some((item) => this.isSilicone(item)))
     ) {
       return "silicone";
     }
 
-    const oilIngredients = topFive.filter((ingredient) =>
-      this.isOil(ingredient),
-    );
-    if (
-      !hasWaterInTopThree &&
-      (this.isOil(firstIngredient) || oilIngredients.length >= 2)
-    ) {
+    const oilCount = topFive.filter((item) => this.isOil(item)).length;
+    if (!hasWaterInTopThree && (this.isOil(firstIngredient) || oilCount >= 4)) {
       return "oil";
     }
 
     return "unknown";
   }
 
-  private isWater(ingredient: string): boolean {
+  private isActive(ingredient: Ingredient): boolean {
     return (
-      ["aqua", "water", "eau"].includes(ingredient) ||
-      /\b(?:flower|floral)\s+water\b|\bhydrosol\b/.test(ingredient)
+      !ingredient.isColorant &&
+      Object.values(ACTIVE_INGREDIENTS).some(
+        (names) =>
+          this.matchingNames(ingredient, (name) => names.includes(name))
+            .length > 0,
+      )
     );
   }
 
-  private isSilicone(ingredient: string): boolean {
+  private isWater(ingredient: Ingredient): boolean {
     return (
-      SILICONE_INGREDIENTS.some((silicone) => ingredient.includes(silicone)) ||
-      /\b(?:siloxane|silicone)\b/.test(ingredient)
+      this.matchingNames(ingredient, (name) => WATER_PATTERN.test(name))
+        .length > 0
     );
   }
 
-  private isOil(ingredient: string): boolean {
+  private isSilicone({ name }: Ingredient): boolean {
+    return SILICONE_PATTERN.test(name) && name !== "drometrizole trisiloxane";
+  }
+
+  private isOil(ingredient: Ingredient): boolean {
     return (
-      OIL_INGREDIENTS.includes(ingredient) ||
-      OIL_ESTER_INGREDIENTS.includes(ingredient) ||
-      /\b(?:seed|fruit|kernel|flower|nut)\s+oil\b/.test(ingredient) ||
-      /\b(?:butter|wax)\b/.test(ingredient)
+      this.matchingNames(
+        ingredient,
+        (name) =>
+          OIL_INGREDIENTS.has(name) ||
+          (OIL_PATTERN.test(name) &&
+            !EMULSIFIER_PATTERN.test(name) &&
+            !ALLERGEN_PATTERNS.essential_oils!.test(name)),
+      ).length > 0
     );
   }
 }

@@ -326,4 +326,237 @@ describe("InciParserService", () => {
       }
     }
   });
+
+  it("recognizes water labels that combine synonyms", () => {
+    for (const water of [
+      "Aqua/Water",
+      "Water/Aqua/Eau",
+      "Water\u200b/Aqua\u200b/Eau (Aqua)",
+      "Aqua / Water / Eau",
+      "Aqua (Water/Eau)",
+      "Purified Water",
+      "Avene Thermal Spring Water (Avene Aqua)",
+      "Aloe Barbadensis Leaf Water",
+      "Houttuynia Cordata Flower/Leaf/Stem Water",
+    ]) {
+      expect(
+        parser.parse(`${water}, Glycerin, Panthenol`).baseType,
+        water,
+      ).toBe("water");
+    }
+  });
+
+  it("keeps the silicone rule for combined water labels", () => {
+    expect(
+      parser.parse("Aqua/Water, Dimethicone, Glycerin, Isododecane").baseType,
+    ).toBe("silicone");
+  });
+
+  it("infers the base after actives that are listed first", () => {
+    expect(
+      parser.parse("Zinc Oxide, Aqua/Water, C12-15 Alkyl Benzoate, Glycerin")
+        .baseType,
+    ).toBe("water");
+    expect(
+      parser.parse(
+        "Avobenzone, Homosalate, Octisalate, Octocrylene, Isododecane, Dimethicone Crosspolymer",
+      ).baseType,
+    ).toBe("silicone");
+    expect(parser.parse("Retinol, Niacinamide, Glycolic Acid").baseType).toBe(
+      "unknown",
+    );
+  });
+
+  it("recognizes balms and lip products made of oils, waxes and esters", () => {
+    for (const ingredients of [
+      "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, Candelilla Cera",
+      "Hydrogenated Polyisobutene, Hydrogenated Poly(C6-14 Olefin), Octyldodecanol",
+      "Diisostearyl Malate, Tridecyl Trimellitate, Polyisobutene, Silica",
+    ]) {
+      expect(parser.parse(ingredients).baseType, ingredients).toBe("oil");
+    }
+  });
+
+  it("reads a single pure oil as oil-based but keeps other short lists unknown", () => {
+    for (const ingredients of [
+      "Cocos Nucifera (Coconut) Oil",
+      "Rosa Canina Seed Oil",
+    ]) {
+      expect(parser.parse(ingredients).baseType, ingredients).toBe("oil");
+    }
+    for (const ingredients of [
+      "Aqua",
+      "Dimethicone",
+      "Lavandula Angustifolia Oil",
+      "Squalane, Glycerin",
+    ]) {
+      expect(parser.parse(ingredients).baseType, ingredients).toBe("unknown");
+    }
+  });
+
+  it("does not call pressed powders or emulsifiers oil-based", () => {
+    for (const ingredients of [
+      "Mica, Zea Mays Starch, Octyldodecanol, Octyldodecyl Stearoyl Stearate, Cetearyl Ethylhexanoate",
+      "PEG-40 Hydrogenated Castor Oil, Glycerin, Panthenol",
+      "Silicon Dioxide, Glycerin, Panthenol",
+    ]) {
+      expect(parser.parse(ingredients).baseType, ingredients).toBe("unknown");
+    }
+  });
+
+  it("does not split commas inside chemical names, percentages or brackets", () => {
+    expect(
+      parser.parse(
+        "Aqua, 1,2-Hexanediol, Niacinamide 0,5%, Iron Oxides (CI 77491, CI 77492, CI 77499), Poly(C6-14 Olefin)",
+      ).normalizedIngredients,
+    ).toEqual([
+      "aqua",
+      "1,2-hexanediol",
+      "niacinamide",
+      "iron oxides",
+      "poly(c6-14 olefin)",
+    ]);
+  });
+
+  it("matches sensitivities inside combined and bracketed labels", () => {
+    const result = parser.parse(
+      "Aqua/Water, Parfum/Fragrance, Aroma / Flavor, Scent Blend (Linalool, Citral), Alcohol, Benzyl Alcohol",
+    );
+
+    expect(result.allergenIngredients.fragrance).toEqual([
+      "parfum/fragrance",
+      "aroma",
+      "linalool",
+      "citral",
+    ]);
+    expect(result.allergenIngredients.drying_alcohol).toEqual(["alcohol"]);
+  });
+
+  it("separates essential oils from carrier oils", () => {
+    const result = parser.parse(
+      "Rosa Canina Seed Oil, Rosa Damascena Flower Oil, Lavandula Oil/Extract, Citrus Aurantium Dulcis (Orange) Peel Oil, Citrus Aurantium Dulcis Peel Wax, Lavandula Angustifolia Flower Extract",
+    );
+
+    expect(result.allergenIngredients.essential_oils).toEqual([
+      "rosa damascena flower oil",
+      "lavandula oil/extract",
+      "citrus aurantium dulcis peel oil",
+    ]);
+  });
+
+  it("does not tag a copolymer as the acids in its name", () => {
+    expect(
+      parser.parse("Aqua, Glycerin, Lactic Acid/Glycolic Acid Copolymer")
+        .actives,
+    ).toEqual([]);
+  });
+
+  it("tells UV filters from the same minerals used as pigments", () => {
+    expect(
+      parser.parse("Aqua, Glycerin, Titanium Dioxide (Nano)").actives,
+    ).toEqual(["uv_filter"]);
+    expect(
+      parser.parse("Aqua, Glycerin, Butyl Methoxydibenzoylmethane").actives,
+    ).toEqual(["uv_filter"]);
+    for (const pigment of [
+      "CI 77891 (Titanium Dioxide)",
+      "CI 77891 / Titanium Dioxide",
+      "Titanium Dioxide (CI 77891)",
+    ]) {
+      expect(parser.parse(`Mica, Talc, ${pigment}`).actives, pigment).toEqual(
+        [],
+      );
+    }
+  });
+
+  it("maps the added sensitivity groups and leaves look-alikes out", () => {
+    const cases: ReadonlyArray<
+      readonly [AllergenCategory, readonly string[], readonly string[]]
+    > = [
+      [
+        "parabens",
+        ["Methylparaben", "Sodium Propylparaben", "Methyl Hydroxybenzoate"],
+        ["Diethylamino Hydroxybenzoyl Hexyl Benzoate", "Sodium Benzoate"],
+      ],
+      [
+        "sulfates",
+        [
+          "Sodium Lauryl Sulfate",
+          "Sodium Laureth-12 Sulfate",
+          "Sodium Coco-Sulfate",
+          "Ammonium Lauryl Sulphate",
+        ],
+        [
+          "Magnesium Sulfate",
+          "Behentrimonium Methosulfate",
+          "Sodium Lauryl Sulfoacetate",
+          "Disodium Laureth Sulfosuccinate",
+        ],
+      ],
+      [
+        "bee_products",
+        [
+          "Propolis Extract",
+          "Honey",
+          "Mel",
+          "Royal Jelly Extract",
+          "Cera Alba / Beeswax",
+          "Beeswax (Cera Alba)",
+          "PEG-8 Beeswax",
+        ],
+        [
+          "Synthetic Beeswax",
+          "Lonicera Japonica (Honeysuckle) Flower Extract",
+          "Melissa Officinalis Leaf Extract",
+        ],
+      ],
+      [
+        "dyes",
+        [
+          "CI 15850 (Red 7 Lake)",
+          "CI15850:1",
+          "Yellow 5 Lake (CI 19140)",
+          "FD&C Blue No. 1",
+          "CI 75470 / Carmine",
+        ],
+        [
+          "Iron Oxides (CI 77491, CI 77492, CI 77499)",
+          "Black 2 (CI 77266)",
+          "Titanium Dioxide (CI 77891)",
+          "Camellia Sinensis (Green Tea) Leaf Extract",
+        ],
+      ],
+      [
+        "metals",
+        [
+          "Gold",
+          "CI 77288 / Chromium Oxide Greens",
+          "Cobalt Chloride",
+          "Copper Gluconate",
+          "Bis(Tripeptide-1) Copper Acetate",
+        ],
+        ["Zinc Oxide", "Tin Oxide", "CI 77891"],
+      ],
+      [
+        "propylene_glycol",
+        ["Propylene Glycol"],
+        ["Dipropylene Glycol", "Propanediol", "Propylene Glycol Dicaprate"],
+      ],
+    ];
+
+    for (const [category, matching, others] of cases) {
+      for (const ingredient of matching) {
+        expect(
+          parser.parse(`Aqua, Glycerin, ${ingredient}`).allergens,
+          ingredient,
+        ).toContain(category);
+      }
+      for (const ingredient of others) {
+        expect(
+          parser.parse(`Aqua, Glycerin, ${ingredient}`).allergens,
+          ingredient,
+        ).not.toContain(category);
+      }
+    }
+  });
 });

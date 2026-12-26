@@ -42,6 +42,7 @@ In the Supabase SQL Editor, apply these migrations in timestamp order:
 
 1. `supabase/migrations/20261223220000_create_user_preferences.sql`
 2. `supabase/migrations/20261223230000_create_user_persistence.sql`
+3. `supabase/migrations/20261226120000_expand_allergen_categories.sql`
 
 These migrations enable user-owned row-level security for allergen preferences, shelf items, and routines. After applying them, verify refresh persistence and cross-user isolation with separate authenticated accounts.
 

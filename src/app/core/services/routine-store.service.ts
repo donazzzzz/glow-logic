@@ -37,6 +37,7 @@ export class RoutineStoreService {
     }
   }
 
+  /** Adds a new routine, or replaces the saved one with the same id. */
   async save(routine: Routine): Promise<boolean> {
     const saved = {
       ...routine,
@@ -44,15 +45,42 @@ export class RoutineStoreService {
         routine.id ??
         `routine-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
     };
-    this.routines.update((routines) => [...routines, saved]);
+    const previous = this.routines().find(({ id }) => id === saved.id);
+    this.routines.update((routines) =>
+      previous
+        ? routines.map((item) => (item === previous ? saved : item))
+        : [...routines, saved],
+    );
 
     return this.accountSave.save(
       (supabase, userId) => supabase.saveRoutine(userId, saved),
       () =>
         this.routines.update((routines) =>
-          routines.filter((candidate) => candidate !== saved),
+          previous
+            ? routines.map((item) => (item === saved ? previous : item))
+            : routines.filter((item) => item !== saved),
         ),
       `Could not save the routine "${saved.name}". Check your connection and try again.`,
+    );
+  }
+
+  async remove(routineId: string): Promise<boolean> {
+    const index = this.routines().findIndex(({ id }) => id === routineId);
+    if (index < 0) return true;
+    const removed = this.routines()[index];
+    this.routines.update((routines) =>
+      routines.filter((item) => item !== removed),
+    );
+
+    return this.accountSave.save(
+      (supabase, userId) => supabase.removeRoutine(userId, routineId),
+      () =>
+        this.routines.update((routines) => [
+          ...routines.slice(0, index),
+          removed,
+          ...routines.slice(index),
+        ]),
+      `Could not delete the routine "${removed.name}". Check your connection and try again.`,
     );
   }
 }

@@ -51,6 +51,35 @@ const REFERENCES = {
     label: "DermNet NZ - Contact reactions to lanolin",
     url: "https://dermnetnz.org/topics/contact-reactions-to-lanolin",
   },
+  parabens: {
+    label: "DermNet NZ - Contact allergy to parabens",
+    url: "https://dermnetnz.org/topics/allergy-to-parabens",
+  },
+  sulfates: {
+    label:
+      "PubMed - Sodium lauryl sulfate-induced irritation in the human face",
+    url: "https://pubmed.ncbi.nlm.nih.gov/16679819/",
+  },
+  propolis: {
+    label: "DermNet NZ - Contact allergy to propolis",
+    url: "https://dermnetnz.org/topics/contact-allergy-to-propolis",
+  },
+  dyes: {
+    label: "DermNet NZ - Contact reactions to lipsticks and lip care products",
+    url: "https://dermnetnz.org/topics/contact-reactions-to-lipsticks-and-other-lipcare-products",
+  },
+  metals: {
+    label: "DermNet NZ - Baseline series of patch test allergens",
+    url: "https://dermnetnz.org/topics/baseline-series-of-patch-test-allergens",
+  },
+  copper: {
+    label: "PubMed - Copper hypersensitivity (Contact Dermatitis review)",
+    url: "https://pubmed.ncbi.nlm.nih.gov/25098945/",
+  },
+  propyleneGlycol: {
+    label: "DermNet NZ - Contact allergy to propylene glycol",
+    url: "https://dermnetnz.org/topics/contact-allergy-to-propylene-glycol",
+  },
   cosmeticReactions: {
     label: "DermNet NZ - Contact reactions to cosmetics",
     url: "https://dermnetnz.org/topics/contact-reactions-to-cosmetics",
@@ -87,7 +116,22 @@ const ALLERGEN_REFERENCES: Record<
     ...REFERENCES.cosmeticReactions,
     title: "Cosmetic ingredient sensitivity match",
   },
+  parabens: { ...REFERENCES.parabens, title: "Paraben sensitivity match" },
+  sulfates: { ...REFERENCES.sulfates, title: "Sulfate sensitivity match" },
+  bee_products: {
+    ...REFERENCES.propolis,
+    title: "Propolis or bee product sensitivity match",
+  },
+  dyes: { ...REFERENCES.dyes, title: "Dye sensitivity match" },
+  metals: { ...REFERENCES.metals, title: "Metal sensitivity match" },
+  propylene_glycol: {
+    ...REFERENCES.propyleneGlycol,
+    title: "Propylene glycol sensitivity match",
+  },
 };
+
+/** Copper has its own source because the general metals source omits it. */
+const COPPER_PATTERN = /\b(?:copper|cupric)\b|^ci 77400$/;
 
 interface ParsedSlot {
   slot: RoutineSlot;
@@ -120,6 +164,20 @@ export class CompatibilityEngineService {
       ...this.evaluateAllergenExclusions(parsedSlots, excludedAllergens),
       ...this.evaluatePao(parsedSlots, now),
     ];
+  }
+
+  /** Checks one product, outside a routine, for ingredients the user avoids. */
+  evaluateProduct(
+    product: Product,
+    excludedAllergens: readonly AllergenCategory[],
+  ): CompatibilityWarning[] {
+    const { allergenIngredients } = this.inciParser.parse(
+      product.ingredientsRaw,
+    );
+    return this.evaluateAllergenExclusions(
+      [{ product, allergenIngredients }],
+      excludedAllergens,
+    );
   }
 
   private parseSlot(slot: RoutineSlot & { product: Product }): ParsedSlot {
@@ -295,25 +353,44 @@ export class CompatibilityEngineService {
   }
 
   private evaluateAllergenExclusions(
-    slots: readonly ParsedSlot[],
+    slots: readonly Pick<ParsedSlot, "product" | "allergenIngredients">[],
     excludedAllergens: readonly AllergenCategory[],
   ): CompatibilityWarning[] {
     const warnings: CompatibilityWarning[] = [];
     for (const slot of slots) {
       for (const category of new Set(excludedAllergens)) {
-        const matchedIngredients = slot.allergenIngredients[category] ?? [];
-        if (!matchedIngredients.length) continue;
+        const matched = slot.allergenIngredients[category] ?? [];
+        const isCopper = (ingredient: string) =>
+          category === "metals" && COPPER_PATTERN.test(ingredient);
         const reference = ALLERGEN_REFERENCES[category];
-        warnings.push(
-          this.warning(
-            `excluded-allergen-${category}-${slot.product.id}`,
-            "high",
-            reference.title,
-            `Contains the selected sensitivity ingredient${matchedIngredients.length === 1 ? "" : "s"}: ${matchedIngredients.join(", ")}.`,
-            [slot.product.id],
-            reference,
-          ),
-        );
+        const id = `excluded-allergen-${category}-${slot.product.id}`;
+
+        for (const { id: warningId, title, source, ingredients } of [
+          {
+            id,
+            title: reference.title,
+            source: reference,
+            ingredients: matched.filter((item) => !isCopper(item)),
+          },
+          {
+            id: `${id}-copper`,
+            title: "Copper sensitivity match",
+            source: REFERENCES.copper,
+            ingredients: matched.filter(isCopper),
+          },
+        ]) {
+          if (!ingredients.length) continue;
+          warnings.push(
+            this.warning(
+              warningId,
+              "high",
+              title,
+              `Contains the selected sensitivity ingredient${ingredients.length === 1 ? "" : "s"}: ${ingredients.join(", ")}.`,
+              [slot.product.id],
+              source,
+            ),
+          );
+        }
       }
     }
     return warnings;

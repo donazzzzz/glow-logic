@@ -1,5 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 import { Product } from "../../core/models/product.model";
+import { Routine } from "../../core/models/routine.model";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { SessionService } from "../../core/services/session.service";
 import { RoutineStoreService } from "../../core/services/routine-store.service";
@@ -236,5 +237,124 @@ describe("RoutinesComponent", () => {
     finishSave(true);
     await succeeding;
     expect(component.saveMessage()).toContain("Routine saved");
+  });
+
+  describe("saved routines", () => {
+    const custom: Product = {
+      ...makeProduct(),
+      id: "custom-4",
+      name: "My serum",
+      brand: "Custom",
+      ingredientsRaw: "Aqua, Glycerin, Panthenol",
+      dataSource: "User-entered (unverified)",
+    };
+    const saved: Routine = {
+      id: "routine-1",
+      name: "Evening care",
+      period: "pm",
+      slots: [
+        { step: "serum", product: custom },
+        { step: "moisturizer", product: makeProduct() },
+      ],
+    };
+
+    function setup() {
+      catalog.products.set([makeProduct()]);
+      const store = TestBed.inject(RoutineStoreService);
+      store.routines.set([saved]);
+      const fixture = TestBed.createComponent(RoutinesComponent);
+      fixture.detectChanges();
+      const button = (label: string) =>
+        fixture.nativeElement.querySelector(
+          `button[aria-label="${label}"]`,
+        ) as HTMLButtonElement;
+      const select = (step: string) =>
+        fixture.nativeElement.querySelector(
+          `#step-${step}`,
+        ) as HTMLSelectElement;
+      return {
+        store,
+        fixture,
+        component: fixture.componentInstance,
+        button,
+        select,
+      };
+    }
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it("loads a routine into the form, including custom products", () => {
+      const { fixture, component, button, select } = setup();
+
+      button("Edit Evening care").click();
+      fixture.detectChanges();
+
+      expect(component.routineName()).toBe("Evening care");
+      expect(component.period()).toBe("pm");
+      expect(select("serum").value).toBe("custom-4");
+      expect(select("moisturizer").value).toBe(makeProduct().id);
+      expect(select("toner").value).toBe("");
+      expect(component.customName("serum")).toBe("My serum");
+      expect(
+        fixture.nativeElement.querySelector(".editing-note").textContent,
+      ).toContain("Evening care");
+
+      component.setCustomDraft("toner", "name", {
+        target: Object.assign(document.createElement("input"), {
+          value: "New",
+        }),
+      } as unknown as Event);
+      component.assignCustomProduct("toner");
+      expect(component.selectedProductId("toner")).toBe("custom-5");
+    });
+
+    it("updates the routine instead of adding a copy, then clears the form", async () => {
+      const { store, fixture, component, button, select } = setup();
+      button("Edit Evening care").click();
+      component.routineName.set("Late evening");
+
+      await component.saveRoutine();
+      fixture.detectChanges();
+
+      expect(store.routines()).toHaveLength(1);
+      expect(store.routines()[0]).toMatchObject({
+        id: "routine-1",
+        name: "Late evening",
+        period: "pm",
+      });
+      expect(component.editingId()).toBeNull();
+      expect(component.assignedProductCount()).toBe(0);
+      expect(select("moisturizer").value).toBe("");
+      expect(component.saveMessage()).toContain("Routine saved");
+    });
+
+    it("asks before replacing unsaved changes in the form", () => {
+      const { component, button } = setup();
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(false);
+      component.routineName.set("Half finished");
+
+      button("Edit Evening care").click();
+      expect(component.routineName()).toBe("Half finished");
+
+      ask.mockReturnValue(true);
+      button("Edit Evening care").click();
+      expect(component.routineName()).toBe("Evening care");
+      expect(ask).toHaveBeenCalledTimes(2);
+    });
+
+    it("deletes only after confirmation and leaves edit mode", async () => {
+      const { store, component } = setup();
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(false);
+      component.editRoutine(saved);
+
+      await component.deleteRoutine(saved);
+      expect(store.routines()).toHaveLength(1);
+
+      ask.mockReturnValue(true);
+      await component.deleteRoutine(saved);
+      expect(store.routines()).toEqual([]);
+      expect(component.editingId()).toBeNull();
+      expect(component.listMessage()).toBe('Deleted "Evening care".');
+    });
   });
 });

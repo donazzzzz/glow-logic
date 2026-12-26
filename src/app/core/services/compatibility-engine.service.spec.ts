@@ -1,5 +1,9 @@
 import { TestBed } from "@angular/core/testing";
-import { Product } from "../models/product.model";
+import {
+  ALLERGEN_CATEGORIES,
+  AllergenCategory,
+  Product,
+} from "../models/product.model";
 import { Routine, RoutineSlot, RoutineStep } from "../models/routine.model";
 import { CompatibilityEngineService } from "./compatibility-engine.service";
 
@@ -454,5 +458,68 @@ describe("CompatibilityEngineService", () => {
     expect(
       warnings.some((item) => item.id === "excluded-allergen-lanolin-lip-1"),
     ).toBe(true);
+  });
+
+  it("reports every allergen category as a sourced high-risk match", () => {
+    const examples: Record<AllergenCategory, string> = {
+      fragrance: "parfum",
+      essential_oils: "citrus limon peel oil",
+      drying_alcohol: "alcohol denat.",
+      lanolin: "lanolin",
+      talc: "talc",
+      parabens: "methylparaben",
+      sulfates: "sodium lauryl sulfate",
+      bee_products: "cera alba",
+      dyes: "ci 15850",
+      metals: "gold",
+      propylene_glycol: "propylene glycol",
+    };
+    const cream = product(
+      "cream-1",
+      "Test Cream",
+      ["aqua", "glycerin", ...Object.values(examples)].join(", "),
+    );
+
+    for (const category of ALLERGEN_CATEGORIES) {
+      const warnings = engine.evaluate(
+        routine([{ step: "moisturizer", product: cream }]),
+        [category],
+      );
+
+      expect(warnings, category).toHaveLength(1);
+      expect(warnings[0]).toMatchObject({
+        id: `excluded-allergen-${category}-cream-1`,
+        severity: "high",
+        severityLabel: "High Risk",
+      });
+      expect(warnings[0].explanation).toContain(examples[category]);
+      expect(warnings[0].sourceLabel).not.toBe("");
+      expect(warnings[0].sourceUrl).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("cites a copper source for copper and the metals source for other metals", () => {
+    const serum = product(
+      "serum-1",
+      "Test Serum",
+      "Aqua, Glycerin, Gold, Copper Tripeptide-1, Copper PCA",
+    );
+    const warnings = engine.evaluate(
+      routine([{ step: "serum", product: serum }]),
+      ["metals"],
+    );
+
+    expect(warnings).toHaveLength(2);
+    expect(warnings[0].explanation).toBe(
+      "Contains the selected sensitivity ingredient: gold.",
+    );
+    expect(warnings[0].sourceLabel).toContain("patch test");
+    expect(warnings[1]).toMatchObject({
+      severityLabel: "High Risk",
+      title: "Copper sensitivity match",
+      explanation:
+        "Contains the selected sensitivity ingredients: copper tripeptide-1, copper pca.",
+      sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/25098945/",
+    });
   });
 });

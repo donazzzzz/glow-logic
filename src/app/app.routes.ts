@@ -1,5 +1,5 @@
 import { Routes } from "@angular/router";
-import { authGuard } from "./core/guards/auth.guard";
+import { authGuard, guestGuard } from "./core/guards/auth.guard";
 import { unsavedChangesGuard } from "./core/guards/unsaved-changes.guard";
 
 export const routes: Routes = [
@@ -64,6 +64,7 @@ export const routes: Routes = [
   },
   {
     path: "login",
+    canActivate: [guestGuard],
     loadComponent: () =>
       import("./features/auth/login.component").then(
         (module) => module.LoginComponent,

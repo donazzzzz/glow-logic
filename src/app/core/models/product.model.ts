@@ -1,4 +1,11 @@
 export type BaseType = "water" | "silicone" | "oil" | "unknown";
+export const BASE_LABELS: Readonly<Record<BaseType, string>> = {
+  water: "Water-Based",
+  silicone: "Silicone-Based",
+  oil: "Oil-Based",
+  unknown: "Unknown Base",
+};
+
 export type ProductTier = "drugstore" | "high-end";
 
 export type ProductDataSource =
@@ -19,8 +26,21 @@ export type ActiveFamily =
   | "niacinamide"
   | "uv_filter";
 
-export type AllergenCategory =
-  "fragrance" | "essential_oils" | "drying_alcohol" | "lanolin" | "talc";
+export const ALLERGEN_CATEGORIES = [
+  "fragrance",
+  "essential_oils",
+  "drying_alcohol",
+  "lanolin",
+  "talc",
+  "parabens",
+  "sulfates",
+  "bee_products",
+  "dyes",
+  "metals",
+  "propylene_glycol",
+] as const;
+
+export type AllergenCategory = (typeof ALLERGEN_CATEGORIES)[number];
 
 export interface Product {
   id: string;

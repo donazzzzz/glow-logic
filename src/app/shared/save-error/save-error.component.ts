@@ -8,7 +8,13 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
       @if (message) {
         <div class="save-error">
           <p><strong>Not saved.</strong> {{ message }}</p>
-          <button type="button" (click)="dismissed.emit()">Dismiss</button>
+          <button
+            type="button"
+            class="button secondary"
+            (click)="dismissed.emit()"
+          >
+            Dismiss
+          </button>
         </div>
       }
     </div>
@@ -28,7 +34,8 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
         max-width: 34rem;
         margin: 0 auto;
         padding: 0.9rem 1rem;
-        border: 1px solid #9c2929;
+        border: 1px solid var(--color-danger);
+        border-radius: var(--radius);
         border-left-width: 4px;
         background: var(--color-surface);
         color: var(--color-ink);
@@ -39,12 +46,6 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
       }
       button {
         flex-shrink: 0;
-        min-height: 2.75rem;
-        padding: 0.5rem 0.9rem;
-        border: 1px solid var(--color-border-strong);
-        background: transparent;
-        color: var(--color-ink);
-        font-weight: 700;
       }
     `,
   ],

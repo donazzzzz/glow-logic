@@ -12,6 +12,7 @@ export class SessionService {
   readonly excludedAllergens = signal<AllergenCategory[]>([]);
   readonly preferencesStatus = signal<PreferencesStatus>("ready");
   readonly userEmail = signal<string | null>(null);
+  readonly userName = signal<string | null>(null);
   readonly authReady = signal(false);
   readonly isConfigured: boolean;
   readonly initialized: Promise<void>;
@@ -61,13 +62,24 @@ export class SessionService {
   async signUpWithPassword(
     email: string,
     password: string,
+    name: string,
   ): Promise<{ error: string | null; emailConfirmationRequired: boolean }> {
-    const result = await this.supabase.signUpWithPassword(email, password);
+    const result = await this.supabase.signUpWithPassword(
+      email,
+      password,
+      name,
+    );
     if (result.session) this.setSession(result.session);
     return {
       error: result.error,
       emailConfirmationRequired: result.emailConfirmationRequired ?? false,
     };
+  }
+
+  async updateName(name: string): Promise<string | null> {
+    const { error } = await this.supabase.updateName(name);
+    if (!error) this.userName.set(name);
+    return error;
   }
 
   async signOut(): Promise<string | null> {
@@ -123,6 +135,8 @@ export class SessionService {
     this.isAuthenticated.set(session !== null);
     this.userEmail.set(session?.user.email ?? null);
     this.userId.set(session?.user.id ?? null);
+    const name: unknown = session?.user.user_metadata?.["display_name"];
+    this.userName.set(typeof name === "string" && name.trim() ? name : null);
     this.authReady.set(true);
 
     const userId = session?.user.id ?? null;

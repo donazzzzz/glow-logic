@@ -1,7 +1,12 @@
+import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { provideRouter } from "@angular/router";
+import { provideRouter, Router } from "@angular/router";
 import { AppComponent } from "./app";
+import { SessionService } from "./core/services/session.service";
 import { AccountSaveService } from "./core/services/account-save.service";
+
+@Component({ template: "" })
+class EmptyPageComponent {}
 
 describe("AppComponent", () => {
   beforeEach(async () => {
@@ -55,5 +60,42 @@ describe("AppComponent", () => {
 
     expect(accountSave.error()).toBe("");
     expect(alert.textContent.trim()).toBe("");
+  });
+
+  it("shows the account name under Profile and no sign-out button", () => {
+    const session = TestBed.inject(SessionService);
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.componentInstance.toggleMenu();
+    const profileText = () => {
+      fixture.detectChanges();
+      return fixture.nativeElement
+        .querySelector(".profile-name")
+        .textContent.trim();
+    };
+    expect(profileText()).toBe("Sign in");
+
+    session.isAuthenticated.set(true);
+    expect(profileText()).toBe("Add your name");
+
+    session.userName.set("Ana");
+    expect(profileText()).toBe("Ana");
+    expect(
+      fixture.nativeElement.querySelector("#side-navigation").textContent,
+    ).not.toContain("Sign out");
+  });
+
+  it("starts a new page at the top but keeps the position for filter changes", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: "catalog", component: EmptyPageComponent }]);
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    await router.navigateByUrl("/catalog");
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+
+    await router.navigateByUrl("/catalog?q=balm");
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    scrollTo.mockRestore();
   });
 });

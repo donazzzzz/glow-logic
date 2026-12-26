@@ -1,0 +1,171 @@
+/* Recent shelf items, recent routines and ingredient coverage */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.workspace-section {
+  min-width: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 0.25rem;
+}
+
+.section-heading h2,
+.coverage-band h2 {
+  margin-bottom: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+.collection-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.collection-list a,
+.collection-list li > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: 0.55rem 0;
+  text-decoration: none;
+}
+
+.list-title {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-detail {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5rem;
+  padding: 0.8rem 0;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.coverage-band {
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 1fr minmax(14rem, 0.75fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+  background: var(--color-accent-soft);
+}
+
+.coverage-band .eyebrow {
+  color: var(--color-accent-dark);
+}
+
+.coverage-band h2 {
+  margin-bottom: 0.4rem;
+}
+
+.coverage-band p:not(.eyebrow) {
+  max-width: 45ch;
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.coverage-meter {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.coverage-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.coverage-label strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.coverage-label span {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.coverage-track {
+  border-radius: var(--radius);
+  height: 0.55rem;
+  overflow: hidden;
+  background: rgb(25 58 45 / 12%);
+}
+
+.coverage-track span {
+  display: block;
+  height: 100%;
+  background: var(--color-brand);
+}
+
+.coverage-meter > a {
+  justify-self: start;
+  font-size: 0.85rem;
+}
+
+.coverage-meter > a,
+.empty-state a {
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  .workspace-grid,
+  .coverage-band {
+    grid-template-columns: 1fr;
+  }
+
+  .coverage-band {
+    gap: 1rem;
+  }
+
+  .list-detail {
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

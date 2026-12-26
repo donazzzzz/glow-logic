@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -6,6 +6,8 @@ import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
 import { ShelfStoreService } from "../../core/services/shelf-store.service";
+
+const PAGE_SIZE = 24;
 
 @Component({
   selector: "glow-catalog",
@@ -15,7 +17,7 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
     <section>
       <h1>Product catalog</h1>
       <div class="filters">
-        <div>
+        <div class="search">
           <label for="catalog-search">Search products</label>
           <input
             id="catalog-search"
@@ -90,26 +92,51 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
           </select>
         </div>
       </div>
-      <p aria-live="polite">{{ store.filteredProducts.length }} products</p>
+      <p class="count" aria-live="polite">
+        {{ store.filteredProducts.length }} products
+      </p>
       @if (store.loading()) {
         <glow-async-state emptyMessage="Loading products..." />
       } @else if (store.loadError()) {
         <glow-async-state [emptyMessage]="store.loadError()" />
       } @else if (store.filteredProducts.length) {
         <div class="product-grid">
-          @for (product of store.filteredProducts; track product.id) {
-            <div>
-              <glow-product-card [product]="product" />
-              <button type="button" (click)="toggleShelf(product)">
+          @for (
+            product of store.filteredProducts.slice(0, visibleCount());
+            track product.id
+          ) {
+            <glow-product-card [product]="product">
+              <button
+                type="button"
+                class="button"
+                [class.secondary]="shelf.hasProduct(product.id)"
+                [attr.aria-label]="
+                  (shelf.hasProduct(product.id)
+                    ? 'Remove from shelf: '
+                    : 'Add to shelf: ') + product.name
+                "
+                (click)="toggleShelf(product)"
+              >
                 {{
                   shelf.hasProduct(product.id)
                     ? "Remove from shelf"
                     : "Add to shelf"
                 }}
               </button>
-            </div>
+            </glow-product-card>
           }
         </div>
+        @if (store.filteredProducts.length > visibleCount()) {
+          <div class="show-more">
+            <p>
+              Showing {{ visibleCount() }} of
+              {{ store.filteredProducts.length }}
+            </p>
+            <button type="button" class="button secondary" (click)="showMore()">
+              Show more products
+            </button>
+          </div>
+        }
       } @else {
         <glow-async-state emptyMessage="No products match this filter yet." />
       }
@@ -119,7 +146,7 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
     `
       section {
         display: grid;
-        gap: 0.75rem;
+        gap: 1rem;
       }
       h1,
       p {
@@ -129,24 +156,52 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
         display: flex;
         flex-wrap: wrap;
         gap: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
       }
       .filters > div {
         display: grid;
+        flex: 1 1 10rem;
         gap: 0.35rem;
+        min-width: 0;
       }
-      input,
-      select {
-        min-width: 12rem;
-        padding: 0.7rem 0.8rem;
-        border: 1px solid #bac8c0;
-        border-radius: 4px;
-        background: #fff;
+      .filters > .search {
+        flex: 2 1 18rem;
+      }
+      label {
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .count,
+      .show-more p {
+        color: var(--color-muted);
+      }
+      .show-more {
+        display: grid;
+        justify-items: center;
+        gap: 0.75rem;
+        padding-top: 1rem;
       }
       .product-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
         gap: 1rem;
-        margin-top: 1rem;
+      }
+      @media (max-width: 600px) {
+        .product-grid {
+          grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+          gap: 0.75rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .filters > div {
+          flex-basis: 7rem;
+        }
+        .filters > .search {
+          flex-basis: 100%;
+        }
       }
     `,
   ],
@@ -157,17 +212,23 @@ export class CatalogComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   readonly shelf = inject(ShelfStoreService);
+  readonly visibleCount = signal(PAGE_SIZE);
 
   ngOnInit(): void {
     this.route.queryParamMap
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
+        this.visibleCount.set(PAGE_SIZE);
         this.store.setQuery(params.get("q") ?? "");
         this.store.setCategory(params.get("category"));
         this.store.setTier(params.get("tier"));
         this.store.setSkincareStep(params.get("skincareStep"));
         this.store.setMakeupStep(params.get("makeupStep"));
       });
+  }
+
+  showMore(): void {
+    this.visibleCount.update((count) => count + PAGE_SIZE);
   }
 
   updateQuery(query: string): void {

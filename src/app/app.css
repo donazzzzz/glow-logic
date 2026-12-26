@@ -10,7 +10,7 @@
   justify-content: flex-start;
   gap: 0.85rem;
   min-height: 4.75rem;
-  padding: 0.65rem clamp(1rem, 5vw, 4.5rem);
+  padding: 0.65rem max(1.5rem, calc((100% - 76rem) / 2));
   border-bottom: 1px solid var(--color-border);
   background: rgb(255 255 255 / 94%);
   backdrop-filter: blur(12px);
@@ -32,6 +32,7 @@
 }
 
 .brand-mark {
+  border-radius: var(--radius);
   display: grid;
   width: 2rem;
   height: 2rem;
@@ -43,13 +44,8 @@
   line-height: 1;
 }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
 .menu-button {
+  border-radius: var(--radius);
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -82,7 +78,10 @@ nav {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 40;
+  display: flex;
+  flex-direction: column;
   width: min(18rem, 82vw);
+  overflow-y: auto;
   padding: 1rem;
   border-right: 1px solid var(--color-border);
   background-color: #fff;
@@ -104,6 +103,7 @@ nav {
 }
 
 .side-navigation-header button {
+  border-radius: var(--radius);
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
@@ -114,26 +114,50 @@ nav {
 }
 
 .side-navigation nav {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
   gap: 0.25rem;
 }
 
-.side-navigation nav button {
-  width: 100%;
+.side-navigation nav a {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  display: flex;
+  align-items: center;
   min-height: 3rem;
   padding: 0.75rem;
-  border: 0;
   border-left: 3px solid transparent;
-  background: transparent;
   color: var(--color-ink);
-  text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.side-navigation nav button.active {
+.side-navigation nav a:hover {
+  background: var(--color-page);
+}
+
+.side-navigation nav a.active {
   border-left-color: var(--color-accent);
   background: var(--color-accent-soft);
   font-weight: 700;
+}
+
+.side-navigation nav .profile-link {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 main {
@@ -176,16 +200,6 @@ main {
 }
 
 @media (max-width: 900px) {
-  .topbar {
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding-block: 0.65rem 0;
-  }
-
-  nav {
-    order: 2;
-  }
-
   main {
     margin-top: 1.5rem;
   }
@@ -202,18 +216,7 @@ main {
   }
 
   .topbar {
+    min-height: 4rem;
     padding-inline: 1rem;
-  }
-
-  nav {
-    order: 2;
-  }
-
-  .navigation-menu {
-    width: 100%;
-  }
-
-  .navigation-menu select {
-    width: 100%;
   }
 }

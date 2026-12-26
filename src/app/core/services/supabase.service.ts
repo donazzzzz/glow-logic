@@ -1,16 +1,12 @@
 import { Injectable } from "@angular/core";
 import { createClient, Session, SupabaseClient } from "@supabase/supabase-js";
-import { AllergenCategory, ShelfItem } from "../models/product.model";
+import {
+  ALLERGEN_CATEGORIES,
+  AllergenCategory,
+  ShelfItem,
+} from "../models/product.model";
 import { Routine } from "../models/routine.model";
 import { environment } from "../../../environments/environment.development";
-
-const ALLERGEN_CATEGORIES: readonly AllergenCategory[] = [
-  "fragrance",
-  "essential_oils",
-  "drying_alcohol",
-  "lanolin",
-  "talc",
-];
 
 function isAllergenCategory(value: unknown): value is AllergenCategory {
   return ALLERGEN_CATEGORIES.includes(value as AllergenCategory);
@@ -73,12 +69,14 @@ export class SupabaseService {
   async signUpWithPassword(
     email: string,
     password: string,
+    name: string,
   ): Promise<SupabaseAuthResult> {
     if (!this.client) return this.notConfiguredResult();
     const { data, error } = await this.client.auth.signUp({
       email,
       password,
       options: {
+        data: { display_name: name },
         emailRedirectTo:
           typeof window === "undefined" ? undefined : window.location.origin,
       },
@@ -88,6 +86,14 @@ export class SupabaseService {
       session: data.session,
       emailConfirmationRequired: !error && !data.session,
     };
+  }
+
+  async updateName(name: string): Promise<{ error: string | null }> {
+    if (!this.client) return { error: "Supabase is not configured." };
+    const { error } = await this.client.auth.updateUser({
+      data: { display_name: name },
+    });
+    return { error: error?.message ?? null };
   }
 
   async signOut(): Promise<{ error: string | null }> {
@@ -227,6 +233,19 @@ export class SupabaseService {
       },
       { onConflict: "id" },
     );
+    return { error: error?.message ?? null };
+  }
+
+  async removeRoutine(
+    userId: string,
+    routineId: string,
+  ): Promise<{ error: string | null }> {
+    if (!this.client) return { error: "Supabase is not configured." };
+    const { error } = await this.client
+      .from("routines")
+      .delete()
+      .eq("user_id", userId)
+      .eq("id", routineId);
     return { error: error?.message ?? null };
   }
 

@@ -109,4 +109,40 @@ describe("CatalogComponent URL filters", () => {
     expect(router.url).toContain("category=makeup");
     expect(router.url).not.toContain("tier=");
   });
+
+  it("shows 24 products at a time and starts over when a filter changes", async () => {
+    const seed = Array.from({ length: 30 }, (_, index) => ({
+      id: `product-${index}`,
+      name: `Product ${index}`,
+      brand: "Test Brand",
+      category: "makeup",
+    }));
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue({ ok: true, json: async () => seed } as Response);
+    await TestBed.inject(Router).navigateByUrl("/catalog");
+    const fixture = TestBed.createComponent(CatalogComponent);
+    fixture.detectChanges();
+    const store = TestBed.inject(CatalogStoreService);
+    await vi.waitFor(() => expect(store.loading()).toBe(false));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(store.loadError()).toBe("");
+    const cards = () =>
+      fixture.nativeElement.querySelectorAll(".product-card").length;
+    const showMore = () =>
+      fixture.nativeElement.querySelector(".show-more button");
+
+    expect(cards()).toBe(24);
+    showMore().click();
+    fixture.detectChanges();
+    expect(cards()).toBe(30);
+    expect(showMore()).toBeNull();
+
+    fixture.componentInstance.updateCategory("makeup");
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(cards()).toBe(24);
+    fetchSpy.mockRestore();
+  });
 });

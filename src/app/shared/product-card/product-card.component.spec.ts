@@ -60,4 +60,19 @@ describe("ProductCardComponent", () => {
 
     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
   });
+
+  it("names the formula and its base next to the swatch", () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentInstance.product = { ...product, baseType: "silicone" };
+    fixture.detectChanges();
+    const card: HTMLElement = fixture.nativeElement;
+
+    expect(card.querySelector("h2")?.textContent).toBe("Test Product");
+    expect(card.querySelector(".base")?.textContent).toContain(
+      "Silicone-Based",
+    );
+    expect(card.querySelector(".swatch")?.getAttribute("aria-label")).toBe(
+      "Test Product formula swatch, Silicone-Based",
+    );
+  });
 });

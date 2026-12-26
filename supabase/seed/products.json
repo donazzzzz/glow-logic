@@ -68,7 +68,7 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 6,
-    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, PEG-6 Caprylic/​Capric Glycerides, Avena Sativa (Oat) Kernel Oil 3.0%, Candelilla Cera (Cire De Candelilla), Silica, Sorbitan Stearate, Tribehenin, PEG-60 Almond Glycerides, Avena Sativa (Oat) Kernel Flour 1.0%, Aqua (Water/​Eau), Benzyl Alcohol, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Ascorbyl Palmitate, Tocopherol, Biosaccharide Gum-4, Helianthus Annuus (Sunflower) Seed Oil",
+    "ingredientsRaw": "Prunus Amygdalus Dulcis (Sweet Almond) Oil, Cetearyl Alcohol, PEG-6 Caprylic/Capric Glycerides, Avena Sativa (Oat) Kernel Oil 3.0%, Candelilla Cera (Cire De Candelilla), Silica, Sorbitan Stearate, Tribehenin, PEG-60 Almond Glycerides, Avena Sativa (Oat) Kernel Flour 1.0%, Aqua (Water/Eau), Benzyl Alcohol, Phenoxyethanol, Lecithin, 1,2-Hexanediol, Ascorbyl Palmitate, Tocopherol, Biosaccharide Gum-4, Helianthus Annuus (Sunflower) Seed Oil",
     "dataSource": "Incidecoder"
   },
   {
@@ -80,7 +80,7 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Sorbitan Sesquioleate, Caprylic/​Capric Triglyceride, Butyl Avocadate, Fragrance, Helianthus Annuus (Sunflower) Seed Oil, Macadamia Ternifolia Seed Oil, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Caprylyl Glycol, Ethylhexylglycerin, Curcuma Longa (Turmeric) Root Extract, Melia Azadirachta Flower Extract, Tocopherol, Melia Azadirachta Leaf Extract, Houttuynia Cordata Extract, Corallina Officinalis Extract, Melia Azadirachta Bark Extract, Moringa Oleifera Seed Oil, Ocimum Sanctum Leaf Extract",
+    "ingredientsRaw": "Ethylhexyl Palmitate, Sorbeth-30 Tetraoleate, Sorbitan Sesquioleate, Caprylic/Capric Triglyceride, Butyl Avocadate, Fragrance, Helianthus Annuus (Sunflower) Seed Oil, Macadamia Ternifolia Seed Oil, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Seed Oil, Caprylyl Glycol, Ethylhexylglycerin, Curcuma Longa (Turmeric) Root Extract, Melia Azadirachta Flower Extract, Tocopherol, Melia Azadirachta Leaf Extract, Houttuynia Cordata Extract, Corallina Officinalis Extract, Melia Azadirachta Bark Extract, Moringa Oleifera Seed Oil, Ocimum Sanctum Leaf Extract",
     "dataSource": "Incidecoder"
   },
   {
@@ -92,7 +92,7 @@
     "tier": "drugstore",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Onsen-Sui, Phenoxyethanol, Butylene Glycol, Lithospermum Erythrorhizon Root Extract, Tocopheryl Acetate, Fragrance, Ethylhexylglycerin, Water, 1,2-Hexanediol, Bambusa Vulgaris Leaf/​Stem Extract, Aspalathus Linearis Extract, Angelica Archangelica Root Extract, Malpighia Glabra (Acerola) Fruit Extract, Polydiethyleneglycol Adipate/​Ipdi Copolymer, Acrylates/​Ammonium Methacrylate Copolymer, Acrylates/​Methoxy PEG-15 Methacrylate Copolymer",
+    "ingredientsRaw": "Ethylhexyl Palmitate, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Synthetic Wax, Onsen-Sui, Phenoxyethanol, Butylene Glycol, Lithospermum Erythrorhizon Root Extract, Tocopheryl Acetate, Fragrance, Ethylhexylglycerin, Water, 1,2-Hexanediol, Bambusa Vulgaris Leaf/Stem Extract, Aspalathus Linearis Extract, Angelica Archangelica Root Extract, Malpighia Glabra (Acerola) Fruit Extract, Polydiethyleneglycol Adipate/Ipdi Copolymer, Acrylates/Ammonium Methacrylate Copolymer, Acrylates/Methoxy PEG-15 Methacrylate Copolymer",
     "dataSource": "Incidecoder"
   },
   {
@@ -104,7 +104,7 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 24,
-    "ingredientsRaw": "Ethylhexyl Palmitate, Carthamus Tinctorius (Safflower) Seed Oil, Caprylic/​Capric Triglyceride, Sorbeth-30 Tetraoleate, Polyethylene, Peg-5 Glyceryl Triisostearate, Water, Tocopherol, Phenoxyethanol",
+    "ingredientsRaw": "Ethylhexyl Palmitate, Carthamus Tinctorius (Safflower) Seed Oil, Caprylic/Capric Triglyceride, Sorbeth-30 Tetraoleate, Polyethylene, Peg-5 Glyceryl Triisostearate, Water, Tocopherol, Phenoxyethanol",
     "dataSource": "Incidecoder"
   },
   {
@@ -116,7 +116,7 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Cetyl Ethylhexanoate, Caprylic/​Capric Triglyceride, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Polyethylene, Phenoxyethanol, Sorbitan Sesquioleate, Citrus Aurantifolia (Lime) Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Amino Esters-1, Citrus Aurantium Dulcis (Orange) Peel Oil, Amber Powder, Cananga Odorata Flower Oil, Coccinia Indica Fruit Extract, Solanum Melongena (Eggplant) Fruit Extract, Curcuma Longa (Turmeric) Root Extract, Ocimum Sanctum Leaf Extract, Corallina Officinalis Extract, Moringa Oleifera Seed Oil, Zingiber Officinale (Ginger) Root Oil, Helianthus Annuus (Sunflower) Seed Oil, Water/​Aqua/​Eau, Glycerin, Butylene Glycol, Echinacea Purpurea Root Extract, Carica Papaya (Papaya) Fruit Extract, Moringa Pterygosperma Seed Extract, Disodium Phosphate, Citric Acid",
+    "ingredientsRaw": "Cetyl Ethylhexanoate, Caprylic/Capric Triglyceride, PEG-20 Glyceryl Triisostearate, PEG-10 Isostearate, Polyethylene, Phenoxyethanol, Sorbitan Sesquioleate, Citrus Aurantifolia (Lime) Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Amino Esters-1, Citrus Aurantium Dulcis (Orange) Peel Oil, Amber Powder, Cananga Odorata Flower Oil, Coccinia Indica Fruit Extract, Solanum Melongena (Eggplant) Fruit Extract, Curcuma Longa (Turmeric) Root Extract, Ocimum Sanctum Leaf Extract, Corallina Officinalis Extract, Moringa Oleifera Seed Oil, Zingiber Officinale (Ginger) Root Oil, Helianthus Annuus (Sunflower) Seed Oil, Water/Aqua/Eau, Glycerin, Butylene Glycol, Echinacea Purpurea Root Extract, Carica Papaya (Papaya) Fruit Extract, Moringa Pterygosperma Seed Extract, Disodium Phosphate, Citric Acid",
     "dataSource": "Incidecoder"
   },
   {
@@ -140,7 +140,7 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Olea Europaea (Olive) Fruit Oil, Vitis Vinifera (Grape) Seed Oil, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-8 Isostearate, Cera Microcristallina (Microcrystalline Wax/​Cire Microcristalline), Hippophae Rhamnoides Fruit Oil, Ceresin, Synthetic Wax, Orbignya Oleifera Seed Oil, Diospyros Kaki Fruit Extract, Aniba Rosaeodora (Rosewood) Wood Oil, Citrus Paradisi (Grapefruit) Peel Oil, Rosmarinus Officinalis Leaf Oil, Tocopheryl Acetate, 1,2-Hexanediol, Bis-Diglyceryl Polyacyladipate-2, Ethylene/​Propylene Copolymer",
+    "ingredientsRaw": "Olea Europaea (Olive) Fruit Oil, Vitis Vinifera (Grape) Seed Oil, Cetyl Ethylhexanoate, PEG-20 Glyceryl Triisostearate, PEG-8 Isostearate, Cera Microcristallina (Microcrystalline Wax/Cire Microcristalline), Hippophae Rhamnoides Fruit Oil, Ceresin, Synthetic Wax, Orbignya Oleifera Seed Oil, Diospyros Kaki Fruit Extract, Aniba Rosaeodora (Rosewood) Wood Oil, Citrus Paradisi (Grapefruit) Peel Oil, Rosmarinus Officinalis Leaf Oil, Tocopheryl Acetate, 1,2-Hexanediol, Bis-Diglyceryl Polyacyladipate-2, Ethylene/Propylene Copolymer",
     "dataSource": "Incidecoder"
   },
   {
@@ -152,7 +152,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Water, Sodium Laureth Sulfate, Peg-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, Peg-120 Methyl Glucose Dioleate, Zinc Pca, Sodium Hydroxide, Citric Acid, Sodium Benzoate, Phenoxyethanol, Caprylyl Glycol, Parfum/​Fragrance",
+    "ingredientsRaw": "Water, Sodium Laureth Sulfate, Peg-8, Coco-Betaine, Hexylene Glycol, Sodium Chloride, Peg-120 Methyl Glucose Dioleate, Zinc Pca, Sodium Hydroxide, Citric Acid, Sodium Benzoate, Phenoxyethanol, Caprylyl Glycol, Parfum/Fragrance",
     "dataSource": "Incidecoder"
   },
   {
@@ -248,7 +248,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Sodium Chloride, Polysorbate 20, Styrax Japonicus Branch/​Fruit/​Leaf Extract, Butylene Glycol, Saccharomyces Ferment, Cryptomeria Japonica Leaf Extract, Nelumbo Nucifera Leaf Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Allantoin, Caprylyl Glycol, Ethylhexylglycerin, Betaine Salicylate, Citric Acid, Ethyl Hexanediol, 1,2-Hexanediol, Trisodium Ethylenediamine Disuccinate, Sodium Benzoate, Disodium EDTA",
+    "ingredientsRaw": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Sodium Chloride, Polysorbate 20, Styrax Japonicus Branch/Fruit/Leaf Extract, Butylene Glycol, Saccharomyces Ferment, Cryptomeria Japonica Leaf Extract, Nelumbo Nucifera Leaf Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Allantoin, Caprylyl Glycol, Ethylhexylglycerin, Betaine Salicylate, Citric Acid, Ethyl Hexanediol, 1,2-Hexanediol, Trisodium Ethylenediamine Disuccinate, Sodium Benzoate, Disodium EDTA",
     "dataSource": "Incidecoder"
   },
   {
@@ -260,7 +260,7 @@
     "tier": "drugstore",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Water, PEG-6 Caprylic/​Capric Glycerides, Propanediol, Methyl Gluceth-20, Poloxamer 184, Caprylic/​Capric Triglyceride, Hydroxyethyl Acrylate/​Sodium Acryloyldimethyl Taurate Copolymer, Ammonium Acryloyldimethyltaurate/​VP Copolymer, Panthenol, Allantoin, Xylitylglucoside, Anhydroxylitol, Xylitol, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
+    "ingredientsRaw": "Water, PEG-6 Caprylic/Capric Glycerides, Propanediol, Methyl Gluceth-20, Poloxamer 184, Caprylic/Capric Triglyceride, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ammonium Acryloyldimethyltaurate/VP Copolymer, Panthenol, Allantoin, Xylitylglucoside, Anhydroxylitol, Xylitol, Citric Acid, Phenoxyethanol, Ethylhexylglycerin",
     "dataSource": "Incidecoder"
   },
   {
@@ -284,7 +284,7 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Water/​Aqua/​Eau (Aqua), Sodium Cocoyl Glutamate, Cocamidopropyl Betaine, Panthenol (Vitamin B5), Tocopheryl Acetate (Vitamin E), Ascorbic Acid (Vitamin C), Butylene Glycol, Brassica Oleracea (Kale) Leaf Extract, Spinacia Oleracea (Spinach) Leaf Extract, Camellia Sinensis (Green Tea) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Medicago Sativa (Alfalfa) Extract, Aloe Barbadensis (Aloe Vera) Leaf Extract, Lecithin, Hydroxypropyl Methylcellulose, Phenoxyethanol, Potassium Sorbate, Glycerin, Sodium Benzoate, Natural Fragrance, Ci 75810 (Chlorophyll)",
+    "ingredientsRaw": "Water/Aqua/Eau (Aqua), Sodium Cocoyl Glutamate, Cocamidopropyl Betaine, Panthenol (Vitamin B5), Tocopheryl Acetate (Vitamin E), Ascorbic Acid (Vitamin C), Butylene Glycol, Brassica Oleracea (Kale) Leaf Extract, Spinacia Oleracea (Spinach) Leaf Extract, Camellia Sinensis (Green Tea) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Medicago Sativa (Alfalfa) Extract, Aloe Barbadensis (Aloe Vera) Leaf Extract, Lecithin, Hydroxypropyl Methylcellulose, Phenoxyethanol, Potassium Sorbate, Glycerin, Sodium Benzoate, Natural Fragrance, Ci 75810 (Chlorophyll)",
     "dataSource": "Incidecoder"
   },
   {
@@ -308,7 +308,7 @@
     "tier": "high-end",
     "routineStep": "cleanser",
     "paoMonths": 12,
-    "ingredientsRaw": "Purified Water, Glycerin, Sorbitol, Propanediol, Coco-Glucoside, Caprylyl/​Capryl Glucoside, Disodium Cocoamphodiacetate, Disodium Cocoyl Glutamate, Sodium Chloride, Citric Acid, Glyceryl Caprylate, Disodium EDTA, Ethylhexylglycerin, Butylene Glycol, Tocopherol, Camellia Sinensis Leaf Extract",
+    "ingredientsRaw": "Purified Water, Glycerin, Sorbitol, Propanediol, Coco-Glucoside, Caprylyl/Capryl Glucoside, Disodium Cocoamphodiacetate, Disodium Cocoyl Glutamate, Sodium Chloride, Citric Acid, Glyceryl Caprylate, Disodium EDTA, Ethylhexylglycerin, Butylene Glycol, Tocopherol, Camellia Sinensis Leaf Extract",
     "dataSource": "Incidecoder"
   },
   {
@@ -368,7 +368,7 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water (Grape Fruit Water), Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Salicylic Acid, and Parfum/Fragrance",
+    "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water (Grape Fruit Water), Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Salicylic Acid, Parfum/Fragrance",
     "dataSource": "Incidecoder"
   },
   {
@@ -524,7 +524,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "Tretinoin, PEG-4 Olivate, Olive Oil PEG-7 Esters, Methyl Hydroxybenzoate, Propyl Hydroxybenzoate, Propylene Glycol, Silicon Oil, Caprylic/​Capric Triglyceride, Carbomer, Triethanolamine, Purified Water",
+    "ingredientsRaw": "Tretinoin, PEG-4 Olivate, Olive Oil PEG-7 Esters, Methyl Hydroxybenzoate, Propyl Hydroxybenzoate, Propylene Glycol, Silicon Oil, Caprylic/Capric Triglyceride, Carbomer, Triethanolamine, Purified Water",
     "dataSource": "Incidecoder"
   },
   {
@@ -788,7 +788,7 @@
     "tier": "drugstore",
     "routineStep": "eye-cream",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Caffeine, Maltodextrin, Glycerin, Propanediol, Epigallocatechin Gallatyl Glucoside, Gallyl Glucoside, Hyaluronic Acid, Oxidized Glutathione, Melanin, Glycine Soja (Soybean) Seed Extract, Pentylene Glycol, Hydroxyethylcellulose, Polyacrylate Crosspolymer-6, Xanthan Gum, Lactic Acid, Dehydroacetic Acid, Trisodium Ethylenediamine Disuccinate, Propyl Gallate, Dimethyl Isosorbide, Benzylalcohol, 1,2-Hexanediol, Ethylhexylglycerin, Phenoxyethanol, Caprylyl Glycol",
+    "ingredientsRaw": "Aqua/Water, Caffeine, Maltodextrin, Glycerin, Propanediol, Epigallocatechin Gallatyl Glucoside, Gallyl Glucoside, Hyaluronic Acid, Oxidized Glutathione, Melanin, Glycine Soja (Soybean) Seed Extract, Pentylene Glycol, Hydroxyethylcellulose, Polyacrylate Crosspolymer-6, Xanthan Gum, Lactic Acid, Dehydroacetic Acid, Trisodium Ethylenediamine Disuccinate, Propyl Gallate, Dimethyl Isosorbide, Benzyl Alcohol, 1,2-Hexanediol, Ethylhexylglycerin, Phenoxyethanol, Caprylyl Glycol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -2385,7 +2385,7 @@
     "tier": "drugstore",
     "routineStep": "eyes-brows",
     "paoMonths": 6,
-    "ingredientsRaw": "Isododecane, Cera Microcristallina (Microcrystalline Wax), Aqua (Water), Vp/​Eicosene Copolymer, Euphorbia Cerifera (Candelilla) Wax, Trimethylsiloxysilicate, Talc, Copernicia Cerifera (Carnauba) Wax, Disteardimonium Hectorite, Propylene Glycol, Silica, Sorbitan Isostearate, Panthenol, Simmondsia Chinensis (Jojoba) Seed Oil, Tocopherol, Propylene Carbonate, Trimethyl Pentanyl Diisobutyrate, Ethylhexylglycerin, Phenoxyethanol, Potassium Sorbate, Ci 77499 (Iron Oxides)",
+    "ingredientsRaw": "Isododecane, Cera Microcristallina (Microcrystalline Wax), Aqua (Water), Vp/Eicosene Copolymer, Euphorbia Cerifera (Candelilla) Wax, Trimethylsiloxysilicate, Talc, Copernicia Cerifera (Carnauba) Wax, Disteardimonium Hectorite, Propylene Glycol, Silica, Sorbitan Isostearate, Panthenol, Simmondsia Chinensis (Jojoba) Seed Oil, Tocopherol, Propylene Carbonate, Trimethyl Pentanyl Diisobutyrate, Ethylhexylglycerin, Phenoxyethanol, Potassium Sorbate, Ci 77499 (Iron Oxides)",
     "dataSource": "Incidecoder"
   },
   {

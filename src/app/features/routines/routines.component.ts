@@ -14,11 +14,12 @@ import {
   RoutineStep,
   SKINCARE_STEP_METADATA,
 } from "../../core/models/routine.model";
+import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
 
 @Component({
   selector: "glow-routines",
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, WarningListComponent],
   template: `
     <section class="routine-builder" aria-labelledby="routine-title">
       <header class="page-header">
@@ -27,14 +28,67 @@ import {
         <p>Choose only the products you use. Every routine slot is optional.</p>
       </header>
 
+      @if (savedRoutines().length || listMessage()) {
+        <section class="saved-routines" aria-labelledby="saved-title">
+          <h2 id="saved-title">Saved routines</h2>
+          <p role="status">{{ listMessage() }}</p>
+          <ul>
+            @for (routine of savedRoutines(); track routine.id) {
+              <li>
+                <span class="routine-summary">
+                  <strong>{{ routine.name }}</strong> ·
+                  {{ routine.period === "am" ? "Morning" : "Evening" }}
+                </span>
+                <span class="routine-actions">
+                  <button
+                    type="button"
+                    class="button secondary"
+                    [attr.aria-label]="'Edit ' + routine.name"
+                    [disabled]="saving()"
+                    (click)="editRoutine(routine, routineNameInput)"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="button danger"
+                    [attr.aria-label]="'Delete ' + routine.name"
+                    [disabled]="saving()"
+                    (click)="deleteRoutine(routine)"
+                  >
+                    Delete
+                  </button>
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
       <form
         class="routine-form"
         (submit)="$event.preventDefault(); saveRoutine()"
       >
+        @if (editingRoutine(); as routine) {
+          <div class="editing-note">
+            <p role="status">
+              Editing <strong>{{ routine.name }}</strong>
+            </p>
+            <button
+              type="button"
+              class="button secondary"
+              (click)="resetForm()"
+            >
+              Cancel editing
+            </button>
+          </div>
+        }
+
         <div class="routine-details">
           <label>
             Routine name
             <input
+              #routineNameInput
               type="text"
               name="routineName"
               [ngModel]="routineName()"
@@ -71,15 +125,24 @@ import {
                 <select
                   [id]="'step-' + step.step"
                   [attr.aria-label]="step.label + ' product (optional)'"
-                  [value]="selectedProductId(step.step)"
                   (change)="setSlotProduct(step.step, $event)"
                 >
-                  <option value="">Unassigned</option>
+                  <option value="" [selected]="!selectedProductId(step.step)">
+                    Unassigned
+                  </option>
+                  @if (unlistedProduct(step.step); as product) {
+                    <option [value]="product.id" selected>
+                      {{ product.name }} · {{ product.brand }}
+                    </option>
+                  }
                   @for (
                     product of productsForStep(step.step);
                     track product.id
                   ) {
-                    <option [value]="product.id">
+                    <option
+                      [value]="product.id"
+                      [selected]="product.id === selectedProductId(step.step)"
+                    >
                       {{ product.name }} · {{ product.brand }}
                     </option>
                   }
@@ -103,6 +166,7 @@ import {
                   </label>
                   <button
                     type="button"
+                    class="button secondary"
                     [disabled]="!customName(step.step).trim()"
                     (click)="assignCustomProduct(step.step)"
                   >
@@ -129,15 +193,24 @@ import {
                 <select
                   [id]="'step-' + step.step"
                   [attr.aria-label]="step.label + ' product (optional)'"
-                  [value]="selectedProductId(step.step)"
                   (change)="setSlotProduct(step.step, $event)"
                 >
-                  <option value="">Unassigned</option>
+                  <option value="" [selected]="!selectedProductId(step.step)">
+                    Unassigned
+                  </option>
+                  @if (unlistedProduct(step.step); as product) {
+                    <option [value]="product.id" selected>
+                      {{ product.name }} · {{ product.brand }}
+                    </option>
+                  }
                   @for (
                     product of productsForStep(step.step);
                     track product.id
                   ) {
-                    <option [value]="product.id">
+                    <option
+                      [value]="product.id"
+                      [selected]="product.id === selectedProductId(step.step)"
+                    >
                       {{ product.name }} · {{ product.brand }}
                     </option>
                   }
@@ -161,6 +234,7 @@ import {
                   </label>
                   <button
                     type="button"
+                    class="button secondary"
                     [disabled]="!customName(step.step).trim()"
                     (click)="assignCustomProduct(step.step)"
                   >
@@ -179,8 +253,18 @@ import {
           </p>
         }
 
-        <button type="submit" [disabled]="!canSave() || saving()">
-          {{ saving() ? "Saving..." : "Save Routine" }}
+        <button
+          type="submit"
+          class="button"
+          [disabled]="!canSave() || saving()"
+        >
+          {{
+            saving()
+              ? "Saving..."
+              : editingId()
+                ? "Save changes"
+                : "Save Routine"
+          }}
         </button>
         @if (saveMessage()) {
           <p class="save-message" role="status">{{ saveMessage() }}</p>
@@ -190,58 +274,11 @@ import {
       <section class="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Routine diagnostics</h2>
         @if (warnings().length) {
-          <ul class="warning-list">
-            @for (warning of warnings(); track warning.id) {
-              <li
-                class="warning"
-                [class.high]="warning.severity === 'high'"
-                [class.caution]="warning.severity === 'caution'"
-                [class.tip]="warning.severity === 'tip'"
-                [attr.aria-label]="warning.severityLabel"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path
-                    d="M12 3 2.8 20h18.4L12 3Zm0 5.2v5.6m0 3.2v.1"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                  />
-                </svg>
-                <div>
-                  <p class="severity-label">{{ warning.severityLabel }}</p>
-                  <h3>{{ warning.title }}</h3>
-                  <p>{{ warning.explanation }}</p>
-                  <a
-                    [href]="warning.sourceUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Source: {{ warning.sourceLabel }}
-                  </a>
-                </div>
-              </li>
-            }
-          </ul>
+          <glow-warning-list [warnings]="warnings()" />
         } @else {
           <p>No compatibility warnings for the currently assigned products.</p>
         }
       </section>
-
-      @if (savedRoutines().length) {
-        <section class="saved-routines" aria-labelledby="saved-title">
-          <h2 id="saved-title">Saved routines</h2>
-          <ul>
-            @for (routine of savedRoutines(); track $index) {
-              <li>
-                {{ routine.name }} ·
-                {{ routine.period === "am" ? "Morning" : "Evening" }}
-              </li>
-            }
-          </ul>
-        </section>
-      }
     </section>
   `,
   styles: [
@@ -252,32 +289,28 @@ import {
       .routine-builder {
         display: grid;
         gap: 1.5rem;
-        max-width: 64rem;
-        margin: 0 auto;
       }
-      .page-header,
+      .page-header p:last-child {
+        margin: 0.75rem 0 0;
+        color: var(--color-muted);
+      }
       .routine-form,
       .diagnostics,
       .saved-routines {
         padding: 1.25rem;
-        border: 1px solid #dfe5df;
-        border-radius: 0.75rem;
-        background: #fff;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
       }
       .page-header h1,
       .page-header p,
       h2,
-      h3,
       .section-hint {
         margin-top: 0;
       }
-      .eyebrow {
-        margin-bottom: 0.35rem;
-        color: #53615c;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+      h2 {
+        font-family: var(--font-display);
+        font-weight: 600;
       }
       .routine-form {
         display: grid;
@@ -292,15 +325,15 @@ import {
       fieldset {
         min-width: 0;
         padding: 1rem;
-        border: 1px solid #dfe5df;
-        border-radius: 0.5rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
       }
       legend {
         padding: 0 0.35rem;
         font-weight: 700;
       }
       .section-hint {
-        color: #53615c;
+        color: var(--color-muted);
         font-size: 0.9rem;
       }
       .step-slot,
@@ -312,30 +345,9 @@ import {
         font-weight: 600;
       }
       .optional {
-        color: #53615c;
+        color: var(--color-muted);
         font-size: 0.85rem;
         font-weight: 400;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        min-height: 2.75rem;
-        padding: 0.55rem 0.65rem;
-        border: 1px solid #87958f;
-        border-radius: 0.35rem;
-        background: #fff;
-        color: #18221e;
-        font: inherit;
-      }
-      input:focus-visible,
-      select:focus-visible,
-      textarea:focus-visible,
-      summary:focus-visible,
-      button:focus-visible,
-      a:focus-visible {
-        outline: 3px solid #1c6b53;
-        outline-offset: 2px;
       }
       .custom-entry {
         display: grid;
@@ -343,7 +355,8 @@ import {
         margin-top: 0.5rem;
       }
       .custom-entry summary {
-        color: #1c6b53;
+        padding: 0.65rem 0;
+        color: var(--color-brand-dark);
         cursor: pointer;
         font-weight: 600;
       }
@@ -356,28 +369,47 @@ import {
         min-height: 5rem;
         resize: vertical;
       }
-      button {
+      .routine-form > .button,
+      .custom-entry .button {
         justify-self: start;
-        min-height: 2.75rem;
-        padding: 0.65rem 1rem;
-        border: 0;
-        border-radius: 0.4rem;
-        background: #1c6b53;
-        color: #fff;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
       }
-      button:disabled {
-        background: #78837e;
-        cursor: not-allowed;
+      .editing-note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.85rem;
+        border-left: 4px solid var(--color-brand-dark);
+        border-radius: var(--radius);
+        background: var(--color-accent-soft);
+      }
+      .editing-note p {
+        margin: 0;
+      }
+      .saved-routines li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .routine-summary {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .routine-actions {
+        display: flex;
+        gap: 0.5rem;
       }
       .empty-catalog {
         padding: 0.85rem;
-        border-left: 4px solid #1c6b53;
-        background: #f2f7f4;
+        border-left: 4px solid var(--color-brand-dark);
+        border-radius: var(--radius);
+        background: var(--color-accent-soft);
       }
-      .warning-list,
       .saved-routines ul {
         display: grid;
         gap: 0.75rem;
@@ -385,39 +417,7 @@ import {
         padding: 0;
         list-style: none;
       }
-      .warning {
-        display: grid;
-        grid-template-columns: 1.5rem 1fr;
-        gap: 0.75rem;
-        padding: 1rem;
-        border: 1px solid #87958f;
-        border-radius: 0.5rem;
-      }
-      .warning svg {
-        width: 1.5rem;
-        height: 1.5rem;
-      }
-      .warning h3,
-      .warning p {
-        margin-bottom: 0.4rem;
-      }
-      .warning a {
-        overflow-wrap: anywhere;
-      }
-      .severity-label {
-        font-weight: 700;
-      }
-      .high {
-        border-color: #9c2929;
-      }
-      .caution {
-        border-color: #8a5700;
-      }
-      .tip {
-        border-color: #315a82;
-      }
       @media (max-width: 38rem) {
-        .page-header,
         .routine-form,
         .diagnostics,
         .saved-routines {
@@ -439,15 +439,15 @@ export class RoutinesComponent {
   readonly makeupSteps = MAKEUP_STEP_METADATA;
   readonly routineName = signal("");
   readonly period = signal<RoutinePeriod>("am");
-  readonly slots = signal<RoutineSlot[]>(
-    [...this.skincareSteps, ...this.makeupSteps].map(({ step }) => ({
-      step,
-      product: null,
-    })),
+  readonly slots = signal<RoutineSlot[]>(this.fillSlots());
+  readonly editingId = signal<string | null>(null);
+  readonly editingRoutine = computed(() =>
+    this.savedRoutines().find(({ id }) => id && id === this.editingId()),
   );
   readonly savedRoutines = this.routineStore.routines;
   readonly saveMessage = signal("");
   readonly saving = signal(false);
+  readonly listMessage = signal("");
   readonly customDrafts = signal<
     Partial<Record<RoutineStep, { name: string; ingredients: string }>>
   >({});
@@ -459,6 +459,7 @@ export class RoutinesComponent {
       this.routineName().trim().length > 0 && this.assignedProductCount() > 0,
   );
   readonly currentRoutine = computed<Routine>(() => ({
+    id: this.editingId() ?? undefined,
     name: this.routineName().trim(),
     period: this.period(),
     slots: this.slots(),
@@ -470,6 +471,9 @@ export class RoutinesComponent {
     ),
   );
 
+  /** The form contents when it was last empty, loaded or saved. */
+  private cleanForm = JSON.stringify(this.currentRoutine());
+
   productsForStep(step: RoutineStep): Product[] {
     return this.catalog
       .products()
@@ -478,6 +482,15 @@ export class RoutinesComponent {
 
   selectedProductId(step: RoutineStep): string {
     return this.slots().find((slot) => slot.step === step)?.product?.id ?? "";
+  }
+
+  /** An assigned product that is not in the catalog, such as a custom one. */
+  unlistedProduct(step: RoutineStep): Product | null {
+    const product = this.slots().find((slot) => slot.step === step)?.product;
+    return product &&
+      !this.productsForStep(step).some(({ id }) => id === product.id)
+      ? product
+      : null;
   }
 
   setSlotProduct(step: RoutineStep, event: Event): void {
@@ -550,14 +563,93 @@ export class RoutinesComponent {
   async saveRoutine(): Promise<void> {
     if (!this.canSave() || this.saving()) return;
     this.saveMessage.set("");
+    this.listMessage.set("");
     this.saving.set(true);
-    const saved = await this.routineStore.save(this.currentRoutine());
+    const routine = this.currentRoutine();
+    const saved = await this.routineStore.save(routine);
     this.saving.set(false);
     if (!saved) return;
+
+    if (routine.id) this.resetForm();
+    else this.cleanForm = JSON.stringify(routine);
     this.saveMessage.set(
       this.session.isAuthenticated()
         ? "Routine saved to your account."
         : "Routine saved for this browser session. Sign in to sync.",
+    );
+  }
+
+  editRoutine(routine: Routine, nameInput?: HTMLInputElement): void {
+    if (
+      JSON.stringify(this.currentRoutine()) !== this.cleanForm &&
+      !confirm("Discard the unsaved changes in the routine form?")
+    ) {
+      return;
+    }
+
+    this.loadForm(routine);
+    nameInput?.scrollIntoView?.({ block: "center" });
+    nameInput?.focus({ preventScroll: true });
+  }
+
+  async deleteRoutine(routine: Routine): Promise<void> {
+    if (
+      !routine.id ||
+      !confirm(`Delete the routine "${routine.name}"? This cannot be undone.`)
+    ) {
+      return;
+    }
+
+    this.listMessage.set("");
+    const removed = await this.routineStore.remove(routine.id);
+    if (!removed) return;
+    if (this.editingId() === routine.id) this.resetForm();
+    this.listMessage.set(`Deleted "${routine.name}".`);
+  }
+
+  resetForm(): void {
+    this.loadForm({ name: "", period: "am", slots: [] });
+  }
+
+  private loadForm(routine: Routine): void {
+    const slots = this.fillSlots(routine.slots);
+    const drafts: ReturnType<typeof this.customDrafts> = {};
+    for (const { step, product } of slots) {
+      if (product?.dataSource !== "User-entered (unverified)") continue;
+      drafts[step] = {
+        name: product.name,
+        ingredients: product.ingredientsRaw ?? "",
+      };
+      // Keep ids of newly added custom products different from saved ones.
+      this.customProductCounter = Math.max(
+        this.customProductCounter,
+        Number(product.id.replace("custom-", "")) || 0,
+      );
+    }
+
+    this.editingId.set(routine.id ?? null);
+    this.routineName.set(routine.name);
+    this.period.set(routine.period);
+    this.slots.set(slots);
+    this.customDrafts.set(drafts);
+    this.saveMessage.set("");
+    this.listMessage.set("");
+    this.cleanForm = JSON.stringify(this.currentRoutine());
+  }
+
+  /** One slot per step, using current catalog data for saved products. */
+  private fillSlots(saved: readonly RoutineSlot[] = []): RoutineSlot[] {
+    return [...SKINCARE_STEP_METADATA, ...MAKEUP_STEP_METADATA].map(
+      ({ step }) => {
+        const product = saved.find((slot) => slot.step === step)?.product;
+        return {
+          step,
+          product:
+            this.catalog.products().find(({ id }) => id === product?.id) ??
+            product ??
+            null,
+        };
+      },
     );
   }
 }

@@ -31,9 +31,12 @@ describe("SessionService profile preferences", () => {
         return { error: null };
       },
       signOut: async () => ({ error: null }),
+      updateName: async (name: string) => ({
+        error: name === "Fail" ? "offline" : null,
+      }),
     };
 
-    return { supabase, saved };
+    return { supabase, saved, session };
   }
 
   it("loads and saves exclusions for the authenticated user and clears on sign-out", async () => {
@@ -55,5 +58,25 @@ describe("SessionService profile preferences", () => {
     await service.signOut();
     expect(service.excludedAllergens()).toEqual([]);
     expect(service.isAuthenticated()).toBe(false);
+  });
+
+  it("reads the account name and keeps the old one when an update fails", async () => {
+    const { supabase, session } = createSupabaseMock();
+    session.user.user_metadata = { display_name: "Ana" };
+    TestBed.configureTestingModule({
+      providers: [{ provide: SupabaseService, useValue: supabase }],
+    });
+    const service = TestBed.inject(SessionService);
+    await service.initialized;
+    expect(service.userName()).toBe("Ana");
+
+    expect(await service.updateName("Fail")).toBe("offline");
+    expect(service.userName()).toBe("Ana");
+
+    expect(await service.updateName("Marija")).toBeNull();
+    expect(service.userName()).toBe("Marija");
+
+    await service.signOut();
+    expect(service.userName()).toBeNull();
   });
 });

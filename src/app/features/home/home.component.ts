@@ -53,7 +53,7 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
         <article class="stat stat-routines">
           <span>Routines</span>
           <strong>{{ routineCount() }}</strong>
-          <small>saved this session</small>
+          <small>saved routines</small>
         </article>
         <article class="stat stat-inci">
           <span>Ingredient lists</span>
@@ -156,6 +156,7 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
       </section>
     </section>
   `,
+  styleUrls: ["./home-hero.css", "./home-dashboard.css"],
 })
 export class HomeComponent {
   readonly catalog = inject(CatalogStoreService);

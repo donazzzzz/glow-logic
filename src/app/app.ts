@@ -10,12 +10,20 @@ import { SaveErrorComponent } from "./shared/save-error/save-error.component";
   imports: [RouterLink, RouterOutlet, SaveErrorComponent],
   templateUrl: "./app.html",
   styleUrl: "./app.css",
+  host: { "(document:keydown.escape)": "closeMenu()" },
 })
 export class AppComponent {
   private readonly router = inject(Router);
   readonly session = inject(SessionService);
   readonly accountSave = inject(AccountSaveService);
   readonly menuOpen = signal(false);
+  readonly pages = [
+    { path: "/", label: "Home" },
+    { path: "/catalog", label: "Catalog" },
+    { path: "/shelf", label: "My shelf" },
+    { path: "/routines", label: "Routines" },
+    { path: "/trending", label: "Trending" },
+  ];
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
@@ -25,18 +33,12 @@ export class AppComponent {
     this.menuOpen.set(false);
   }
 
+  /** A new page starts at the top; filter changes keep the scroll position. */
+  scrollToTop(): void {
+    window.scrollTo(0, 0);
+  }
+
   currentRoute(): string {
     return `/${this.router.url.split("?")[0].split("/").filter(Boolean)[0] ?? ""}`;
-  }
-
-  navigateTo(path: string): void {
-    this.closeMenu();
-    void this.router.navigateByUrl(path);
-  }
-
-  async signOut(): Promise<void> {
-    const error = await this.session.signOut();
-    this.closeMenu();
-    if (!error) await this.router.navigateByUrl("/login");
   }
 }

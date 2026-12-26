@@ -31,7 +31,7 @@
   aria-label="Main navigation"
 >
   <header class="side-navigation-header">
-    <span>Navigation</span>
+    <span>GlowLogic</span>
     <button
       type="button"
       aria-label="Close navigation menu"
@@ -41,62 +41,34 @@
     </button>
   </header>
   <nav>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/'"
-      (click)="navigateTo('/')"
+    @for (page of pages; track page.path) {
+    <a
+      [routerLink]="page.path"
+      [class.active]="currentRoute() === page.path"
+      [attr.aria-current]="currentRoute() === page.path ? 'page' : null"
+      (click)="closeMenu()"
+      >{{ page.label }}</a
     >
-      Home
-    </button>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/catalog'"
-      (click)="navigateTo('/catalog')"
-    >
-      Catalog
-    </button>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/shelf'"
-      (click)="navigateTo('/shelf')"
-    >
-      My shelf
-    </button>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/routines'"
-      (click)="navigateTo('/routines')"
-    >
-      Routines
-    </button>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/trending'"
-      (click)="navigateTo('/trending')"
-    >
-      Trending
-    </button>
-    <button
-      type="button"
-      [class.active]="currentRoute() === '/profile'"
-      (click)="navigateTo('/profile')"
-    >
-      Profile
-    </button>
-  </nav>
-  @if (session.isAuthenticated()) {
-  <div class="signed-in-menu">
-    @if (session.userEmail()) {
-    <span>{{ session.userEmail() }}</span>
     }
-    <button type="button" (click)="signOut()">Sign out</button>
-  </div>
-  }
+    <a
+      class="profile-link"
+      routerLink="/profile"
+      [class.active]="currentRoute() === '/profile'"
+      [attr.aria-current]="currentRoute() === '/profile' ? 'page' : null"
+      (click)="closeMenu()"
+    >
+      <span>Profile</span>
+      <span class="profile-name" [title]="session.userName() ?? ''"
+        >{{ session.isAuthenticated() ? (session.userName() ?? "Add your name")
+        : "Sign in" }}</span
+      >
+    </a>
+  </nav>
 </aside>
 }
 
 <main>
-  <router-outlet />
+  <router-outlet (activate)="scrollToTop()" />
 </main>
 
 <glow-save-error
@@ -114,22 +86,22 @@
       </span>
     </p>
     <p class="data-note">
-      Product data:
-      <a
-        href="https://world.openbeautyfacts.org"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open Beauty Facts
-      </a>
-      (Open Database License) and
-      <a
-        href="http://makeup-api.herokuapp.com"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Makeup API </a
-      >.
+      <strong>Product data</strong>
+      <span>
+        <a
+          href="https://world.openbeautyfacts.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Beauty Facts</a
+        >
+        (Open Database License) and
+        <a
+          href="http://makeup-api.herokuapp.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Makeup API</a
+        >.
+      </span>
     </p>
   </div>
 </footer>

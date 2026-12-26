@@ -1,12 +1,12 @@
-import { Component, inject } from '@angular/core';
-import { CatalogStoreService } from '../../core/services/catalog-store.service';
-import { ShelfStoreService } from '../../core/services/shelf-store.service';
-import { Product } from '../../core/models/product.model';
-import { AsyncStateComponent } from '../../shared/async-state/async-state.component';
-import { ProductCardComponent } from '../../shared/product-card/product-card.component';
+import { Component, inject } from "@angular/core";
+import { CatalogStoreService } from "../../core/services/catalog-store.service";
+import { ShelfStoreService } from "../../core/services/shelf-store.service";
+import { Product } from "../../core/models/product.model";
+import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
+import { ProductCardComponent } from "../../shared/product-card/product-card.component";
 
 @Component({
-  selector: 'glow-trending',
+  selector: "glow-trending",
   standalone: true,
   imports: [AsyncStateComponent, ProductCardComponent],
   template: `
@@ -21,36 +21,70 @@ import { ProductCardComponent } from '../../shared/product-card/product-card.com
       } @else if (spotlight.length) {
         <div class="product-grid">
           @for (product of spotlight; track product.id) {
-            <div>
-              <glow-product-card [product]="product" />
-              <button type="button" (click)="toggleShelf(product)">
-                {{ shelf.hasProduct(product.id) ? 'Remove from shelf' : 'Add to shelf' }}
+            <glow-product-card [product]="product">
+              <button
+                type="button"
+                class="button"
+                [class.secondary]="shelf.hasProduct(product.id)"
+                [attr.aria-label]="
+                  (shelf.hasProduct(product.id)
+                    ? 'Remove from shelf: '
+                    : 'Add to shelf: ') + product.name
+                "
+                (click)="toggleShelf(product)"
+              >
+                {{
+                  shelf.hasProduct(product.id)
+                    ? "Remove from shelf"
+                    : "Add to shelf"
+                }}
               </button>
-            </div>
+            </glow-product-card>
           }
         </div>
       } @else {
-        <glow-async-state emptyMessage="No spotlight products are available yet." />
+        <glow-async-state
+          emptyMessage="No spotlight products are available yet."
+        />
       }
     </section>
   `,
-  styles: [`
-    section { display: grid; gap: 0.75rem; }
-    h1, p { margin: 0; }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-  `]
+  styles: [
+    `
+      section {
+        display: grid;
+        gap: 1rem;
+      }
+      h1,
+      p {
+        margin: 0;
+      }
+      p {
+        color: var(--color-muted);
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: 1rem;
+      }
+      @media (max-width: 600px) {
+        .product-grid {
+          grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+          gap: 0.75rem;
+        }
+      }
+    `,
+  ],
 })
 export class TrendingComponent {
   readonly catalog = inject(CatalogStoreService);
   readonly shelf = inject(ShelfStoreService);
 
   get spotlight(): Product[] {
-    return this.catalog.products().filter((product) => product.category === 'skincare').slice(0, 12);
+    return this.catalog
+      .products()
+      .filter((product) => product.category === "skincare")
+      .slice(0, 12);
   }
 
   toggleShelf(product: Product): void {
