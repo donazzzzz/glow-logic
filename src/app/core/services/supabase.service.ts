@@ -78,7 +78,9 @@ export class SupabaseService {
       options: {
         data: { display_name: name },
         emailRedirectTo:
-          typeof window === "undefined" ? undefined : window.location.origin,
+          typeof window === "undefined"
+            ? undefined
+            : `${window.location.origin}/profile`,
       },
     });
     return {

@@ -191,7 +191,7 @@ export class LoginComponent {
         this.errorMessage.set(error);
         return;
       }
-      await this.router.navigateByUrl("/");
+      await this.router.navigateByUrl("/profile");
     } catch (error) {
       this.errorMessage.set(
         error instanceof Error ? error.message : "Unable to sign in.",
@@ -229,7 +229,7 @@ export class LoginComponent {
           "Account created. Check your email to confirm it before signing in.",
         );
       } else {
-        await this.router.navigateByUrl("/");
+        await this.router.navigateByUrl("/profile");
       }
     } catch (error) {
       this.errorMessage.set(

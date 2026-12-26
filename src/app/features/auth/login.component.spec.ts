@@ -30,7 +30,7 @@ describe("LoginComponent", () => {
     );
   });
 
-  it("opens the homepage after signing in", async () => {
+  it("opens the profile after signing in", async () => {
     TestBed.overrideProvider(SessionService, {
       useValue: { isConfigured: true, signInWithPassword: async () => null },
     });
@@ -40,7 +40,28 @@ describe("LoginComponent", () => {
 
     await TestBed.createComponent(LoginComponent).componentInstance.signIn();
 
-    expect(navigate).toHaveBeenCalledWith("/");
+    expect(navigate).toHaveBeenCalledWith("/profile");
+  });
+
+  it("opens the profile after creating an account that needs no confirmation", async () => {
+    TestBed.overrideProvider(SessionService, {
+      useValue: {
+        isConfigured: true,
+        signUpWithPassword: async () => ({
+          error: null,
+          emailConfirmationRequired: false,
+        }),
+      },
+    });
+    const navigate = vi
+      .spyOn(TestBed.inject(Router), "navigateByUrl")
+      .mockResolvedValue(true);
+    const component = TestBed.createComponent(LoginComponent).componentInstance;
+    component.name.set("Ana");
+
+    await component.createAccount();
+
+    expect(navigate).toHaveBeenCalledWith("/profile");
   });
 
   it("requires a name to create an account", async () => {
