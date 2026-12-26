@@ -1,4 +1,11 @@
-import { Component, EventEmitter, input, Output } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  inject,
+  input,
+  Output,
+} from "@angular/core";
 import { BASE_LABELS, Product } from "../../core/models/product.model";
 import {
   ROUTINE_STEP_METADATA,
@@ -125,6 +132,7 @@ export class RoutineAlternativesComponent {
     product: Product;
   }>();
   readonly baseLabels = BASE_LABELS;
+  readonly element: HTMLElement = inject(ElementRef).nativeElement;
 
   stepLabel(step: RoutineStep): string {
     return (

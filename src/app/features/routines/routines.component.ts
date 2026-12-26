@@ -1,4 +1,10 @@
-import { Component, computed, inject, signal } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  computed,
+  inject,
+  signal,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { AlternativeFinderService } from "../../core/services/alternative-finder.service";
 import { CompatibilityEngineService } from "../../core/services/compatibility-engine.service";
@@ -19,6 +25,7 @@ import {
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
 import { RoutineAlternativesComponent } from "./routine-alternatives.component";
+import { RoutineSheetComponent } from "./routine-sheet.component";
 
 @Component({
   selector: "glow-routines",
@@ -28,9 +35,18 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
     AsyncStateComponent,
     WarningListComponent,
     RoutineAlternativesComponent,
+    RoutineSheetComponent,
   ],
+  host: { "(window:afterprint)": "printedRoutine.set(null)" },
   template: `
-    <section class="routine-builder" aria-labelledby="routine-title">
+    @if (printedRoutine(); as routine) {
+      <glow-routine-sheet [routine]="routine" />
+    }
+    <section
+      class="routine-builder"
+      [class.not-printed]="printedRoutine()"
+      aria-labelledby="routine-title"
+    >
       <header class="page-header">
         <p class="eyebrow">Plan your layers</p>
         <h1 id="routine-title">Routine Builder</h1>
@@ -48,6 +64,12 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
         <section class="saved-routines" aria-labelledby="saved-title">
           <h2 id="saved-title">Saved routines</h2>
           <p role="status">{{ listMessage() }}</p>
+          @if (savedRoutines().length) {
+            <p class="section-hint">
+              Print a routine as a checklist to keep by your bathroom mirror, or
+              save it as a PDF to share.
+            </p>
+          }
           <ul>
             @for (routine of savedRoutines(); track routine.id) {
               <li>
@@ -64,6 +86,14 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
                     (click)="editRoutine(routine, routineNameInput)"
                   >
                     Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="button secondary"
+                    [attr.aria-label]="'Print ' + routine.name"
+                    (click)="printRoutine(routine)"
+                  >
+                    Print
                   </button>
                   <button
                     type="button"
@@ -288,10 +318,7 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
       </form>
 
       <section class="diagnostics" aria-labelledby="diagnostics-title">
-        <h2 #diagnosticsTitle id="diagnostics-title" tabindex="-1">
-          Routine diagnostics
-        </h2>
-        <p role="status">{{ swapMessage() }}</p>
+        <h2 id="diagnostics-title">Routine diagnostics</h2>
         @if (session.preferencesLoadFailed()) {
           <p role="status">
             The ingredients you avoid could not be loaded, so this routine was
@@ -303,12 +330,16 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
         } @else {
           <p>No compatibility warnings for the currently assigned products.</p>
         }
+        <p #swapStatus class="swap-status" role="status" tabindex="-1">
+          {{ swapMessage() }}
+        </p>
         @if (alternatives().length) {
           <glow-routine-alternatives
+            #panel
             [alternatives]="alternatives()"
             (choose)="
-              useAlternative($event.step, $event.product);
-              diagnosticsTitle.focus()
+              useAlternative($event.step, $event.product, panel.element);
+              swapStatus.focus({ preventScroll: true })
             "
           />
         }
@@ -349,6 +380,13 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
       .routine-form {
         display: grid;
         gap: 1.25rem;
+      }
+      .swap-status {
+        margin: 1rem 0 0;
+        font-weight: 700;
+      }
+      .swap-status:empty {
+        margin: 0;
       }
       .routine-details,
       .step-grid {
@@ -436,6 +474,7 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
       }
       .routine-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
       }
       .empty-catalog {
@@ -450,6 +489,11 @@ import { RoutineAlternativesComponent } from "./routine-alternatives.component";
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+      @media print {
+        .not-printed {
+          display: none;
+        }
       }
       @media (max-width: 38rem) {
         .routine-form,
@@ -469,6 +513,7 @@ export class RoutinesComponent {
   readonly routineStore = inject(RoutineStoreService);
   private readonly shelf = inject(ShelfStoreService);
   readonly session = inject(SessionService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private customProductCounter = 0;
 
   readonly skincareSteps = SKINCARE_STEP_METADATA;
@@ -484,6 +529,7 @@ export class RoutinesComponent {
   readonly saveMessage = signal("");
   readonly saving = signal(false);
   readonly listMessage = signal("");
+  readonly printedRoutine = signal<Routine | null>(null);
   readonly swapMessage = signal("");
   readonly customDrafts = signal<
     Partial<Record<RoutineStep, { name: string; ingredients: string }>>
@@ -567,11 +613,21 @@ export class RoutinesComponent {
     this.assignProduct(step, product);
   }
 
-  useAlternative(step: RoutineStep, product: Product): void {
+  /** Swaps a product in and keeps the panel in the same place on screen. */
+  useAlternative(
+    step: RoutineStep,
+    product: Product,
+    panel?: HTMLElement,
+  ): void {
+    const top = panel?.getBoundingClientRect().top ?? 0;
     this.assignProduct(step, product);
     this.swapMessage.set(
       `${product.name} is now in this routine. Save the routine to keep it.`,
     );
+    this.changeDetector.detectChanges();
+    if (panel?.isConnected) {
+      window.scrollBy(0, panel.getBoundingClientRect().top - top);
+    }
   }
 
   private assignProduct(step: RoutineStep, product: Product | null): void {
@@ -681,6 +737,13 @@ export class RoutinesComponent {
     if (!removed) return;
     if (this.editingId() === routine.id) this.resetForm();
     this.listMessage.set(`Deleted "${routine.name}".`);
+  }
+
+  /** Shows the paper version, which the page needs before printing starts. */
+  printRoutine(routine: Routine): void {
+    this.printedRoutine.set(routine);
+    this.changeDetector.detectChanges();
+    window.print();
   }
 
   resetForm(): void {

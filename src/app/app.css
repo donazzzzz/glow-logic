@@ -220,3 +220,14 @@ main {
     padding-inline: 1rem;
   }
 }
+
+@media print {
+  main {
+    margin-block: 0;
+  }
+
+  .topbar,
+  .site-footer {
+    display: none;
+  }
+}

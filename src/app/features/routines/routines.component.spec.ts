@@ -329,6 +329,34 @@ describe("RoutinesComponent", () => {
       expect(component.saveMessage()).toContain("Routine saved");
     });
 
+    it("prints only the filled steps of a saved routine, in order", () => {
+      const { fixture, button } = setup();
+      const page: HTMLElement = fixture.nativeElement;
+      const sheet = () => page.querySelector("glow-routine-sheet");
+      let printed: string[] = [];
+      const print = vi.fn(() => {
+        expect(sheet()?.querySelector("h1")?.textContent).toBe("Evening care");
+        expect(sheet()?.textContent).toContain("Evening routine");
+        expect(sheet()?.textContent).toContain("Not medical advice");
+        printed = [...sheet()!.querySelectorAll("li")].map((item) =>
+          item.textContent!.replace(/\s+/g, " ").trim(),
+        );
+      });
+      vi.stubGlobal("print", print);
+
+      button("Print Evening care").click();
+      expect(print).toHaveBeenCalledOnce();
+      expect(printed).toEqual([
+        "Serum My serum",
+        "Moisturizer Test Brand Daily Moisturizer",
+      ]);
+
+      window.dispatchEvent(new Event("afterprint"));
+      fixture.detectChanges();
+      expect(sheet()).toBeNull();
+      vi.unstubAllGlobals();
+    });
+
     it("asks before replacing unsaved changes in the form", () => {
       const { component, button } = setup();
       const ask = vi.spyOn(window, "confirm").mockReturnValue(false);
