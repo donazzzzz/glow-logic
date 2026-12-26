@@ -187,12 +187,6 @@ import {
 
       <section class="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Routine diagnostics</h2>
-        <p class="disclaimer">
-          <strong>Not Medical Advice:</strong> These informational checks do not
-          diagnose, treat, or replace advice from a qualified health
-          professional.
-        </p>
-
         @if (warnings().length) {
           <ul class="warning-list">
             @for (warning of warnings(); track warning.id) {
@@ -376,8 +370,7 @@ import {
         background: #78837e;
         cursor: not-allowed;
       }
-      .empty-catalog,
-      .disclaimer {
+      .empty-catalog {
         padding: 0.85rem;
         border-left: 4px solid #1c6b53;
         background: #f2f7f4;

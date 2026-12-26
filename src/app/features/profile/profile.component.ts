@@ -29,7 +29,6 @@ import { SessionService } from '../../core/services/session.service';
           </label>
         }
       </fieldset>
-      <p class="disclaimer"><strong>Not Medical Advice:</strong> GlowLogic is informational and does not replace a dermatologist or medical professional.</p>
     </section>
   `,
   styles: [`
@@ -37,7 +36,6 @@ import { SessionService } from '../../core/services/session.service';
     h1, p { margin: 0; }
     fieldset { display: grid; gap: 0.75rem; padding: 1rem; border: 1px solid #dfe5df; }
     label { display: flex; align-items: center; gap: 0.5rem; }
-    .disclaimer { padding: 0.75rem; border-left: 4px solid #28715f; background: #eef4f0; }
   `]
 })
 export class ProfileComponent {
