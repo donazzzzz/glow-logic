@@ -35,7 +35,6 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
             alt="Makeup swatches in neutral, rose, and white shades on a pale surface"
             fetchpriority="high"
           />
-          <figcaption>THE DAILY EDIT</figcaption>
         </figure>
       </section>
 
@@ -156,8 +155,12 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
           <p class="eyebrow">DATA COVERAGE</p>
           <h2 id="coverage-title">Ingredient lists, clearly counted.</h2>
           <p>
-            Some products still need a verified ingredient list. Unknown data is
-            not treated as a match.
+            {{
+              productCount() && ingredientCount() === productCount()
+                ? "Every product has an ingredient list."
+                : "Products without an ingredient list cannot be checked."
+            }}
+            If a formula's base is unclear, it is shown as unknown.
           </p>
         </div>
         <div class="coverage-meter">

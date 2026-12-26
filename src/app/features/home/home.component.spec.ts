@@ -60,5 +60,15 @@ describe("HomeComponent", () => {
       fixture.nativeElement.querySelector(".coverage-label strong")
         ?.textContent,
     ).toBe("50%");
+    const coverage = fixture.nativeElement.querySelector(".coverage-band");
+    expect(coverage.textContent).toContain(
+      "Products without an ingredient list cannot be checked.",
+    );
+
+    catalog.products.update(([complete]) => [complete]);
+    fixture.detectChanges();
+    expect(coverage.textContent).toContain(
+      "Every product has an ingredient list.",
+    );
   });
 });
