@@ -2,6 +2,7 @@ import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
 import { AppComponent } from "./app";
+import { routes } from "./app.routes";
 import { SessionService } from "./core/services/session.service";
 import { AccountSaveService } from "./core/services/account-save.service";
 
@@ -43,6 +44,38 @@ describe("AppComponent", () => {
         .closest(".topbar"),
     ).toBeNull();
     expect(menuButton.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("keeps the keyboard in the open menu and returns it to the button", () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const page: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+    const menuButton = page.querySelector<HTMLElement>("#menu-button")!;
+    const pageIsBlocked = () =>
+      [".topbar", "main", ".site-footer"].map(
+        (selector) => page.querySelector<HTMLElement>(selector)!.inert,
+      );
+    const escape = () =>
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+
+    menuButton.click();
+    expect(pageIsBlocked()).toEqual([true, true, true]);
+    expect(document.activeElement?.id).toBe("menu-close");
+
+    escape();
+    expect(pageIsBlocked()).toEqual([false, false, false]);
+    expect(document.activeElement).toBe(menuButton);
+
+    menuButton.blur();
+    escape();
+    expect(document.activeElement).not.toBe(menuButton);
+  });
+
+  it("gives every page its own title", () => {
+    const titles = routes.map((route) => String(route.title));
+
+    expect(titles.every((title) => title.includes("GlowLogic"))).toBe(true);
+    expect(new Set(titles).size).toBe(routes.length);
   });
 
   it("announces a failed account save and lets the user dismiss it", () => {

@@ -21,6 +21,8 @@ h1 em {
 }
 
 .feature-band {
+  /* The darker focus outline is too faint on this green. */
+  --color-focus: var(--color-accent);
   border-radius: var(--radius);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

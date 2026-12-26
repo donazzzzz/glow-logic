@@ -442,7 +442,7 @@ describe("RoutinesComponent", () => {
     expect(panel.textContent).toContain("instead of Scented Cream");
     const use = panel.querySelector("button")!;
     expect(use.getAttribute("aria-label")).toBe(
-      "Use Daily Moisturizer as Moisturizer",
+      "Use this: Daily Moisturizer as Moisturizer",
     );
 
     use.click();

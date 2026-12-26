@@ -48,7 +48,7 @@ import { RoutineAlternative } from "../../core/services/alternative-finder.servi
                     type="button"
                     class="button secondary"
                     [attr.aria-label]="
-                      'Use ' +
+                      'Use this: ' +
                       option.name +
                       ' as ' +
                       stepLabel(alternative.step)

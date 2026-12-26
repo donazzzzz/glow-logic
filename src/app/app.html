@@ -1,4 +1,4 @@
-<header class="topbar">
+<header class="topbar" [inert]="menuOpen()">
   <button
     id="menu-button"
     class="menu-button"
@@ -12,7 +12,7 @@
     <span aria-hidden="true"></span>
     <span aria-hidden="true"></span>
   </button>
-  <a class="brand" routerLink="/" aria-label="GlowLogic home">
+  <a class="brand" routerLink="/">
     <span class="brand-mark" aria-hidden="true">g</span>
     <span>GlowLogic</span>
   </a>
@@ -22,7 +22,8 @@
 <button
   class="menu-backdrop"
   type="button"
-  aria-label="Close navigation menu"
+  tabindex="-1"
+  aria-hidden="true"
   (click)="closeMenu()"
 ></button>
 <aside
@@ -33,6 +34,7 @@
   <header class="side-navigation-header">
     <span>GlowLogic</span>
     <button
+      id="menu-close"
       type="button"
       aria-label="Close navigation menu"
       (click)="closeMenu()"
@@ -67,7 +69,7 @@
 </aside>
 }
 
-<main>
+<main [inert]="menuOpen()">
   <router-outlet (activate)="scrollToTop()" />
 </main>
 
@@ -76,7 +78,7 @@
   (dismissed)="accountSave.clearError()"
 />
 
-<footer class="site-footer">
+<footer class="site-footer" [inert]="menuOpen()">
   <div class="footer-inner">
     <p class="medical-note">
       <strong>Not Medical Advice</strong>

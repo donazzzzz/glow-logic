@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { ChangeDetectorRef, Component, inject, signal } from "@angular/core";
 import { Router, RouterLink, RouterOutlet } from "@angular/router";
 import { AccountSaveService } from "./core/services/account-save.service";
 import { SessionService } from "./core/services/session.service";
@@ -14,6 +14,7 @@ import { SaveErrorComponent } from "./shared/save-error/save-error.component";
 })
 export class AppComponent {
   private readonly router = inject(Router);
+  private readonly changes = inject(ChangeDetectorRef);
   readonly session = inject(SessionService);
   readonly accountSave = inject(AccountSaveService);
   readonly menuOpen = signal(false);
@@ -26,11 +27,18 @@ export class AppComponent {
   ];
 
   toggleMenu(): void {
-    this.menuOpen.update((open) => !open);
+    this.setMenu(!this.menuOpen());
   }
 
   closeMenu(): void {
-    this.menuOpen.set(false);
+    if (this.menuOpen()) this.setMenu(false);
+  }
+
+  /** Moves keyboard focus into the menu, and back to its button on closing. */
+  private setMenu(open: boolean): void {
+    this.menuOpen.set(open);
+    this.changes.detectChanges();
+    document.getElementById(open ? "menu-close" : "menu-button")?.focus();
   }
 
   /** A new page starts at the top; filter changes keep the scroll position. */
