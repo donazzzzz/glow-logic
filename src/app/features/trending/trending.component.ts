@@ -1,9 +1,32 @@
 import { Component, inject } from "@angular/core";
+import { AvoidedIngredientsService } from "../../core/services/avoided-ingredients.service";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { ShelfStoreService } from "../../core/services/shelf-store.service";
 import { Product } from "../../core/models/product.model";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { ProductCardComponent } from "../../shared/product-card/product-card.component";
+
+/**
+ * One popular catalog product per routine step, in routine order. Chosen by
+ * hand from sales estimates and brand claims checked on 2026-12-26; see DEVLOG.
+ */
+export const TRENDING_PRODUCT_IDS: readonly string[] = [
+  "skincare-023", // Cleanser: Vanicream Gentle Facial Cleanser
+  "skincare-028", // Toner: The Ordinary Glycolic Acid 7%
+  "skincare-043", // Serum: COSRX Advanced Snail 96 Mucin
+  "skincare-067", // Eye cream: Beauty of Joseon Revive Eye Serum
+  "skincare-080", // Moisturizer: CeraVe Moisturising Cream
+  "skincare-098", // SPF: EltaMD UV Clear
+  "makeup-001", // Primer: e.l.f. Power Grip Primer
+  "makeup-024", // Foundation: Estée Lauder Double Wear
+  "makeup-034", // Concealer: Catrice Under Eye Brightener
+  "makeup-053", // Powder: Laura Mercier Translucent
+  "makeup-063", // Blush: Rare Beauty Soft Pinch
+  "makeup-083", // Bronzer: Benefit Hoola
+  "makeup-100", // Eyes & brows: Maybelline Sky High
+  "makeup-133", // Lips: Laneige Lip Sleeping Mask
+  "makeup-090", // Setting spray: L'Oréal Infallible 3-Second
+];
 
 @Component({
   selector: "glow-trending",
@@ -21,7 +44,10 @@ import { ProductCardComponent } from "../../shared/product-card/product-card.com
       } @else if (spotlight.length) {
         <div class="product-grid">
           @for (product of spotlight; track product.id) {
-            <glow-product-card [product]="product">
+            <glow-product-card
+              [product]="product"
+              [warnings]="avoided.warnings().get(product.id) ?? []"
+            >
               <button
                 type="button"
                 class="button"
@@ -79,12 +105,13 @@ import { ProductCardComponent } from "../../shared/product-card/product-card.com
 export class TrendingComponent {
   readonly catalog = inject(CatalogStoreService);
   readonly shelf = inject(ShelfStoreService);
+  readonly avoided = inject(AvoidedIngredientsService);
 
   get spotlight(): Product[] {
-    return this.catalog
-      .products()
-      .filter((product) => product.category === "skincare")
-      .slice(0, 12);
+    const products = this.catalog.products();
+    return TRENDING_PRODUCT_IDS.flatMap(
+      (id) => products.find((product) => product.id === id) ?? [],
+    );
   }
 
   toggleShelf(product: Product): void {
