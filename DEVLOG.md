@@ -114,9 +114,6 @@
 - The user created an account. Verified the production `/profile` route loads and remains available after a browser refresh, confirming the guarded route and session restoration. The user subsequently confirmed sign-out and fresh account creation work. A separate fresh sign-in with existing credentials and the phone confirmation-link flow remain to be checked.
 - One HTTP 400 appeared in the browser log during profile testing, but the page rendered and survived refresh. Its request source was not identified and should be checked if it recurs.
 - Verification: the full 65-test suite and production build passed during the auth implementation; the focused login test passed after the final copy edit; Vercel completed the latest production deployment. No shelf, routine, or profile data persistence to the database was added.
-
-## 2026-12-23 (persistence continuation)
-
 - Added a Supabase migration for authenticated shelf items and routines with row-level security. Shelf items store the full product snapshot and notes; routines store the routine name, AM/PM period, and slot selection.
 - Updated the shelf and routine stores to load account-owned records after authentication and clear local account data on sign-out. Signed-out users retain in-memory behavior, and routine saves now disclose whether the save is local or account-synced.
 - Profile exclusions continue to use the existing `user_preferences` table and RLS policies.
@@ -124,12 +121,19 @@
 - Verification confirmed that all three tables exist and RLS is enabled. Policy inspection found 11 owner-scoped policies covering preference, shelf, and routine insert/read/update/delete operations.
 - Browser verification on the deployed app confirmed account routine saving and refresh restoration, profile allergen selection and refresh restoration, and shelf add/remove plus refresh behavior. AM retinoid diagnostics correctly showed the missing-SPF caution and cleared it after SPF was assigned.
 - Removed the synthetic `Admin Persistence Check` routine after verification. Before cleanup, the SQL count returned one matching row; after the confirmed delete, the count returned zero, and the routine disappeared from the deployed app.
-
-## 2026-12-24 (product data review)
-
 - Applied the user's updated ingredient records and normalized the names of all 31 package-verification records. Changed the Tretin product name to `Tretinoin Cream 0.05%`; the waterproof Lash Princess name was already present in the user's JSON update.
 - Updated the 31 flagged products to the approved `Incidecoder` data-source label based on the user's manual INKEEDecoder review. Kept package-verification flags because online manual review does not confirm the exact package/formula in hand.
 - Follow-up: removed the obsolete `needsPackVerification` flags and stale `sourceNotes` from those 31 reviewed seed records, along with the shelf badge and importer flag mapping. Updated the README and source-note tests; no claim of in-person package verification is made.
 - Checked all 134 makeup catalog records against the 931-record Makeup API response. Only Benefit Hoola Matte Bronzer had an exact brand/name/product-type match; retained existing source labels for ambiguous candidates. Added a distinct `ingredientsSource` so Hoola can credit the Makeup API catalog entry without obscuring its Open Beauty Facts ingredient-list source.
 - Queried the [official EU CosIng advanced search](https://ec.europa.eu/growth/tools-databases/cosing/advanced) for `RETINAL`, `3-O-ETHYL ASCORBIC ACID`, `RETINOL`, `RETINYL PALMITATE`, and Tretinoin (INN). These records support the parser's existing mappings; the broader seed ingredient/synonym audit remains unfinished. CosIng is informational and does not establish regulatory approval.
 - Added an importer fallback and a products-table migration to backfill and persist `ingredients_source`. The migration has not been applied to the production Supabase project.
+
+## 2026-12-26
+
+- Addressed professor feedback on silent shelf failures. Adding, removing, or editing notes on a shelf item now checks the account save result. If the save fails, the change is undone so the shelf matches the account, and a dismissible message names the product. Notes typed on the edit page stay in the text box and still count as unsaved.
+- Addressed professor feedback on running tests from a fresh copy. Tests used the development build configuration, which needs an environment file that only the start/build scripts generate. Added a separate `testing` configuration that uses the tracked placeholder settings, so tests need no generated file and do not load real Supabase credentials.
+- Removed the `Not Medical Advice` card from routine diagnostics and the profile page at the author's request because it repeated the global footer, which still shows the disclaimer on every page. This differs from the approved checklist in `AGENTS.md`, which lists all three places.
+- Applied the same save check to routines, which previously showed "Routine saved to your account" before the save finished. The confirmation now appears only after a successful save; a failed save is reported, taken off the saved list, and the form is kept for another try. Shelf and routines share this logic in a new `AccountSaveService`.
+- Fixed shelf notes appearing empty after refreshing the edit page, where saving could have overwritten the stored notes. The page now fills in the notes once the shelf has loaded.
+- Verification: all 81 tests pass in a clean copy without generated environment files, and the production build passes. A headless browser check with an unreachable test server confirmed the message appears and the failed add is undone at desktop and mobile widths, and that routines and profile each show the disclaimer once. A second check with a stand-in account server confirmed the failed routine save, a successful retry, and notes loading after a refresh.
+- AI assistance: Claude Code implemented and tested these changes.

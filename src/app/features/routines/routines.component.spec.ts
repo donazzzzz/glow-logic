@@ -2,6 +2,7 @@ import { TestBed } from "@angular/core/testing";
 import { Product } from "../../core/models/product.model";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { SessionService } from "../../core/services/session.service";
+import { RoutineStoreService } from "../../core/services/routine-store.service";
 import { RoutinesComponent } from "./routines.component";
 
 describe("RoutinesComponent", () => {
@@ -199,5 +200,41 @@ describe("RoutinesComponent", () => {
       ".step-label .optional",
     );
     expect(optionalLabels.length).toBe(15);
+  });
+
+  it("confirms a save only after it succeeds and keeps the form when it fails", async () => {
+    const store = TestBed.inject(RoutineStoreService);
+    const component =
+      TestBed.createComponent(RoutinesComponent).componentInstance;
+    component.routineName.set("Morning");
+    component.slots.update((slots) =>
+      slots.map((slot) =>
+        slot.step === "moisturizer"
+          ? { ...slot, product: makeProduct() }
+          : slot,
+      ),
+    );
+    let finishSave!: (saved: boolean) => void;
+    const save = vi
+      .spyOn(store, "save")
+      .mockImplementation(
+        () => new Promise((resolve) => (finishSave = resolve)),
+      );
+
+    const failing = component.saveRoutine();
+    expect(component.saving()).toBe(true);
+    expect(component.saveMessage()).toBe("");
+    await component.saveRoutine();
+    expect(save).toHaveBeenCalledTimes(1);
+    finishSave(false);
+    await failing;
+    expect(component.saveMessage()).toBe("");
+    expect(component.saving()).toBe(false);
+    expect(component.canSave()).toBe(true);
+
+    const succeeding = component.saveRoutine();
+    finishSave(true);
+    await succeeding;
+    expect(component.saveMessage()).toContain("Routine saved");
   });
 });

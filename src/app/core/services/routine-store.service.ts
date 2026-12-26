@@ -1,5 +1,6 @@
 import { effect, Injectable, Optional, signal } from "@angular/core";
 import { Routine } from "../models/routine.model";
+import { AccountSaveService } from "./account-save.service";
 import { SessionService } from "./session.service";
 import { SupabaseService } from "./supabase.service";
 
@@ -11,11 +12,13 @@ export class RoutineStoreService {
   constructor(
     @Optional() private readonly supabase: SupabaseService | null = null,
     @Optional() private readonly session: SessionService | null = null,
+    private readonly accountSave: AccountSaveService = new AccountSaveService(),
   ) {
     if (this.session) {
       effect(() => {
         const userId = this.session!.userId();
         if (userId === this.loadedUserId) return;
+        if (this.loadedUserId) this.accountSave.clearError();
         this.loadedUserId = userId;
         if (!userId) {
           this.routines.set([]);
@@ -34,7 +37,7 @@ export class RoutineStoreService {
     }
   }
 
-  save(routine: Routine): void {
+  async save(routine: Routine): Promise<boolean> {
     const saved = {
       ...routine,
       id:
@@ -43,9 +46,13 @@ export class RoutineStoreService {
     };
     this.routines.update((routines) => [...routines, saved]);
 
-    const userId = this.session?.userId();
-    if (userId && this.supabase) {
-      void this.supabase.saveRoutine(userId, saved);
-    }
+    return this.accountSave.save(
+      (supabase, userId) => supabase.saveRoutine(userId, saved),
+      () =>
+        this.routines.update((routines) =>
+          routines.filter((candidate) => candidate !== saved),
+        ),
+      `Could not save the routine "${saved.name}". Check your connection and try again.`,
+    );
   }
 }

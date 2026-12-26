@@ -1,6 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { provideRouter } from "@angular/router";
 import { AppComponent } from "./app";
+import { AccountSaveService } from "./core/services/account-save.service";
 
 describe("AppComponent", () => {
   beforeEach(async () => {
@@ -37,5 +38,22 @@ describe("AppComponent", () => {
         .closest(".topbar"),
     ).toBeNull();
     expect(menuButton.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("announces a failed account save and lets the user dismiss it", () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const accountSave = TestBed.inject(AccountSaveService);
+    accountSave.error.set("Could not add Daily Moisturizer to your shelf.");
+    fixture.detectChanges();
+
+    const alert = fixture.nativeElement.querySelector("[role='alert']");
+    expect(alert.textContent).toContain("Not saved.");
+    expect(alert.textContent).toContain("Could not add Daily Moisturizer");
+
+    alert.querySelector("button").click();
+    fixture.detectChanges();
+
+    expect(accountSave.error()).toBe("");
+    expect(alert.textContent.trim()).toBe("");
   });
 });

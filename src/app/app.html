@@ -99,6 +99,11 @@
   <router-outlet />
 </main>
 
+<glow-save-error
+  [message]="accountSave.error()"
+  (dismissed)="accountSave.clearError()"
+/>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <p class="medical-note">

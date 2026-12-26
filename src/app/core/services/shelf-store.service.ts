@@ -1,5 +1,6 @@
 import { effect, Injectable, Optional, signal } from "@angular/core";
 import { Product, ShelfItem } from "../models/product.model";
+import { AccountSaveService } from "./account-save.service";
 import { SessionService } from "./session.service";
 import { SupabaseService } from "./supabase.service";
 
@@ -11,11 +12,13 @@ export class ShelfStoreService {
   constructor(
     @Optional() private readonly supabase: SupabaseService | null = null,
     @Optional() private readonly session: SessionService | null = null,
+    private readonly accountSave: AccountSaveService = new AccountSaveService(),
   ) {
     if (this.session) {
       effect(() => {
         const userId = this.session!.userId();
         if (userId === this.loadedUserId) return;
+        if (this.loadedUserId) this.accountSave.clearError();
         this.loadedUserId = userId;
         if (!userId) {
           this.items.set([]);
@@ -42,10 +45,8 @@ export class ShelfStoreService {
     return this.items().some((item) => item.product.id === productId);
   }
 
-  addProduct(product: Product): void {
-    if (this.hasProduct(product.id)) {
-      return;
-    }
+  async addProduct(product: Product): Promise<boolean> {
+    if (this.hasProduct(product.id)) return true;
 
     const item: ShelfItem = {
       id: `shelf-${product.id}`,
@@ -53,39 +54,61 @@ export class ShelfStoreService {
       addedAt: new Date().toISOString(),
     };
     this.items.update((items) => [...items, item]);
-    this.persistItem(item);
-  }
 
-  removeProduct(productId: string): void {
-    this.items.update((items) =>
-      items.filter((item) => item.product.id !== productId),
+    return this.accountSave.save(
+      (supabase, userId) => supabase.saveShelfItem(userId, item),
+      () =>
+        this.items.update((items) =>
+          items.filter((candidate) => candidate !== item),
+        ),
+      `Could not add ${product.name} to your shelf. Check your connection and try again.`,
     );
-    this.removePersistedItem(`shelf-${productId}`);
   }
 
-  removeItem(itemId: string): void {
+  async removeProduct(productId: string): Promise<boolean> {
+    const item = this.items().find(({ product }) => product.id === productId);
+    return item ? this.removeItem(item.id) : true;
+  }
+
+  async removeItem(itemId: string): Promise<boolean> {
+    const removed = this.findItem(itemId);
+    if (!removed) return true;
     this.items.update((items) => items.filter((item) => item.id !== itemId));
-    this.removePersistedItem(itemId);
-  }
 
-  updateNotes(itemId: string, notes: string): void {
-    const updated = this.items().map((item) =>
-      item.id === itemId ? { ...item, notes: notes.trim() || undefined } : item,
+    return this.accountSave.save(
+      (supabase, userId) => supabase.removeShelfItem(userId, itemId),
+      () => {
+        if (this.findItem(itemId)) return;
+        this.items.update((items) =>
+          [...items, removed].sort(
+            (left, right) =>
+              Date.parse(left.addedAt) - Date.parse(right.addedAt),
+          ),
+        );
+      },
+      `Could not remove ${removed.product.name} from your shelf. Check your connection and try again.`,
     );
-    this.items.set(updated);
-    const item = updated.find((candidate) => candidate.id === itemId);
-    if (item) this.persistItem(item);
   }
 
-  private persistItem(item: ShelfItem): void {
-    const userId = this.session?.userId();
-    if (!userId || !this.supabase) return;
-    void this.supabase.saveShelfItem(userId, item);
+  async updateNotes(itemId: string, notes: string): Promise<boolean> {
+    const previous = this.findItem(itemId);
+    if (!previous) return false;
+    const updated: ShelfItem = {
+      ...previous,
+      notes: notes.trim() || undefined,
+    };
+    this.replaceItem(previous, updated);
+
+    return this.accountSave.save(
+      (supabase, userId) => supabase.saveShelfItem(userId, updated),
+      () => this.replaceItem(updated, previous),
+      `Could not save your notes for ${previous.product.name}. Check your connection and try again.`,
+    );
   }
 
-  private removePersistedItem(itemId: string): void {
-    const userId = this.session?.userId();
-    if (!userId || !this.supabase) return;
-    void this.supabase.removeShelfItem(userId, itemId);
+  private replaceItem(current: ShelfItem, next: ShelfItem): void {
+    this.items.update((items) =>
+      items.map((item) => (item === current ? next : item)),
+    );
   }
 }

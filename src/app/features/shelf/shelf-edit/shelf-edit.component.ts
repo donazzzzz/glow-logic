@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ShelfStoreService } from '../../../core/services/shelf-store.service';
@@ -8,35 +8,48 @@ import { ShelfStoreService } from '../../../core/services/shelf-store.service';
   standalone: true,
   imports: [FormsModule, RouterLink],
   template: `
-    @if (store.findItem(id); as item) {
+    @if (store.findItem(id()); as item) {
       <h1>Edit {{ item.product.name }}</h1>
       <label for="shelf-notes">Notes</label>
-      <textarea id="shelf-notes" [(ngModel)]="notes"></textarea>
-      <button type="button" (click)="save()">Save notes</button>
-      <a [routerLink]="['/shelf', id]">Cancel</a>
+      <textarea id="shelf-notes" [ngModel]="notes()" (ngModelChange)="notes.set($event)"></textarea>
+      <button type="button" [disabled]="saving()" (click)="save()">
+        {{ saving() ? 'Saving...' : 'Save notes' }}
+      </button>
+      <a [routerLink]="['/shelf', id()]">Cancel</a>
     } @else {
       <h1>Shelf item not found.</h1>
     }
   `
 })
-export class ShelfEditComponent implements OnInit {
-  @Input() id = '';
+export class ShelfEditComponent {
+  readonly id = input('');
   readonly store = inject(ShelfStoreService);
-  notes = '';
+  readonly saving = signal(false);
+  readonly notes = signal('');
   private savedNotes = '';
+  private loadedItemId: string | null = null;
 
-  ngOnInit(): void {
-    const item = this.store.findItem(this.id);
-    this.notes = item?.notes ?? '';
-    this.savedNotes = this.notes;
+  constructor() {
+    // After a page refresh the shelf arrives later than this component, so fill
+    // in the notes once per item, when it is first available.
+    effect(() => {
+      const item = this.store.findItem(this.id());
+      if (!item || item.id === this.loadedItemId) return;
+      this.loadedItemId = item.id;
+      this.savedNotes = item.notes ?? '';
+      this.notes.set(this.savedNotes);
+    });
   }
 
-  save(): void {
-    this.store.updateNotes(this.id, this.notes);
-    this.savedNotes = this.notes;
+  async save(): Promise<void> {
+    const submitted = this.notes();
+    this.saving.set(true);
+    const saved = await this.store.updateNotes(this.id(), submitted);
+    if (saved) this.savedNotes = submitted;
+    this.saving.set(false);
   }
 
   hasUnsavedChanges(): boolean {
-    return this.notes !== this.savedNotes;
+    return this.notes() !== this.savedNotes;
   }
 }

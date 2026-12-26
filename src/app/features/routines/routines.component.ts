@@ -179,7 +179,9 @@ import {
           </p>
         }
 
-        <button type="submit" [disabled]="!canSave()">Save Routine</button>
+        <button type="submit" [disabled]="!canSave() || saving()">
+          {{ saving() ? "Saving..." : "Save Routine" }}
+        </button>
         @if (saveMessage()) {
           <p class="save-message" role="status">{{ saveMessage() }}</p>
         }
@@ -445,6 +447,7 @@ export class RoutinesComponent {
   );
   readonly savedRoutines = this.routineStore.routines;
   readonly saveMessage = signal("");
+  readonly saving = signal(false);
   readonly customDrafts = signal<
     Partial<Record<RoutineStep, { name: string; ingredients: string }>>
   >({});
@@ -544,9 +547,13 @@ export class RoutinesComponent {
     this.saveMessage.set("");
   }
 
-  saveRoutine(): void {
-    if (!this.canSave()) return;
-    this.routineStore.save(this.currentRoutine());
+  async saveRoutine(): Promise<void> {
+    if (!this.canSave() || this.saving()) return;
+    this.saveMessage.set("");
+    this.saving.set(true);
+    const saved = await this.routineStore.save(this.currentRoutine());
+    this.saving.set(false);
+    if (!saved) return;
     this.saveMessage.set(
       this.session.isAuthenticated()
         ? "Routine saved to your account."
