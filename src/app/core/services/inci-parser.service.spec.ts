@@ -559,4 +559,44 @@ describe("InciParserService", () => {
       }
     }
   });
+
+  it("flags the fragrance allergens added by EU Regulation 2023/1545", () => {
+    const result = parser.parse(
+      "Aqua, Glycerin, Menthol, Linalyl Acetate, Pinene, Terpineol, Vanillin, Jasminum Officinale Oil, Santalum Album Oil, Pogostemon Cablin Oil, Rosa Centifolia Flower Oil",
+    );
+
+    expect(result.allergenIngredients.fragrance).toEqual([
+      "menthol",
+      "linalyl acetate",
+      "pinene",
+      "terpineol",
+      "vanillin",
+    ]);
+    expect(result.allergenIngredients.essential_oils).toHaveLength(4);
+  });
+
+  it("does not flag benzyl alcohol or rose fruit and seed oils as scented", () => {
+    const result = parser.parse(
+      "Aqua, Glycerin, Benzyl Alcohol, Rosa Canina Fruit Oil, Rosa Moschata Seed Oil",
+    );
+
+    expect(result.allergens).toEqual([]);
+  });
+
+  it("recognizes further CosIng UV filters and dimethiconol", () => {
+    for (const filter of [
+      "Terephthalylidene Dicamphor Sulfonic Acid",
+      "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
+      "Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate",
+      "Benzophenone-4",
+    ]) {
+      expect(
+        parser.parse(`Aqua, Glycerin, Propanediol, ${filter}`).actives,
+        filter,
+      ).toEqual(["uv_filter"]);
+    }
+    expect(parser.parse("Aqua, Dimethiconol, Glycerin").baseType).toBe(
+      "silicone",
+    );
+  });
 });

@@ -344,7 +344,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Methylpropanediol, Triethylhexanoin, Hydrogenated Poly(C6-14 Olefin), 1,2-Hexanediol, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Portulaca Oleracea Extract, Ulmus Davidiana Root Extract, Oryza Sativa (Rice) Bran Extract, Amaranthus Caudatus Seed Extract, Hydrogenated Lecithin, Glycerin, Polyglyceryl-10 Myristate, Butylene Glycol, Ethylhexylglycerin, Adenosine, Cellulose Gum, Caprylyl Glycol, Toco Pherol",
+    "ingredientsRaw": "Aqua/Water, Methylpropanediol, Triethylhexanoin, Hydrogenated Poly(C6-14 Olefin), 1,2-Hexanediol, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Portulaca Oleracea Extract, Ulmus Davidiana Root Extract, Oryza Sativa (Rice) Bran Extract, Amaranthus Caudatus Seed Extract, Hydrogenated Lecithin, Glycerin, Polyglyceryl-10 Myristate, Butylene Glycol, Ethylhexylglycerin, Adenosine, Cellulose Gum, Caprylyl Glycol, Tocopherol",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -380,7 +380,7 @@
     "tier": "high-end",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Aqua/Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaurate-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
+    "ingredientsRaw": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Aqua/Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaureth-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
     "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
@@ -596,7 +596,7 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Glycerin, Alcohol Denat., Propylene Glycol, Panthenol, Pentylene Glycol, Dimethicone, PEG-6 Caprylic/Capric Glycerides, Alpinia Galanga Leaf Extract, Calcium Chloride, Glyceryl Isostearate, Madecassoside PPG-6-Decyltetradeceth-30, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Algin, Adenosine, Ammonium Polyacryloyldimethyl Taurate, Propanediol, Hydrolyzed Hyaluronic Acid, Hydroxyacetophenone, Caprylic/Capric Triglyceride, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Acetyl Glucosamine, Xanthan Gum, Butylene Glycol, 1,2-Hexanediol, Tocopherol, Phenoxyethanol, Parfum",
+    "ingredientsRaw": "Aqua/Water, Glycerin, Alcohol Denat., Propylene Glycol, Panthenol, Pentylene Glycol, Dimethicone, PEG-6 Caprylic/Capric Glycerides, Alpinia Galanga Leaf Extract, Calcium Chloride, Glyceryl Isostearate, Madecassoside, PPG-6-Decyltetradeceth-30, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Algin, Adenosine, Ammonium Polyacryloyldimethyl Taurate, Propanediol, Hydrolyzed Hyaluronic Acid, Hydroxyacetophenone, Caprylic/Capric Triglyceride, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Acetyl Glucosamine, Xanthan Gum, Butylene Glycol, 1,2-Hexanediol, Tocopherol, Phenoxyethanol, Parfum",
     "dataSource": "Incidecoder"
   },
   {

@@ -64,6 +64,10 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "diethylhexyl butamido triazone",
     "drometrizole trisiloxane",
     "ethylhexyl triazone",
+    "benzophenone-4",
+    "methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetate",
+    "methylene bis-benzotriazolyl tetramethylbutylphenol",
+    "terephthalylidene dicamphor sulfonic acid",
     "phenylbenzimidazole sulfonic acid",
   ],
 };
@@ -92,6 +96,51 @@ const ALLERGEN_INGREDIENTS: Readonly<
     "coumarin",
     "hexyl cinnamal",
     "benzyl salicylate",
+    // Further allergens listed in Annex III, mostly by Regulation 2023/1545.
+    // Benzyl alcohol is left out because it is mainly used as a preservative.
+    "acetyl cedrene",
+    "alpha-damascone",
+    "alpha-terpinene",
+    "amyl salicylate",
+    "amylcinnamyl alcohol",
+    "anethole",
+    "anise alcohol",
+    "benzaldehyde",
+    "benzyl cinnamate",
+    "beta-caryophyllene",
+    "camphor",
+    "carvone",
+    "cinnamal",
+    "dimethyl phenethyl acetate",
+    "eugenyl acetate",
+    "evernia furfuracea extract",
+    "evernia prunastri extract",
+    "geranial",
+    "geranyl acetate",
+    "hexadecanolactone",
+    "hexamethylindanopyran",
+    "isoeugenol",
+    "isoeugenyl acetate",
+    "linalyl acetate",
+    "menthol",
+    "methyl 2-octynoate",
+    "methyl salicylate",
+    "6-methyl coumarin",
+    "neral",
+    "pinene",
+    "3-propylidenephthalide",
+    "salicylaldehyde",
+    "santalol",
+    "sclareol",
+    "terpineol",
+    "terpinolene",
+    "tetramethyl acetyloctahydronaphthalenes",
+    "trimethylbenzenepropanol",
+    "trimethylcyclopentenyl methylisopentenol",
+    "vanillin",
+    // Fragrance ingredients that are now banned in the EU.
+    "butylphenyl methylpropional",
+    "hydroxyisohexyl 3-cyclohexene carboxaldehyde",
   ],
   essential_oils: [
     "lavandula angustifolia oil",
@@ -122,7 +171,7 @@ const ALLERGEN_PATTERNS: Partial<Record<AllergenCategory, RegExp>> = {
   // Aromatic plants whose distilled or pressed oils are essential oils. Their
   // seed oils are carrier oils, so those are excluded.
   essential_oils:
-    /^(?:aniba|anthemis|cananga|cinnamomum|citrus|cymbopogon|eucalyptus|eugenia|foeniculum|lavandula|melaleuca|mentha|pelargonium|rosa damascena|rosmarinus|zingiber)\b(?!.*\bseed\b).*\boil(?:\/extract)?$/,
+    /^(?:aniba|anthemis|cananga|cedrus|cinnamomum|citrus|cymbopogon|eucalyptus|eugenia|foeniculum|jasminum|juniperus|laurus|lavandula|melaleuca|mentha|pelargonium|pinus|pogostemon|rosa damascena|rosa \w+ flower|rosmarinus|santalum|zingiber)\b(?!.*\bseed\b).*\boil(?:\/extract)?$/,
   drying_alcohol: /^sd alcohol \d+/,
   parabens:
     /parabens?$|^(?:sodium |potassium )?(?:methyl|ethyl|propyl|butyl|isobutyl|isopropyl|benzyl|phenyl) (?:p-|para)?hydroxybenzoate$/,
@@ -140,7 +189,7 @@ const ALLERGEN_PATTERNS: Partial<Record<AllergenCategory, RegExp>> = {
 };
 
 const SILICONE_PATTERN =
-  /methicone|siloxane|\bsilicone\b|^silicon oil$|polysilicone-11/;
+  /methicone|^dimethiconol$|siloxane|\bsilicone\b|^silicon oil$|polysilicone-11/;
 
 const WATER_PATTERN =
   /^(?:maris )?aqua$|^eau(?: de mer)?$|\b(?:water|hydrosol)$|^snail secretion filtrate$/;
