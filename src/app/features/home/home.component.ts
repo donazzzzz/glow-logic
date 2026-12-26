@@ -82,6 +82,19 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
                 </li>
               }
             </ul>
+          } @else if (shelf.loadStatus() === "loading") {
+            <div class="empty-state"><p>Loading…</p></div>
+          } @else if (shelf.loadStatus() === "error") {
+            <div class="empty-state">
+              <p role="status">Your shelf could not be loaded.</p>
+              <button
+                type="button"
+                class="button secondary"
+                (click)="shelf.reload()"
+              >
+                Try again
+              </button>
+            </div>
           } @else {
             <div class="empty-state">
               <p>Your shelf is ready when you are.</p>
@@ -116,6 +129,19 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
                 </li>
               }
             </ul>
+          } @else if (routineStore.loadStatus() === "loading") {
+            <div class="empty-state"><p>Loading…</p></div>
+          } @else if (routineStore.loadStatus() === "error") {
+            <div class="empty-state">
+              <p role="status">Your routines could not be loaded.</p>
+              <button
+                type="button"
+                class="button secondary"
+                (click)="routineStore.reload()"
+              >
+                Try again
+              </button>
+            </div>
           } @else {
             <div class="empty-state">
               <p>No routines saved yet.</p>
@@ -160,12 +186,18 @@ import { ShelfStoreService } from "../../core/services/shelf-store.service";
 })
 export class HomeComponent {
   readonly catalog = inject(CatalogStoreService);
-  private readonly shelf = inject(ShelfStoreService);
-  private readonly routineStore = inject(RoutineStoreService);
+  readonly shelf = inject(ShelfStoreService);
+  readonly routineStore = inject(RoutineStoreService);
 
   readonly productCount = computed(() => this.catalog.products().length);
-  readonly shelfCount = computed(() => this.shelf.items().length);
-  readonly routineCount = computed(() => this.routineStore.routines().length);
+  readonly shelfCount = computed(() =>
+    this.shelf.loadStatus() === "ready" ? this.shelf.items().length : "–",
+  );
+  readonly routineCount = computed(() =>
+    this.routineStore.loadStatus() === "ready"
+      ? this.routineStore.routines().length
+      : "–",
+  );
   readonly ingredientCount = computed(
     () =>
       this.catalog

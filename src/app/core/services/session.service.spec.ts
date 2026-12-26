@@ -60,6 +60,30 @@ describe("SessionService profile preferences", () => {
     expect(service.isAuthenticated()).toBe(false);
   });
 
+  it("marks exclusions as unknown when they fail to load, until a retry works", async () => {
+    const { supabase } = createSupabaseMock();
+    const load = vi
+      .fn()
+      .mockResolvedValueOnce({ categories: [], error: "offline" })
+      .mockResolvedValue({ categories: ["talc"], error: null });
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: SupabaseService,
+          useValue: { ...supabase, loadExcludedAllergens: load },
+        },
+      ],
+    });
+    const service = TestBed.inject(SessionService);
+    await vi.waitFor(() => expect(service.preferencesLoadFailed()).toBe(true));
+    expect(service.preferencesStatus()).toBe("error");
+
+    await service.loadPreferences();
+
+    expect(service.preferencesLoadFailed()).toBe(false);
+    expect(service.excludedAllergens()).toEqual(["talc"]);
+  });
+
   it("reads the account name and keeps the old one when an update fails", async () => {
     const { supabase, session } = createSupabaseMock();
     session.user.user_metadata = { display_name: "Ana" };

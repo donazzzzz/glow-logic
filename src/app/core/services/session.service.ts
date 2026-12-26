@@ -11,6 +11,8 @@ export class SessionService {
   readonly userId = signal<string | null>(null);
   readonly excludedAllergens = signal<AllergenCategory[]>([]);
   readonly preferencesStatus = signal<PreferencesStatus>("ready");
+  /** Saved exclusions are unknown, so they must not be replaced or relied on. */
+  readonly preferencesLoadFailed = signal(false);
   readonly userEmail = signal<string | null>(null);
   readonly userName = signal<string | null>(null);
   readonly authReady = signal(false);
@@ -143,36 +145,33 @@ export class SessionService {
     if (userId === this.activeUserId) return;
 
     this.activeUserId = userId;
-    this.preferenceLoadVersion += 1;
     this.preferenceSaveVersion += 1;
     this.excludedAllergens.set([]);
+    void this.loadPreferences();
+  }
 
+  /** Loads the signed-in user's exclusions. Also used to try again. */
+  async loadPreferences(): Promise<void> {
+    const userId = this.activeUserId;
+    const loadVersion = ++this.preferenceLoadVersion;
+    this.preferencesLoadFailed.set(false);
     if (!userId) {
       this.preferencesStatus.set("ready");
       return;
     }
 
-    const loadVersion = this.preferenceLoadVersion;
     this.preferencesStatus.set("loading");
-    void this.supabase
-      .loadExcludedAllergens(userId)
-      .then(({ categories, error }) => {
-        if (
-          this.activeUserId !== userId ||
-          loadVersion !== this.preferenceLoadVersion
-        ) {
-          return;
-        }
-        if (!error) this.excludedAllergens.set(categories);
-        this.preferencesStatus.set(error ? "error" : "ready");
-      })
-      .catch(() => {
-        if (
-          this.activeUserId === userId &&
-          loadVersion === this.preferenceLoadVersion
-        ) {
-          this.preferencesStatus.set("error");
-        }
-      });
+    let categories: AllergenCategory[] | null = null;
+    try {
+      const result = await this.supabase.loadExcludedAllergens(userId);
+      if (!result.error) categories = result.categories;
+    } catch {
+      // Reported below, the same way as an error in the response.
+    }
+    if (loadVersion !== this.preferenceLoadVersion) return;
+
+    if (categories) this.excludedAllergens.set(categories);
+    this.preferencesLoadFailed.set(!categories);
+    this.preferencesStatus.set(categories ? "ready" : "error");
   }
 }

@@ -40,6 +40,19 @@ import { SessionService } from "../../core/services/session.service";
         <p role="status">Loading saved preferences...</p>
       } @else if (session.preferencesStatus() === "saving") {
         <p role="status">Saving preferences...</p>
+      } @else if (session.preferencesLoadFailed()) {
+        <div class="load-error">
+          <p role="alert">
+            Your saved exclusions could not be loaded. Check your connection.
+          </p>
+          <button
+            type="button"
+            class="button"
+            (click)="session.loadPreferences()"
+          >
+            Try again
+          </button>
+        </div>
       } @else if (session.preferencesStatus() === "error") {
         <p role="alert">
           Could not sync preferences. Check your connection and try again.
@@ -54,7 +67,10 @@ import { SessionService } from "../../core/services/session.service";
           <label>
             <input
               type="checkbox"
-              [disabled]="session.preferencesStatus() === 'loading'"
+              [disabled]="
+                session.preferencesStatus() === 'loading' ||
+                session.preferencesLoadFailed()
+              "
               [checked]="session.excludedAllergens().includes(option.value)"
               (change)="toggleAllergen(option.value)"
             />
@@ -141,6 +157,11 @@ import { SessionService } from "../../core/services/session.service";
         height: 1.2rem;
         margin: 0;
         accent-color: var(--color-brand-dark);
+      }
+      .load-error {
+        display: grid;
+        justify-items: start;
+        gap: 0.75rem;
       }
       .account {
         display: grid;

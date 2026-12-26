@@ -1,12 +1,17 @@
 import { effect, Injectable, Optional, signal } from "@angular/core";
 import { Product, ShelfItem } from "../models/product.model";
+import { AccountLoad } from "./account-load";
 import { AccountSaveService } from "./account-save.service";
 import { SessionService } from "./session.service";
+import { toDay } from "./shelf-life";
 import { SupabaseService } from "./supabase.service";
 
 @Injectable({ providedIn: "root" })
 export class ShelfStoreService {
   readonly items = signal<ShelfItem[]>([]);
+  private readonly accountLoad = new AccountLoad();
+  private pendingLoad: Promise<void> = Promise.resolve();
+  readonly loadStatus = this.accountLoad.status.asReadonly();
   private loadedUserId: string | null = null;
 
   constructor(
@@ -20,21 +25,22 @@ export class ShelfStoreService {
         if (userId === this.loadedUserId) return;
         if (this.loadedUserId) this.accountSave.clearError();
         this.loadedUserId = userId;
-        if (!userId) {
-          this.items.set([]);
-          return;
-        }
-        void this.load(userId);
+        this.items.set([]);
+        if (userId) this.reload();
+        else this.accountLoad.cancel();
       });
     }
   }
 
-  private async load(userId: string): Promise<void> {
-    if (!this.supabase?.client) return;
-    const result = await this.supabase.loadShelf(userId);
-    if (!result.error && this.session?.userId() === userId) {
-      this.items.set(result.items);
-    }
+  /** Loads the signed-in user's shelf. Also used to try again. */
+  reload(): void {
+    const userId = this.loadedUserId;
+    const supabase = this.supabase;
+    if (!userId || !supabase?.client) return;
+    this.pendingLoad = this.accountLoad.run(
+      () => supabase.loadShelf(userId),
+      ({ items }) => this.items.set(items.map(withOpenedDate)),
+    );
   }
 
   findItem(id: string): ShelfItem | undefined {
@@ -46,11 +52,20 @@ export class ShelfStoreService {
   }
 
   async addProduct(product: Product): Promise<boolean> {
+    // Saving before the stored shelf is known could overwrite its notes.
+    if (this.loadStatus() === "loading") await this.pendingLoad;
+    if (this.loadStatus() !== "ready") {
+      this.accountSave.error.set(
+        `Could not add ${product.name} because your shelf has not loaded. Open My shelf and try again.`,
+      );
+      return false;
+    }
     if (this.hasProduct(product.id)) return true;
 
     const item: ShelfItem = {
       id: `shelf-${product.id}`,
-      product,
+      // A new item counts as opened today until the user changes the date.
+      product: { ...product, openedAt: toDay() },
       addedAt: new Date().toISOString(),
     };
     this.items.update((items) => [...items, item]);
@@ -90,11 +105,15 @@ export class ShelfStoreService {
     );
   }
 
-  async updateNotes(itemId: string, notes: string): Promise<boolean> {
+  async updateItem(
+    itemId: string,
+    { notes, openedAt }: { notes: string; openedAt: string },
+  ): Promise<boolean> {
     const previous = this.findItem(itemId);
     if (!previous) return false;
     const updated: ShelfItem = {
       ...previous,
+      product: { ...previous.product, openedAt },
       notes: notes.trim() || undefined,
     };
     this.replaceItem(previous, updated);
@@ -102,7 +121,7 @@ export class ShelfStoreService {
     return this.accountSave.save(
       (supabase, userId) => supabase.saveShelfItem(userId, updated),
       () => this.replaceItem(updated, previous),
-      `Could not save your notes for ${previous.product.name}. Check your connection and try again.`,
+      `Could not save your changes to ${previous.product.name}. Check your connection and try again.`,
     );
   }
 
@@ -111,4 +130,11 @@ export class ShelfStoreService {
       items.map((item) => (item === current ? next : item)),
     );
   }
+}
+
+/** Items saved before opened dates existed count from the day they were added. */
+function withOpenedDate(item: ShelfItem): ShelfItem {
+  if (item.product.openedAt) return item;
+  const openedAt = toDay(new Date(item.addedAt));
+  return { ...item, product: { ...item.product, openedAt } };
 }

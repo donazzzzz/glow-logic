@@ -5,6 +5,7 @@ import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { InciParserService } from "../../core/services/inci-parser.service";
 import { SessionService } from "../../core/services/session.service";
 import { RoutineStoreService } from "../../core/services/routine-store.service";
+import { ShelfStoreService } from "../../core/services/shelf-store.service";
 import { Product } from "../../core/models/product.model";
 import {
   MAKEUP_STEP_METADATA,
@@ -14,12 +15,13 @@ import {
   RoutineStep,
   SKINCARE_STEP_METADATA,
 } from "../../core/models/routine.model";
+import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
 
 @Component({
   selector: "glow-routines",
   standalone: true,
-  imports: [FormsModule, WarningListComponent],
+  imports: [FormsModule, AsyncStateComponent, WarningListComponent],
   template: `
     <section class="routine-builder" aria-labelledby="routine-title">
       <header class="page-header">
@@ -28,6 +30,13 @@ import { WarningListComponent } from "../../shared/warning-list/warning-list.com
         <p>Choose only the products you use. Every routine slot is optional.</p>
       </header>
 
+      @if (routineStore.loadStatus() !== "ready") {
+        <glow-async-state
+          [loading]="routineStore.loadStatus() === 'loading'"
+          error="Your saved routines could not be loaded. Check your connection."
+          (retry)="routineStore.reload()"
+        />
+      }
       @if (savedRoutines().length || listMessage()) {
         <section class="saved-routines" aria-labelledby="saved-title">
           <h2 id="saved-title">Saved routines</h2>
@@ -273,6 +282,12 @@ import { WarningListComponent } from "../../shared/warning-list/warning-list.com
 
       <section class="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Routine diagnostics</h2>
+        @if (session.preferencesLoadFailed()) {
+          <p role="status">
+            The ingredients you avoid could not be loaded, so this routine was
+            not checked for them. Open your profile to try again.
+          </p>
+        }
         @if (warnings().length) {
           <glow-warning-list [warnings]="warnings()" />
         } @else {
@@ -431,8 +446,9 @@ export class RoutinesComponent {
   readonly catalog = inject(CatalogStoreService);
   private readonly compatibilityEngine = inject(CompatibilityEngineService);
   private readonly inciParser = inject(InciParserService);
-  private readonly routineStore = inject(RoutineStoreService);
-  private readonly session = inject(SessionService);
+  readonly routineStore = inject(RoutineStoreService);
+  private readonly shelf = inject(ShelfStoreService);
+  readonly session = inject(SessionService);
   private customProductCounter = 0;
 
   readonly skincareSteps = SKINCARE_STEP_METADATA;
@@ -466,9 +482,22 @@ export class RoutinesComponent {
   }));
   readonly warnings = computed(() =>
     this.compatibilityEngine.evaluate(
-      this.currentRoutine(),
+      { ...this.currentRoutine(), slots: this.slotsWithOpenedDates() },
       this.session.excludedAllergens(),
     ),
+  );
+
+  /** Opened dates belong to the shelf, so routines read them from there. */
+  private readonly slotsWithOpenedDates = computed(() =>
+    this.slots().map(({ step, product }) => {
+      const owned = this.shelf
+        .items()
+        .find((item) => item.product.id === product?.id)?.product;
+      return {
+        step,
+        product: product && { ...product, openedAt: owned?.openedAt },
+      };
+    }),
   );
 
   /** The form contents when it was last empty, loaded or saved. */

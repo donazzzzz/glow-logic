@@ -1,5 +1,6 @@
 import { effect, Injectable, Optional, signal } from "@angular/core";
 import { Routine } from "../models/routine.model";
+import { AccountLoad } from "./account-load";
 import { AccountSaveService } from "./account-save.service";
 import { SessionService } from "./session.service";
 import { SupabaseService } from "./supabase.service";
@@ -7,6 +8,9 @@ import { SupabaseService } from "./supabase.service";
 @Injectable({ providedIn: "root" })
 export class RoutineStoreService {
   readonly routines = signal<Routine[]>([]);
+  private readonly accountLoad = new AccountLoad();
+  private pendingLoad: Promise<void> = Promise.resolve();
+  readonly loadStatus = this.accountLoad.status.asReadonly();
   private loadedUserId: string | null = null;
 
   constructor(
@@ -20,25 +24,28 @@ export class RoutineStoreService {
         if (userId === this.loadedUserId) return;
         if (this.loadedUserId) this.accountSave.clearError();
         this.loadedUserId = userId;
-        if (!userId) {
-          this.routines.set([]);
-          return;
-        }
-        void this.load(userId);
+        this.routines.set([]);
+        if (userId) this.reload();
+        else this.accountLoad.cancel();
       });
     }
   }
 
-  private async load(userId: string): Promise<void> {
-    if (!this.supabase?.client) return;
-    const result = await this.supabase.loadRoutines(userId);
-    if (!result.error && this.session?.userId() === userId) {
-      this.routines.set(result.routines);
-    }
+  /** Loads the signed-in user's routines. Also used to try again. */
+  reload(): void {
+    const userId = this.loadedUserId;
+    const supabase = this.supabase;
+    if (!userId || !supabase?.client) return;
+    this.pendingLoad = this.accountLoad.run(
+      () => supabase.loadRoutines(userId),
+      ({ routines }) => this.routines.set(routines),
+    );
   }
 
   /** Adds a new routine, or replaces the saved one with the same id. */
   async save(routine: Routine): Promise<boolean> {
+    // A load that is still running would replace the list without this routine.
+    if (this.loadStatus() === "loading") await this.pendingLoad;
     const saved = {
       ...routine,
       id:

@@ -71,6 +71,39 @@ describe("Shelf sensitivity warnings", () => {
     expect(fixture.nativeElement.querySelector(".warning")).toBeNull();
   });
 
+  it("shows expiry on the shelf without counting it as an avoided ingredient", () => {
+    session.excludedAllergens.set(["talc"]);
+    const store = TestBed.inject(ShelfStoreService);
+    store.items.update((items) =>
+      items.map((item) => ({
+        ...item,
+        product: { ...item.product, paoMonths: 12, openedAt: "2024-01-31" },
+      })),
+    );
+    const fixture = TestBed.createComponent(ShelfListComponent);
+    fixture.detectChanges();
+    const first: HTMLElement =
+      fixture.nativeElement.querySelector(".shelf-items > li");
+
+    expect(first.querySelector(".dates")?.textContent).toMatch(
+      /Opened 31 Jan 2024\s+Use by 31 Jan 2025/,
+    );
+    expect(first.textContent).toContain("Period after opening passed");
+    expect(
+      fixture.nativeElement.querySelector(".sensitivity-summary").textContent,
+    ).toContain("No listed ingredients match");
+  });
+
+  it("does not claim the shelf was checked when exclusions failed to load", () => {
+    session.preferencesLoadFailed.set(true);
+    const fixture = TestBed.createComponent(ShelfListComponent);
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector(".sensitivity-summary").textContent,
+    ).toMatch(/not\s+checked/);
+  });
+
   it("shows the warning on the product page", () => {
     session.excludedAllergens.set(["fragrance"]);
     const fixture = TestBed.createComponent(ShelfDetailComponent);

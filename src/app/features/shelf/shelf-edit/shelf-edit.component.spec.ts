@@ -19,17 +19,18 @@ const item: ShelfItem = {
     dataSource: "Manually added",
     detectedActives: [],
     detectedAllergens: [],
+    openedAt: "2026-06-01",
   },
 };
 
 describe("ShelfEditComponent", () => {
   const items = signal<ShelfItem[]>([]);
-  let updateNotes: ReturnType<typeof vi.fn>;
+  let updateItem: ReturnType<typeof vi.fn>;
   let fixture: ComponentFixture<ShelfEditComponent>;
 
   beforeEach(() => {
     items.set([]);
-    updateNotes = vi.fn().mockResolvedValue(true);
+    updateItem = vi.fn().mockResolvedValue(true);
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -37,7 +38,8 @@ describe("ShelfEditComponent", () => {
           provide: ShelfStoreService,
           useValue: {
             findItem: (id: string) => items().find((entry) => entry.id === id),
-            updateNotes,
+            updateItem,
+            loadStatus: signal("ready"),
           },
         },
       ],
@@ -74,7 +76,7 @@ describe("ShelfEditComponent", () => {
   });
 
   it("keeps the typed notes marked as unsaved when saving fails", async () => {
-    updateNotes.mockResolvedValue(false);
+    updateItem.mockResolvedValue(false);
     items.set([item]);
     fixture.detectChanges();
     const component = fixture.componentInstance;
@@ -82,7 +84,10 @@ describe("ShelfEditComponent", () => {
 
     await component.save();
 
-    expect(updateNotes).toHaveBeenCalledWith(item.id, "Use at night");
+    expect(updateItem).toHaveBeenCalledWith(item.id, {
+      notes: "Use at night",
+      openedAt: "2026-06-01",
+    });
     expect(component.notes()).toBe("Use at night");
     expect(component.hasUnsavedChanges()).toBe(true);
     expect(component.saving()).toBe(false);
@@ -96,6 +101,38 @@ describe("ShelfEditComponent", () => {
 
     await component.save();
 
+    expect(component.hasUnsavedChanges()).toBe(false);
+  });
+
+  it("moves the opened date back, but not into the future or to nothing", async () => {
+    items.set([item]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector("#shelf-opened");
+    const button: HTMLButtonElement =
+      fixture.nativeElement.querySelector("button");
+    expect(input.value).toBe("2026-06-01");
+
+    for (const invalid of ["", "2999-01-01"]) {
+      component.openedAt.set(invalid);
+      fixture.detectChanges();
+      expect(button.disabled, invalid).toBe(true);
+      await component.save();
+    }
+    expect(updateItem).not.toHaveBeenCalled();
+
+    input.value = "2025-01-15";
+    input.dispatchEvent(new Event("input"));
+    fixture.detectChanges();
+    expect(component.hasUnsavedChanges()).toBe(true);
+    await component.save();
+
+    expect(updateItem).toHaveBeenCalledWith(item.id, {
+      notes: "Use in the morning",
+      openedAt: "2025-01-15",
+    });
     expect(component.hasUnsavedChanges()).toBe(false);
   });
 });

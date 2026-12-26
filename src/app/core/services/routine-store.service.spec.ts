@@ -93,4 +93,37 @@ describe("RoutineStoreService", () => {
       "Could not delete the routine",
     );
   });
+
+  it("reports a failed load, and keeps a routine saved while loading", async () => {
+    const stored = { ...routine, id: "stored", name: "Stored" };
+    const loadRoutines = vi
+      .fn()
+      .mockResolvedValueOnce({ routines: [], error: "offline" })
+      .mockResolvedValue({ routines: [stored], error: null });
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: SupabaseService,
+          useValue: {
+            client: {},
+            loadRoutines,
+            saveRoutine: vi.fn().mockResolvedValue({ error: null }),
+          },
+        },
+        { provide: SessionService, useValue: { userId: signal("user-123") } },
+      ],
+    });
+    const store = TestBed.inject(RoutineStoreService);
+    TestBed.tick();
+    await vi.waitFor(() => expect(store.loadStatus()).toBe("error"));
+
+    store.reload();
+    await store.save(routine);
+
+    expect(store.loadStatus()).toBe("ready");
+    expect(store.routines().map(({ name }) => name)).toEqual([
+      "Stored",
+      "Weekday morning",
+    ]);
+  });
 });

@@ -3,6 +3,7 @@ import { Router, RouterLink } from "@angular/router";
 import { Product } from "../../../core/models/product.model";
 import { CompatibilityEngineService } from "../../../core/services/compatibility-engine.service";
 import { SessionService } from "../../../core/services/session.service";
+import { formatDay, useByDay } from "../../../core/services/shelf-life";
 import { ShelfStoreService } from "../../../core/services/shelf-store.service";
 import { AsyncStateComponent } from "../../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../../shared/warning-list/warning-list.component";
@@ -29,11 +30,27 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
           <glow-warning-list [warnings]="warnings" />
         }
         <div class="notes">
+          <h2>Shelf life</h2>
+          @if (item.product.openedAt; as openedAt) {
+            <p>Opened {{ formatDay(openedAt) }}</p>
+          }
+          @if (useByDay(item.product); as useBy) {
+            <p>
+              Use by {{ formatDay(useBy) }} ({{ item.product.paoMonths }} months
+              after opening)
+            </p>
+          } @else {
+            <p>No period after opening is listed for this product.</p>
+          }
+        </div>
+        <div class="notes">
           <h2>Notes</h2>
-          <p>{{ item.notes || "No notes yet." }}</p>
+          <p class="note-text">{{ item.notes || "No notes yet." }}</p>
         </div>
         <div class="actions">
-          <a class="button" [routerLink]="['/shelf', id, 'edit']">Edit notes</a>
+          <a class="button" [routerLink]="['/shelf', id, 'edit']"
+            >Edit date or notes</a
+          >
           <button
             type="button"
             class="button danger"
@@ -43,7 +60,16 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
           </button>
         </div>
       } @else {
-        <glow-async-state emptyMessage="Shelf item not found." />
+        <glow-async-state
+          [loading]="store.loadStatus() === 'loading'"
+          [error]="
+            store.loadStatus() === 'error'
+              ? 'Your shelf could not be loaded. Check your connection.'
+              : ''
+          "
+          emptyMessage="Shelf item not found."
+          (retry)="store.reload()"
+        />
       }
     </section>
   `,
@@ -77,7 +103,7 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         margin-bottom: 0.4rem;
         font-size: 1rem;
       }
-      .notes p {
+      .note-text {
         overflow-wrap: anywhere;
         white-space: pre-wrap;
       }
@@ -100,6 +126,8 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
 export class ShelfDetailComponent {
   @Input() id = "";
   readonly store = inject(ShelfStoreService);
+  readonly formatDay = formatDay;
+  readonly useByDay = useByDay;
   private readonly router = inject(Router);
   private readonly session = inject(SessionService);
   private readonly engine = inject(CompatibilityEngineService);

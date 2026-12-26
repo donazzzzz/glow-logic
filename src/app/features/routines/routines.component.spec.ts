@@ -4,6 +4,7 @@ import { Routine } from "../../core/models/routine.model";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { SessionService } from "../../core/services/session.service";
 import { RoutineStoreService } from "../../core/services/routine-store.service";
+import { ShelfStoreService } from "../../core/services/shelf-store.service";
 import { RoutinesComponent } from "./routines.component";
 
 describe("RoutinesComponent", () => {
@@ -356,5 +357,32 @@ describe("RoutinesComponent", () => {
       expect(component.editingId()).toBeNull();
       expect(component.listMessage()).toBe('Deleted "Evening care".');
     });
+  });
+
+  it("warns about an expired product using its opened date on the shelf", async () => {
+    const product = { ...makeProduct(), paoMonths: 12 };
+    catalog.products.set([product]);
+    const shelf = TestBed.inject(ShelfStoreService);
+    await shelf.addProduct(product);
+    const component =
+      TestBed.createComponent(RoutinesComponent).componentInstance;
+    component.slots.update((slots) =>
+      slots.map((slot) =>
+        slot.step === "moisturizer" ? { ...slot, product } : slot,
+      ),
+    );
+    const expired = () =>
+      component.warnings().some(({ id }) => id.startsWith("expired-pao-"));
+    expect(expired()).toBe(false);
+
+    await shelf.updateItem("shelf-product-1", {
+      notes: "",
+      openedAt: "2024-01-01",
+    });
+
+    expect(expired()).toBe(true);
+    expect(
+      component.currentRoutine().slots.some(({ product }) => product?.openedAt),
+    ).toBe(false);
   });
 });

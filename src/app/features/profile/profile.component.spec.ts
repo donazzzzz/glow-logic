@@ -22,6 +22,22 @@ describe("ProfileComponent", () => {
     expect(session.excludedAllergens()).toEqual([]);
   });
 
+  it("locks the exclusions while the saved ones are unknown", () => {
+    const fixture = TestBed.createComponent(ProfileComponent);
+    const session = TestBed.inject(SessionService);
+    const retry = vi.spyOn(session, "loadPreferences").mockResolvedValue();
+    session.preferencesLoadFailed.set(true);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+
+    const boxes = Array.from(
+      page.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'),
+    );
+    expect(boxes.every((box) => box.disabled)).toBe(true);
+    page.querySelector<HTMLButtonElement>(".load-error button")?.click();
+    expect(retry).toHaveBeenCalled();
+  });
+
   it("offers every allergen category as an exclusion", () => {
     const component =
       TestBed.createComponent(ProfileComponent).componentInstance;

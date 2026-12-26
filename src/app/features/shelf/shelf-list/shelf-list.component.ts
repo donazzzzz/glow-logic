@@ -2,6 +2,7 @@ import { Component, computed, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CompatibilityEngineService } from "../../../core/services/compatibility-engine.service";
 import { SessionService } from "../../../core/services/session.service";
+import { formatDay, useByDay } from "../../../core/services/shelf-life";
 import { ShelfStoreService } from "../../../core/services/shelf-store.service";
 import { AsyncStateComponent } from "../../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../../shared/warning-list/warning-list.component";
@@ -15,7 +16,11 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
       <h1>My shelf</h1>
       @if (entries().length) {
         <p class="sensitivity-summary" role="status">
-          @if (!session.excludedAllergens().length) {
+          @if (session.preferencesLoadFailed()) {
+            The ingredients you avoid could not be loaded, so your shelf was not
+            checked for them. <a routerLink="/profile">Try again</a> in your
+            profile.
+          } @else if (!session.excludedAllergens().length) {
             <a routerLink="/profile">Choose ingredients to avoid</a> in your
             profile to check your shelf for them.
           } @else if (matchCount()) {
@@ -35,6 +40,14 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
                   item.product.name
                 }}</a>
                 <p class="brand">{{ item.product.brand }}</p>
+                @if (item.product.openedAt; as openedAt) {
+                  <p class="dates">
+                    <span>Opened {{ formatDay(openedAt) }}</span>
+                    @if (useByDay(item.product); as useBy) {
+                      &ngsp;<span>Use by {{ formatDay(useBy) }}</span>
+                    }
+                  </p>
+                }
                 @if (item.product.sourceNotes) {
                   <p class="source-data-note">
                     Source note: {{ item.product.sourceNotes }}
@@ -56,8 +69,19 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
           }
         </ul>
       } @else {
-        <glow-async-state emptyMessage="Your shelf is empty." />
-        <a class="button" routerLink="/catalog">Browse the catalog</a>
+        <glow-async-state
+          [loading]="store.loadStatus() === 'loading'"
+          [error]="
+            store.loadStatus() === 'error'
+              ? 'Your shelf could not be loaded. Check your connection.'
+              : ''
+          "
+          emptyMessage="Your shelf is empty."
+          (retry)="store.reload()"
+        />
+        @if (store.loadStatus() === "ready") {
+          <a class="button" routerLink="/catalog">Browse the catalog</a>
+        }
       }
     </section>
   `,
@@ -93,10 +117,15 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         font-weight: 700;
         overflow-wrap: anywhere;
       }
-      .brand {
+      .brand,
+      .dates {
         margin: 0.2rem 0 0;
         color: var(--color-muted);
         font-size: 0.9rem;
+      }
+      .dates span {
+        display: inline-block;
+        margin-right: 0.9rem;
       }
       glow-async-state {
         display: block;
@@ -118,6 +147,8 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
 export class ShelfListComponent {
   readonly store = inject(ShelfStoreService);
   readonly session = inject(SessionService);
+  readonly formatDay = formatDay;
+  readonly useByDay = useByDay;
   private readonly engine = inject(CompatibilityEngineService);
 
   readonly entries = computed(() =>
@@ -130,6 +161,9 @@ export class ShelfListComponent {
     })),
   );
   readonly matchCount = computed(
-    () => this.entries().filter(({ warnings }) => warnings.length).length,
+    () =>
+      this.entries().filter(({ warnings }) =>
+        warnings.some(({ severity }) => severity === "high"),
+      ).length,
   );
 }

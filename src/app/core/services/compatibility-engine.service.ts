@@ -11,6 +11,7 @@ import {
 } from "../models/compatibility.model";
 import { Routine, RoutineSlot, RoutineStep } from "../models/routine.model";
 import { InciParserService } from "./inci-parser.service";
+import { isPastUseBy } from "./shelf-life";
 
 const FACE_BASE_STEPS = new Set<RoutineStep>([
   "moisturizer",
@@ -166,18 +167,22 @@ export class CompatibilityEngineService {
     ];
   }
 
-  /** Checks one product, outside a routine, for ingredients the user avoids. */
+  /** Checks one product, outside a routine: avoided ingredients and expiry. */
   evaluateProduct(
     product: Product,
     excludedAllergens: readonly AllergenCategory[],
+    now: Date = new Date(),
   ): CompatibilityWarning[] {
     const { allergenIngredients } = this.inciParser.parse(
       product.ingredientsRaw,
     );
-    return this.evaluateAllergenExclusions(
-      [{ product, allergenIngredients }],
-      excludedAllergens,
-    );
+    return [
+      ...this.evaluateAllergenExclusions(
+        [{ product, allergenIngredients }],
+        excludedAllergens,
+      ),
+      ...this.evaluatePao([{ product }], now),
+    ];
   }
 
   private parseSlot(slot: RoutineSlot & { product: Product }): ParsedSlot {
@@ -397,51 +402,21 @@ export class CompatibilityEngineService {
   }
 
   private evaluatePao(
-    slots: readonly ParsedSlot[],
+    slots: readonly Pick<ParsedSlot, "product">[],
     now: Date,
   ): CompatibilityWarning[] {
-    return slots.flatMap(({ slot, product }) => {
-      const paoMonths = product.paoMonths;
-      const openedAt = product.openedAt;
-      if (
-        paoMonths == null ||
-        !openedAt ||
-        !Number.isFinite(paoMonths) ||
-        paoMonths <= 0
-      ) {
-        return [];
-      }
-
-      const openedDate = new Date(openedAt);
-      if (Number.isNaN(openedDate.getTime())) return [];
-      const expiry = this.addMonths(openedDate, paoMonths);
-      if (expiry >= now) return [];
-
-      return [
+    return slots
+      .filter(({ product }) => isPastUseBy(product, now))
+      .map(({ product }) =>
         this.warning(
           `expired-pao-${product.id}`,
           "caution",
           "Period after opening passed",
-          `${product.name} is beyond its ${paoMonths} month period after opening.`,
+          `${product.name} is beyond its ${product.paoMonths} month period after opening.`,
           [product.id],
           REFERENCES.pao,
         ),
-      ];
-    });
-  }
-
-  private addMonths(date: Date, months: number): Date {
-    const result = new Date(date);
-    const day = result.getDate();
-    result.setDate(1);
-    result.setMonth(result.getMonth() + months);
-    const lastDay = new Date(
-      result.getFullYear(),
-      result.getMonth() + 1,
-      0,
-    ).getDate();
-    result.setDate(Math.min(day, lastDay));
-    return result;
+      );
   }
 
   private faceStepOrder(step: RoutineStep): number {
