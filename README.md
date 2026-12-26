@@ -4,7 +4,17 @@ GlowLogic is a skincare and makeup companion designed to help people organize th
 
 ## Project status
 
-The Angular application currently includes a Home dashboard with live catalog, shelf, routine, and ingredient-coverage counts; Supabase email/password sign-in/sign-up with persisted session restoration and guarded routes; an initial INCI parser; a sourced compatibility engine; a catalog with URL-bound search/category/price-tier/makeup-step filters; profile allergen exclusions; a global medical-disclaimer/footer; catalog spotlight products on Trending; and an optional-step routine builder. A production account has been created, and the guarded profile route remained available after refresh. The catalog loads the 234-record seed at runtime. Profile exclusions, shelf items, and routines persist through Supabase; the production migrations and owner-scoped RLS policies are applied.
+The Angular application currently includes:
+
+- **Accounts:** Supabase email/password sign-in and sign-up with a display name, restored sessions, and a guarded profile page.
+- **Catalog:** 234 products loaded from the seed file, with search and filters stored in the URL, and a base label (water, silicone, oil, or unknown) on each product.
+- **Shelf:** saved products with notes, an editable opened date, and a use-by date. A product counts as opened on the day it is added until the date is changed.
+- **Routines:** an AM/PM builder with optional skincare and makeup steps and custom products. Saved routines can be edited and deleted.
+- **Ingredient checks:** an INCI parser and a compatibility engine with sourced warnings for active combinations, missing morning SPF, base layering, avoided ingredients, and products past their period after opening.
+- **Profile:** 11 ingredient groups to avoid, checked on the shelf and in routines.
+- **Home and Trending:** Home shows collection counts and ingredient coverage. Trending shows a fixed selection from the catalog, not real popularity data.
+
+Exclusions, shelf items, and routines are stored per account in Supabase with owner-scoped row-level security. Failed loads and saves are reported, and loads can be tried again.
 
 Catalog filters use the `q`, `category`, and `tier` query parameters, so a filtered catalog can be bookmarked or shared.
 
@@ -14,11 +24,11 @@ The app is deployed at [GlowLogic on Vercel](https://glow-logic.vercel.app) with
 
 ### Supabase authentication setup
 
-Email/password sign-in, signup, session restoration, sign-out, and the profile route guard are implemented. Local development uses the ignored `src/environments/environment.ts`; production uses `SUPABASE_URL` and `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY` from Vercel. Production auth is configured, and the Supabase Site URL is `https://glow-logic.vercel.app` with the production and local URLs in the redirect allowlist. A production account was created, the profile route remained accessible after refresh, and sign-out plus fresh account creation were confirmed. A separate fresh sign-in with existing credentials and the phone confirmation-link flow remain to be checked. Never put a secret or service-role key in browser code.
+Email/password sign-in, signup, session restoration, sign-out, and the profile route guard are implemented. Local development uses the ignored `src/environments/environment.ts`; production uses `SUPABASE_URL` and `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY` from Vercel. Production auth is configured, and the Supabase Site URL is `https://glow-logic.vercel.app` with the production and local URLs in the redirect allowlist. A production account was created, the profile route remained accessible after refresh, and sign-out plus fresh account creation were confirmed. The confirmation link was also confirmed to work on a phone. A separate fresh sign-in with existing credentials remains to be checked. Never put a secret or service-role key in browser code.
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API` and its ingredient source remains `Open Beauty Facts (ODbL)`. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. Searches in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) confirmed `RETINAL`, `3-O-ETHYL ASCORBIC ACID`, `RETINOL`, `RETINYL PALMITATE`, and the Tretinoin (INN) record. A full audit of product INCI entries and aliases remains in progress. CosIng is an information database, not regulatory approval for an ingredient or product.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API` and its ingredient source remains `Open Beauty Facts (ODbL)`. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. All 1,316 different ingredient names in the seed, plus the names used by the parser, were searched in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) on 26 December 2026; 1,209 are exact CosIng names. The rest are mostly combined labels (`Aqua/Water`), pigments written with a number and a name, or common and US names, with a few entries that remain unconfirmed. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. CosIng is an information database, not regulatory approval for an ingredient or product.
 
 Thirty-one records previously carried outdated package-verification caveats; they were manually reviewed against INKEEDecoder and use the approved `Incidecoder` source label. The stale caveats and verification flags have been removed.
 
@@ -54,4 +64,14 @@ Compatibility results are informational and should not replace professional advi
 
 This project uses Angular and TypeScript. Run `npm test -- --watch=false` for the configured tests and `npm run build` for a production build. Follow [AGENTS.md](./AGENTS.md) for project conventions and update [DEVLOG.md](./DEVLOG.md) with actual implementation progress.
 
-GitHub Copilot in VS Code has assisted with incremental implementation and testing; Gemini was used for architecture planning and documentation.
+## AI usage disclosure
+
+AI tools wrote a large part of the code in this project. I chose the features and design, gave the tools their tasks, tried out the results, and asked for changes.
+
+| Tool | Used for |
+| --- | --- |
+| GitHub Copilot (VS Code) | **Scaffolding:** Angular setup, environment files, and Vercel deployment. **Features:** first versions of the ingredient parser, routine builder, compatibility warnings, catalog filters, demo login, shelf, and product loading, and later saving shelf items and routines to Supabase. **Data:** product import and Open Beauty Facts scripts, and database migrations. **Tests and documentation** for this work. |
+| Gemini | **Planning:** architecture and documentation. **Data:** first draft of the Open Beauty Facts script, which Copilot then adapted. |
+| Claude Code | **Debugging:** failed saves and loads, ingredient lists read incorrectly, and tests that did not run on a fresh copy. **Features:** editing and deleting routines, more ingredient groups to avoid, shelf warnings, use-by dates, and account names. **Styling:** page design and phone layout. **Data:** checking ingredient names against EU CosIng. **Tests** for this work. |
+
+The agents were directed with [AGENTS.md](./AGENTS.md), the project instruction file with the conventions and approved requirements. It is committed with the code. A short summary is also at the end of [DEVLOG.md](./DEVLOG.md).
