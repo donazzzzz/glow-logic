@@ -102,69 +102,69 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 ## 2026-12-26
 
 - Change request from the professor, two parts: tell the user when saving the shelf fails, and make the tests run on a fresh copy.
-- Part 1, failed saves were silent. The shelf and routines save through one shared service now. If something doesn't save, it undoes the change and shows a message, so the app always matches what's really in the account. Later did the same for loading, because a shelf that failed to load just looked empty. It has a "Try again" button now.
-- Found out a failed load could also delete stuff (clicking one allergy would overwrite the whole saved list), so that's blocked until everything is loaded.
-- Part 2, the tests needed an environment file that only the build creates. They have their own config in angular.json now that doesn't need it.
-- The parser didn't understand Aqua/Water, so only 6 of 234 products counted as water based and 147 were unknown. Fixed, now it's 117 water, 51 silicone, 45 oil, 21 unknown.
-- Coconut oil was "unknown" because lists under 3 ingredients count as incomplete. One pure oil now counts as oil based, which is a small exception to the rule in AGENTS.md.
-- 6 more allergy groups (parabens, sulfates, bee products, dyes, metals, propylene glycol). Ran the migration for it.
-- Finished the CosIng check from 12-24, this time for every ingredient in the catalog (1316 names). 1209 match exactly, the rest are mostly stuff like Aqua/Water or color names. A few I still couldn't confirm.
-- It did find some things: 4 UV filters and a silicone the parser didn't know, 3 typos in the product data, and a lot of fragrance allergens the EU added in 2023 (menthol, vanillin, linalyl acetate...). All added, 2 products get a fragrance warning now that didn't before.
+- Part 1, failed saves were silent. The shelf and routines save through one shared service now, and if something doesn't save it undoes the change and shows a message. Same for loading, because a shelf that failed to load just looked empty. The shelf and the catalog have a "Try again" button now.
+- A failed load could also delete stuff (clicking one allergy would overwrite the whole saved list), so that's blocked until everything is loaded.
+- Part 2, the tests needed an environment file that only the build creates. They have their own config in angular.json now.
+- The parser didn't understand Aqua/Water, so only 6 of 234 products counted as water based and 147 were unknown. Now it's 117 water, 51 silicone, 45 oil, 21 unknown.
+- Coconut oil was "unknown" because lists under 3 ingredients count as incomplete. One pure oil counts as oil based now, a small exception to the rule in AGENTS.md.
+- 6 more allergy groups (parabens, sulfates, bee products, dyes, metals, propylene glycol), and ran the migration for it.
+- Finished the CosIng check from 12-24, for every ingredient in the catalog (1316 names). 1209 match exactly, the rest are mostly stuff like Aqua/Water or color names, and a few I couldn't confirm.
+- It found 4 UV filters and a silicone the parser didn't know, 3 typos in the product data, and a lot of fragrance allergens the EU added in 2023 (menthol, vanillin, linalyl acetate...). All added, 2 more products get a fragrance warning now.
 - Left benzyl alcohol out of the fragrance group even though it's on the EU list, because it's mostly there as a preservative.
-- Allergy warnings show on the shelf too now, not only in routines.
-- Saved routines can be edited and deleted.
+- Allergy warnings show on the shelf too, and saved routines can be edited and deleted.
 - Expiry warnings actually work. The check was there the whole time but you couldn't enter an opened date anywhere. Now it's the day you add the product and you can change it.
 - Sign up asks for a name, it shows in the side menu. Sign out moved to profile.
+- After logging in you land on Profile, so you can pick your allergies right away. The proposal had it going back to the page you came from, but this is simpler and better for a new account.
 - Took the "Not Medical Advice" card off profile and routines since it's already in the footer on every page.
-- Front end/css changes: all pages match Home now, fixed the phone layout, base color dots on product cards, rounded corners, button and warning colors. Catalog shows 24 products at a time because it was way too long on a phone.
-- Went over the 500 kB limit while doing the css, moved the Home styles out of the global file and it's just under again (499 kB).
-- Asked the professor about removing Trending, he said to keep it since it already works. So only the products changed: it was just the first 12 skincare ones, now it's one popular product for each routine step (15).
-- Picked those with Claude Code from what we could find online: mostly Amazon US sales estimates from ASINSIGHT (July and August 2026). Foundation, blush, bronzer and lips are based on brand or Sephora numbers instead, because the Amazon lists didn't really cover ours. It's a fixed list, so it won't update by itself.
+- Front end/css: all pages match Home now, fixed the phone layout, base color dots on product cards, rounded corners, button and warning colors. Catalog shows 24 products at a time because it was way too long on a phone.
+- That went over the 500 kB limit, so I moved the Home styles out of the global file and it's just under again (499 kB).
+- Asked the professor about removing Trending, he said to keep it since it already works. It was just the first 12 skincare products, now it's one popular product for each routine step (15).
+- Picked those with Claude Code, mostly from Amazon US sales estimates on ASINSIGHT (July and August 2026). Foundation, blush, bronzer and lips use brand or Sephora numbers, because the Amazon lists didn't really cover ours. It's a fixed list, so it won't update by itself.
 - Catalog has the two filters from the proposal that were still missing: base, and hiding products with ingredients I avoid. Both are in the URL (?base= and ?allergySafe=true).
+- The hide filter also hides products with no ingredient list, because nothing was checked there. If your allergies didn't load it says so instead of pretending it filtered.
 - Products with something you avoid get a red High Risk box in the catalog and on Trending, it opens to show the exact ingredients and the source.
-- The hide filter also hides products with no ingredient list, because nothing was checked there so it can't be called safe. If your allergies didn't load it says so instead of pretending it filtered.
-- Dropped the skin type setting from my proposal. None of the checks use it, they only look at the ingredients and what was marked as avoided, so it would just be a field that does nothing. Making it useful would need new rules with sources for each skin type, and there's no need to do that properly.
-- Catalog has a "Try again" button now too if the products don't load.
-- After logging in (or confirming a new account) you land on Profile instead of Home, so you can pick your allergies right away. The proposal had it going back to the page you came from, but this is simpler and more useful for a new account.
-- Skipped page numbers in the catalog link (?page=1 in the proposal), the "Show more" button already does that job.
-- Did the first nice to have, safe alternatives. When a routine has a warning it suggests up to 3 products from the catalog for that step, with a button to swap them in. It puts each product into the routine and runs the normal checks again, so there's no second set of rules.
+- Dropped two things from my proposal: the skin type setting, because none of the checks use it and it would need new rules with sources, and page numbers in the catalog link, because "Show more" already does that.
+- First nice to have, safe alternatives. When a routine has a warning it suggests up to 3 catalog products for that step, with a button to swap them in. It runs the normal checks again with each product, so there's no second set of rules.
 - Eyes, lips and bronzer steps mix different things, so it only suggests the same kind of product there (a mascara for a mascara, not a brow gel).
-- It was slow on a full routine because it kept reading the same ingredient lists over and over, so it remembers them now.
-- Second nice to have, saved routines have a Print button. It prints a checklist with only the steps you use, no menu or forms, and you can save it as a PDF to send to someone. With all 15 steps the last line went to a second page, so I made the spacing smaller.
-- Clicking "Use this" in the alternatives made the page jump up to the warnings. Now it stays where you were.
-- Checked accessibility. Grey text and the focus outline were a bit too light so I made them slightly darker, every page has its own tab title now, and with the menu open Tab stays inside it. Also fixed the names screen readers get for the "Use this" buttons. Automatic check (axe) finds nothing now.
+- It was slow on a full routine because it kept reading the same ingredient lists, so it remembers them now. "Use this" also made the page jump up to the warnings, now it stays where you were.
+- Second nice to have, saved routines have a Print button. It prints a checklist with only the steps you use, and you can save it as a PDF to send to someone.
+- Checked accessibility. Made the grey text and focus outline slightly darker, every page has its own tab title, Tab stays inside the open menu, and the "Use this" buttons have better names for screen readers. Automatic check (axe) finds nothing now.
 - 152 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
 
 ## 2026-12-27
 
-- Professor's feedback: a lot of the products labelled Open Beauty Facts can't be found there. The label was already on every product before there were any ingredient lists, and my cleanup on 12-23 turned some notes with the real source into plain "Open Beauty Facts".
+- Professor's feedback: a lot of the products labelled Open Beauty Facts can't be found there. The label was on every product before there were any ingredient lists, and my cleanup on 12-23 turned some notes with the real source into plain "Open Beauty Facts".
 - **The ingredient lists are finally accurate.** 229 of the 234 match the product's page by at least 80%, and 153 of those match completely. The other 5 are the coconut oil (just one ingredient) and 4 lists from my earlier notes.
-- Checked all 234 lists with Claude Code against Open Beauty Facts and Incidecoder, and the ones that weren't there against the brands' own sites and a few others. Some sites block scripts, so not everything could be checked there. A site only gets the credit if the same product is there and at least 80% of the ingredients match.
-- Where they're really from: 165 Incidecoder, 35 Open Beauty Facts (it was 184, I mixed them up), 18 the brand's own site, 1 Skinsort and 15 "Manually added". 14 of those have the real source in the note, the last one is just coconut oil.
-- Replaced 25 lists that were incomplete or didn't match the product's page. That changed some warnings too, for example Maybelline Lifter Gloss has fragrance now.
+- Checked all 234 with Claude Code against Open Beauty Facts and Incidecoder, then the brands' own sites and a few others. Some sites block scripts, so not everything could be checked there. A site only gets the credit if the same product is there and at least 80% of the ingredients match.
+- Where they're really from: 165 Incidecoder, 35 Open Beauty Facts (it was 184, I mixed them up), 18 the brand's own site, 1 Skinsort and 15 "Manually added" (14 have the real source in the note, the last one is the coconut oil). The result for every product is in supabase/seed/source-check.csv, with a link for all except 5.
+- Replaced 25 lists that were incomplete or didn't match. That changed some warnings too, for example Maybelline Lifter Gloss has fragrance now.
 - Renamed 3 products to the one their list really belongs to: the NARS foundation is Natural Matte, the Armani one is the newer Natural Glow Blurring, and the Tretin cream is actually A-Ret Tretinoin Gel.
-- Checked the last 5 by hand and found 4. The KIKO lip gloss got a new list. The Garnier toner and the KIKO lip pencil had the wrong name, and the Catrice blush was discontinued so it's the Marbled Blush now. The Malena lip liner isn't anywhere online, so I switched it with the Catrice Plumping Lip Liner.
-- Suggested alternatives go by product name, so "lip pencil" counts as a lip liner now too (for the renamed KIKO one).
+- Checked the last 5 by hand and found 4. The KIKO lip gloss got a new list, the Garnier toner and the KIKO lip pencil had the wrong name, and the Catrice blush was discontinued so it's the Marbled Blush now. The Malena lip liner isn't anywhere online, so I switched it with the Catrice Plumping Lip Liner.
+- Suggested alternatives go by product name, so "lip pencil" counts as a lip liner now too.
 - The app doesn't fall back to Open Beauty Facts anymore when a product has no source, and Incidecoder is in the footer.
-- The result for every product is in supabase/seed/source-check.csv, with a link to the page for all except 5.
+- Checked the new ingredient names in CosIng too, now 1218 of 1327 match exactly. Found and fixed 2 misspelled ones (Tocopheryl Acetate and Caprylic/Capric Triglyceride).
 - The products table was never created in Supabase, only the ones for accounts. The app reads the catalog from the JSON file anyway, so I left it like that.
-- Checked the new ingredient names from these lists in CosIng too. It's 1327 names now and 1218 match exactly. That found 2 misspelled ones (Tocopheryl Acetate and Caprylic/Capric Triglyceride), fixed both.
-- Signed in again with an existing account on the live site too, that was the last login check left.
-- Professor also said the templates should be in their own HTML files, so I moved all 16 out of the components, a few at a time. Nothing changed in how the app looks or works, I compared the build before and after each group.
-- Split the routine page into smaller components: saved routines, the warnings with the alternatives, and one step (it was written out twice, for skincare and makeup). The page keeps the routine itself and the parts tell it what was clicked. It was 795 lines with the template inside, now it's 330 plus a 132-line template. Compared it with the old version in the browser on desktop and phone width and it looks and works the same.
-- "Add a custom product" was stretching the other steps in its row. Fixing the stretch still left a big empty space next to it, so now it opens as a small panel over the page and nothing moves. It closes after the product is used or when you go to another field.
+- Signed in again with an existing account on the live site, that was the last login check left.
+- Professor also said the templates should be in their own HTML files, so I moved all 16 out of the components. Compared the build before and after each group, nothing changed in how the app looks or works.
+- Split the routine page into smaller components: saved routines, the warnings with the alternatives, and one step (it was written out twice, for skincare and makeup). It was 795 lines with the template inside, now it's 330 plus a 132-line template. Compared it with the old version on desktop and phone width and it works the same.
+- "Add a custom product" was stretching the other steps in its row, and fixing that still left a big empty space. Now it opens as a small panel over the page and closes after the product is used or when you go to another field.
 - 154 tests passing, build ok.
 
 ## 2026-12-27 (later session)
 
-- Fixed printing a saved routine. On my phone, turning the preview to landscape showed the normal page instead of the checklist, and it didn't come back. The page removed the checklist as soon as the browser said printing was over, and it looks like phones say that every time the preview is redrawn. Now it stays until you touch the page or press a key.
-- A full routine went to a second page in landscape, so skincare and makeup are next to each other there.
-- Tried it on real phones after the push. Turning the preview works on both now, but the iPhone still had one long column on 2 pages in landscape, and Android printed an empty second page.
-- iPhone: Safari decides what's landscape from the screen and not the paper. The checklist goes by how wide the paper is now, and the text is a bit smaller.
-- Empty page: the app was always at least one full screen tall, also on paper. Firefox on the computer did the same thing. Took that out for printing.
-- My first check used the wrong font because the test browser had no internet, so that one didn't count for much. Did it again with the real fonts in Chromium, Firefox and WebKit (what Safari uses), with all 15 steps and the longest names on A4 and Letter. Always one page. Still have to try the second fix on the phones.
+- Fixed printing a saved routine. Turning the preview to landscape on my phone showed the normal page instead of the checklist, and it didn't come back. The page removed the checklist as soon as the browser said printing was over, and phones seem to say that while the preview is still open. Now it stays until you touch the page or press a key.
+- A full routine took 2 pages in landscape, so skincare and makeup are next to each other there.
+- After the push I noticed two more mistakes on real phones. The iPhone still had one long column on 2 pages, because Safari decides what's landscape from the screen and not the paper. It goes by the width of the paper now, with slightly smaller text. Android had an empty second page, because the app was always at least one full screen tall, also on paper.
+- The first check used the wrong font (the test browser had no internet), so it was done again with the real ones in Chromium, Firefox and WebKit (what Safari uses). All 15 steps with the longest names fit on one page, on A4 and Letter. Tried it on both phones and it works now.
 - Removed a few css lines that did nothing, to stay under the 500 kB limit.
-- 155 tests passing, build ok.
+- Professor's feedback: ran the parser over all 234 products. 115 are water based, 52 silicone, 44 oil and 23 unknown. Most of the 23 make sense, they're powders and blushes that start with talc or mica, or sprays that start with alcohol or gas.
+- 936 of the 1327 ingredient names are "unknown", which only means none of the rules use them. The most common ones are glycerin (in 130 products), phenoxyethanol (123) and tocopherol (105).
+- It's a test (inci-parser.catalog.spec.ts) that prints the report and fails if either number goes up.
+- Then went through the unknown names and looked up what they do in CosIng. The parser was missing some silicone resins (one of them, trimethylsiloxysilicate, is in 26 products) and 43 oils, esters and waxes. Added those, and French names like "cire de candelilla".
+- That changed the base of 6 products: the NARS foundation, the Physicians Formula bronzer and 3 lip liners are silicone now, and the Golden Rose lip liner is oil. 21 products are still unknown.
+- 80 common ones are unknown on purpose, like glycerin, preservatives and pigments. They're listed in the test with what they do, and it fails if a new common one shows up that nobody looked at.
+- Left citric acid and ascorbyl palmitate out of the acids and vitamin C. In CosIng one is for the pH and the other is an antioxidant, so they would only give false warnings.
+- 162 tests passing, build ok.
 
 ## AI usage
 
@@ -172,6 +172,6 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page and fixed the printing.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page, fixed the printing, and ran the parser over the whole catalog and added what it was missing.
 - What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.
