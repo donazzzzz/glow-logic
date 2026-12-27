@@ -20,54 +20,14 @@
     />
   }
   @if (savedRoutines().length || listMessage()) {
-    <section class="saved-routines" aria-labelledby="saved-title">
-      <h2 id="saved-title">Saved routines</h2>
-      <p role="status">{{ listMessage() }}</p>
-      @if (savedRoutines().length) {
-        <p class="section-hint">
-          Print a routine as a checklist to keep by your bathroom mirror, or
-          save it as a PDF to share.
-        </p>
-      }
-      <ul>
-        @for (routine of savedRoutines(); track routine.id) {
-          <li>
-            <span class="routine-summary">
-              <strong>{{ routine.name }}</strong> ·
-              {{ routine.period === "am" ? "Morning" : "Evening" }}
-            </span>
-            <span class="routine-actions">
-              <button
-                type="button"
-                class="button secondary"
-                [attr.aria-label]="'Edit ' + routine.name"
-                [disabled]="saving()"
-                (click)="editRoutine(routine, routineNameInput)"
-              >
-                Edit
-              </button>
-              <button
-                type="button"
-                class="button secondary"
-                [attr.aria-label]="'Print ' + routine.name"
-                (click)="printRoutine(routine)"
-              >
-                Print
-              </button>
-              <button
-                type="button"
-                class="button danger"
-                [attr.aria-label]="'Delete ' + routine.name"
-                [disabled]="saving()"
-                (click)="deleteRoutine(routine)"
-              >
-                Delete
-              </button>
-            </span>
-          </li>
-        }
-      </ul>
-    </section>
+    <glow-saved-routines
+      [routines]="savedRoutines()"
+      [message]="listMessage()"
+      [saving]="saving()"
+      (edit)="editRoutine($event, routineNameInput)"
+      (print)="printRoutine($event)"
+      (remove)="deleteRoutine($event)"
+    />
   }
 
   <form class="routine-form" (submit)="$event.preventDefault(); saveRoutine()">

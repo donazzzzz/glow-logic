@@ -26,6 +26,7 @@ import { AsyncStateComponent } from "../../shared/async-state/async-state.compon
 import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
 import { RoutineAlternativesComponent } from "./routine-alternatives.component";
 import { RoutineSheetComponent } from "./routine-sheet.component";
+import { SavedRoutinesComponent } from "./saved-routines.component";
 
 @Component({
   selector: "glow-routines",
@@ -36,6 +37,7 @@ import { RoutineSheetComponent } from "./routine-sheet.component";
     WarningListComponent,
     RoutineAlternativesComponent,
     RoutineSheetComponent,
+    SavedRoutinesComponent,
   ],
   host: { "(window:afterprint)": "printedRoutine.set(null)" },
   templateUrl: "./routines.component.html",
@@ -53,8 +55,7 @@ import { RoutineSheetComponent } from "./routine-sheet.component";
         color: var(--color-muted);
       }
       .routine-form,
-      .diagnostics,
-      .saved-routines {
+      .diagnostics {
         padding: 1.25rem;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
@@ -152,36 +153,11 @@ import { RoutineSheetComponent } from "./routine-sheet.component";
       .editing-note p {
         margin: 0;
       }
-      .saved-routines li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid var(--color-border);
-      }
-      .routine-summary {
-        min-width: 0;
-        overflow-wrap: anywhere;
-      }
-      .routine-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
       .empty-catalog {
         padding: 0.85rem;
         border-left: 4px solid var(--color-brand-dark);
         border-radius: var(--radius);
         background: var(--color-accent-soft);
-      }
-      .saved-routines ul {
-        display: grid;
-        gap: 0.75rem;
-        margin: 0;
-        padding: 0;
-        list-style: none;
       }
       @media print {
         .not-printed {
@@ -190,8 +166,7 @@ import { RoutineSheetComponent } from "./routine-sheet.component";
       }
       @media (max-width: 38rem) {
         .routine-form,
-        .diagnostics,
-        .saved-routines {
+        .diagnostics {
           padding: 1rem;
         }
       }

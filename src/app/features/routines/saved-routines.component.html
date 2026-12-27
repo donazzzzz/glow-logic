@@ -1,0 +1,48 @@
+<section class="saved-routines" aria-labelledby="saved-title">
+  <h2 id="saved-title">Saved routines</h2>
+  <p role="status">{{ message() }}</p>
+  @if (routines().length) {
+    <p class="section-hint">
+      Print a routine as a checklist to keep by your bathroom mirror, or save it
+      as a PDF to share.
+    </p>
+  }
+  <ul>
+    @for (routine of routines(); track routine.id) {
+      <li>
+        <span class="routine-summary">
+          <strong>{{ routine.name }}</strong> ·
+          {{ routine.period === "am" ? "Morning" : "Evening" }}
+        </span>
+        <span class="routine-actions">
+          <button
+            type="button"
+            class="button secondary"
+            [attr.aria-label]="'Edit ' + routine.name"
+            [disabled]="saving()"
+            (click)="edit.emit(routine)"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            class="button secondary"
+            [attr.aria-label]="'Print ' + routine.name"
+            (click)="print.emit(routine)"
+          >
+            Print
+          </button>
+          <button
+            type="button"
+            class="button danger"
+            [attr.aria-label]="'Delete ' + routine.name"
+            [disabled]="saving()"
+            (click)="remove.emit(routine)"
+          >
+            Delete
+          </button>
+        </span>
+      </li>
+    }
+  </ul>
+</section>
