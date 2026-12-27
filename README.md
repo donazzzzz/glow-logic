@@ -40,13 +40,13 @@ The catalog has 234 products in `supabase/seed/products.json`. Each one is label
 | Manually added | 15 |
 | [Skinsort](https://skinsort.com) | 1 |
 
-INKEEDecoder is the new name of Incidecoder. The product data still uses the old name, and the old `incidecoder.com` links redirect to the new site.
+The product data still uses INKEEDecoder's old name. Benefit Hoola Matte Bronzer is the only product with two sources: the product comes from the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json) and its ingredient list from INKEEDecoder.
 
-**All 234 ingredient lists were checked in December 2026.** 229 match the product's page by at least 80%, 153 of them completely. The other 5 are a single-ingredient oil and 4 lists from earlier notes. A site is credited only if the same product is there and at least 80% of the ingredients match. `Manually added` products name the real source in their source note, except for one single-ingredient oil. The result for each product, with a link for all except 5, is in [source-check.csv](./supabase/seed/source-check.csv).
+**Ingredient lists:** all 234 were checked in December 2026. 229 match a page for the same product by at least 80%, 153 of them completely. The other 5 are a single-ingredient oil and 4 lists from earlier notes. `Manually added` products name the real source in their source note, except for the oil. The result for each product is in [source-check.csv](./supabase/seed/source-check.csv).
 
-In the seed file, `dataSource` is the source of the product and `ingredientsSource` is the source of its ingredient list, when the two are different. That is only the case for Benefit Hoola Matte Bronzer, which comes from the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json).
+**Ingredient names:** of 1,326 different names, 1,218 are exact matches in the [EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced). Another 102 are other ways to write an official name, such as `Aqua/Water`, matched with the [EU glossary](https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj). The other 6 could not be confirmed. All 108 are listed in [cosing-check.csv](./supabase/seed/cosing-check.csv).
 
-Ingredient names were checked against the [EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) in December 2026. Of 1,327 different names, 1,218 are exact matches. The rest are mostly combined labels (`Aqua/Water`), pigments, and common or US names, and a few could not be confirmed. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. A CosIng entry does not mean that an ingredient is approved.
+**Fragrance allergens** follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative.
 
 ### Adding Open Beauty Facts ingredient lists
 
