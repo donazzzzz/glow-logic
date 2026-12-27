@@ -172,7 +172,9 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Compared the old and new versions on all 234 products and 20,000 random routines, and the results are the same.
 - Went back to the 108 ingredient names that didn't match CosIng. CosIng's search was blocked this time, so Claude Code used the EU's official list of names. 102 are just another way to write an official name, like Red 7 for CI 15850, and 6 are still not confirmed. Made several attempts at those 6 (CosIng, the EU list, similar spellings, and a web search for most of them), but to no avail. All 108 are in supabase/seed/cosing-check.csv.
 - That showed the parser didn't know retinoic acid, the official name of tretinoin. Added it as a retinoid, with a test. No catalog product has it, only a custom one could.
-- 171 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
+- Last check of accessibility and sources with Claude Code. The automatic check (axe) finds nothing on any page, in light and night mode, on computer and phone width. Everything can be reached with Tab too.
+- The footer only credited Open Beauty Facts and INKEEDecoder, so I had Skinsort, Makeup API and the brand and store websites added, with a link to the Open Database License.
+- 171 tests passing, build ok. It's 497 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
 
 ## AI usage
 
