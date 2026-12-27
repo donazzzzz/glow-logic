@@ -138,14 +138,18 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 ## 2026-12-27
 
 - Professor's feedback: a lot of the products labelled Open Beauty Facts can't be found there. The label was already on every product before there were any ingredient lists, and my cleanup on 12-23 turned some notes with the real source into plain "Open Beauty Facts".
-- Checked all 234 lists with Claude Code against Open Beauty Facts, Incidecoder, Skinsort and the brands' own sites. A site only gets the credit if the same product is there and at least 80% of the ingredients match.
-- Where they're really from: 160 Incidecoder, 35 Open Beauty Facts (it was 184, I mixed them up), 18 the brand's own site, 1 Skinsort and 20 "Manually added", mostly from other sites that are named in the source note.
-- Replaced 20 lists that were incomplete or didn't match the product's page. That changed some warnings too, for example Maybelline Lifter Gloss has fragrance now.
+- **The ingredient lists are finally accurate.** 229 of the 234 match the product's page by at least 80%, and 153 of those match completely. The other 5 are the coconut oil (just one ingredient) and 4 lists from my earlier notes.
+- Checked all 234 lists with Claude Code against Open Beauty Facts and Incidecoder, and the ones that weren't there against the brands' own sites and a few others. Some sites block scripts, so not everything could be checked there. A site only gets the credit if the same product is there and at least 80% of the ingredients match.
+- Where they're really from: 165 Incidecoder, 35 Open Beauty Facts (it was 184, I mixed them up), 18 the brand's own site, 1 Skinsort and 15 "Manually added". 14 of those have the real source in the note, the last one is just coconut oil.
+- Replaced 25 lists that were incomplete or didn't match the product's page. That changed some warnings too, for example Maybelline Lifter Gloss has fragrance now.
 - Renamed 3 products to the one their list really belongs to: the NARS foundation is Natural Matte, the Armani one is the newer Natural Glow Blurring, and the Tretin cream is actually A-Ret Tretinoin Gel.
-- Checked the last 5 by hand and found 4. The Garnier toner and the KIKO lip pencil had the wrong name, and the Catrice blush was discontinued so it's the Marbled Blush now. The Malena lip liner isn't anywhere online, so I switched it with the Catrice Plumping Lip Liner.
+- Checked the last 5 by hand and found 4. The KIKO lip gloss got a new list. The Garnier toner and the KIKO lip pencil had the wrong name, and the Catrice blush was discontinued so it's the Marbled Blush now. The Malena lip liner isn't anywhere online, so I switched it with the Catrice Plumping Lip Liner.
 - Suggested alternatives go by product name, so "lip pencil" counts as a lip liner now too (for the renamed KIKO one).
 - The app doesn't fall back to Open Beauty Facts anymore when a product has no source, and Incidecoder is in the footer.
-- Every product with its match and link is in supabase/seed/source-check.csv.
+- The result for every product is in supabase/seed/source-check.csv, with a link to the page for all except 5.
+- The products table was never created in Supabase, only the ones for accounts. The app reads the catalog from the JSON file anyway, so I left it like that.
+- Checked the new ingredient names from these lists in CosIng too. It's 1327 names now and 1218 match exactly. That found 2 misspelled ones (Tocopheryl Acetate and Caprylic/Capric Triglyceride), fixed both.
+- Signed in again with an existing account on the live site too, that was the last login check left.
 - 153 tests passing, build ok.
 
 ## AI usage
@@ -154,6 +158,6 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code (December 26 and 27): pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels and replaced 20 of the lists.
-- What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand and ran the migrations in Supabase.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists and made the lip pencil fix.
+- What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.
