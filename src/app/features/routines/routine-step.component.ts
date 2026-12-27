@@ -25,6 +25,7 @@ export interface CustomDraft {
     `
       :host {
         display: grid;
+        align-content: start;
         gap: 0.4rem;
       }
       .step-label {
