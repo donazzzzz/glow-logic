@@ -19,41 +19,47 @@
     </option>
   }
 </select>
-<details class="custom-entry">
+<details
+  #customEntry
+  class="custom-entry"
+  (focusout)="leaveCustomEntry(customEntry, $event.relatedTarget)"
+>
   <summary>Add a custom product</summary>
-  <label>
-    Product name
-    <input
-      #nameInput
-      type="text"
-      [value]="draft().name"
-      (input)="
-        draftChange.emit({
-          name: nameInput.value,
-          ingredients: ingredientsInput.value,
-        })
-      "
-    />
-  </label>
-  <label>
-    Ingredients (optional)
-    <textarea
-      #ingredientsInput
-      [value]="draft().ingredients"
-      (input)="
-        draftChange.emit({
-          name: nameInput.value,
-          ingredients: ingredientsInput.value,
-        })
-      "
-    ></textarea>
-  </label>
-  <button
-    type="button"
-    class="button secondary"
-    [disabled]="!draft().name.trim()"
-    (click)="useCustom.emit()"
-  >
-    Use custom {{ step().label }} product
-  </button>
+  <div class="custom-form">
+    <label>
+      Product name
+      <input
+        #nameInput
+        type="text"
+        [value]="draft().name"
+        (input)="
+          draftChange.emit({
+            name: nameInput.value,
+            ingredients: ingredientsInput.value,
+          })
+        "
+      />
+    </label>
+    <label>
+      Ingredients (optional)
+      <textarea
+        #ingredientsInput
+        [value]="draft().ingredients"
+        (input)="
+          draftChange.emit({
+            name: nameInput.value,
+            ingredients: ingredientsInput.value,
+          })
+        "
+      ></textarea>
+    </label>
+    <button
+      type="button"
+      class="button secondary"
+      [disabled]="!draft().name.trim()"
+      (click)="useCustom.emit(); productSelect.focus()"
+    >
+      Use custom {{ step().label }} product
+    </button>
+  </div>
 </details>

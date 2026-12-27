@@ -152,8 +152,8 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Signed in again with an existing account on the live site too, that was the last login check left.
 - Professor also said the templates should be in their own HTML files, so I moved all 16 out of the components, a few at a time. Nothing changed in how the app looks or works, I compared the build before and after each group.
 - Split the routine page into smaller components: saved routines, the warnings with the alternatives, and one step (it was written out twice, for skincare and makeup). The page keeps the routine itself and the parts tell it what was clicked. It was 795 lines with the template inside, now it's 330 plus a 132-line template. Compared it with the old version in the browser on desktop and phone width and it looks and works the same.
-- Fixed the dropdowns getting stretched when "Add a custom product" was open in the same row, and the fields in that form were stuck together.
-- 153 tests passing, build ok.
+- "Add a custom product" was stretching the other steps in its row. Fixing the stretch still left a big empty space next to it, so now it opens as a small panel over the page and nothing moves. It closes after the product is used or when you go to another field.
+- 154 tests passing, build ok.
 
 ## AI usage
 

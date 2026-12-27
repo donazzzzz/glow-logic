@@ -37,9 +37,8 @@ export interface CustomDraft {
         font-weight: 400;
       }
       .custom-entry {
-        display: grid;
-        gap: 0.65rem;
-        margin-top: 0.5rem;
+        position: relative;
+        margin: 0.5rem 0 0.65rem;
       }
       .custom-entry summary {
         padding: 0.65rem 0;
@@ -47,18 +46,29 @@ export interface CustomDraft {
         cursor: pointer;
         font-weight: 600;
       }
-      .custom-entry label {
+      /* Opens over the page, so the steps around it stay where they are. */
+      .custom-form {
+        position: absolute;
+        z-index: 10;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 0.65rem;
+        padding: 0.85rem;
+        border: 1px solid var(--color-control-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        box-shadow: 0 0.5rem 2rem rgb(17 34 27 / 22%);
+      }
+      .custom-form label {
         display: grid;
         gap: 0.35rem;
-        margin-bottom: 0.65rem;
         font-size: 0.9rem;
       }
-      .custom-entry textarea {
+      .custom-form textarea {
         min-height: 5rem;
         resize: vertical;
-      }
-      .custom-entry .button {
-        justify-self: start;
       }
     `,
   ],
@@ -91,5 +101,10 @@ export class RoutineStepComponent {
     this.productChange.emit(
       this.catalog.products().find((product) => product.id === id) ?? null,
     );
+  }
+
+  /** Closes the custom product form when the focus moves out of it. */
+  leaveCustomEntry(entry: HTMLDetailsElement, next: EventTarget | null): void {
+    if (next instanceof Node && !entry.contains(next)) entry.open = false;
   }
 }

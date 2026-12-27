@@ -169,6 +169,33 @@ describe("RoutinesComponent", () => {
     });
   });
 
+  it("closes the custom product form after it is used or left", () => {
+    const fixture = TestBed.createComponent(RoutinesComponent);
+    fixture.componentInstance.customDrafts.set({
+      lips: { name: "Custom lip balm", ingredients: "" },
+    });
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    const select = page.querySelector<HTMLSelectElement>("#step-lips")!;
+    const form = select.parentElement!.querySelector("details")!;
+
+    form.open = true;
+    form.querySelector("input")!.focus();
+    form.querySelector("textarea")!.focus();
+    expect(form.open).toBe(true);
+    page.querySelector<HTMLElement>("#step-blush")!.focus();
+    expect(form.open).toBe(false);
+
+    form.open = true;
+    const use = form.querySelector("button")!;
+    use.focus();
+    use.click();
+    fixture.detectChanges();
+    expect(form.open).toBe(false);
+    expect(document.activeElement).toBe(select);
+    expect(select.selectedOptions[0].textContent).toContain("Custom lip balm");
+  });
+
   it("renders warning icons and visible severity text for allergen matches", () => {
     const fixture = TestBed.createComponent(RoutinesComponent);
     const component = fixture.componentInstance;
