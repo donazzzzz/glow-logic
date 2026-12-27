@@ -23,7 +23,10 @@ import { AsyncStateComponent } from "../../shared/async-state/async-state.compon
 import { AlternativeChoice } from "./routine-alternatives.component";
 import { RoutineDiagnosticsComponent } from "./routine-diagnostics.component";
 import { RoutineSheetComponent } from "./routine-sheet.component";
+import { CustomDraft, RoutineStepComponent } from "./routine-step.component";
 import { SavedRoutinesComponent } from "./saved-routines.component";
+
+const EMPTY_DRAFT: CustomDraft = { name: "", ingredients: "" };
 
 @Component({
   selector: "glow-routines",
@@ -33,6 +36,7 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
     AsyncStateComponent,
     RoutineDiagnosticsComponent,
     RoutineSheetComponent,
+    RoutineStepComponent,
     SavedRoutinesComponent,
   ],
   host: { "(window:afterprint)": "printedRoutine.set(null)" },
@@ -90,41 +94,11 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
         color: var(--color-muted);
         font-size: 0.9rem;
       }
-      .step-slot,
       .routine-details label {
         display: grid;
         gap: 0.4rem;
       }
-      .step-label {
-        font-weight: 600;
-      }
-      .optional {
-        color: var(--color-muted);
-        font-size: 0.85rem;
-        font-weight: 400;
-      }
-      .custom-entry {
-        display: grid;
-        gap: 0.65rem;
-        margin-top: 0.5rem;
-      }
-      .custom-entry summary {
-        padding: 0.65rem 0;
-        color: var(--color-brand-dark);
-        cursor: pointer;
-        font-weight: 600;
-      }
-      .custom-entry label {
-        display: grid;
-        gap: 0.35rem;
-        font-size: 0.9rem;
-      }
-      .custom-entry textarea {
-        min-height: 5rem;
-        resize: vertical;
-      }
-      .routine-form > .button,
-      .custom-entry .button {
+      .routine-form > .button {
         justify-self: start;
       }
       .editing-note {
@@ -183,9 +157,7 @@ export class RoutinesComponent {
   readonly listMessage = signal("");
   readonly printedRoutine = signal<Routine | null>(null);
   readonly swapMessage = signal("");
-  readonly customDrafts = signal<
-    Partial<Record<RoutineStep, { name: string; ingredients: string }>>
-  >({});
+  readonly customDrafts = signal<Partial<Record<RoutineStep, CustomDraft>>>({});
   readonly assignedProductCount = computed(
     () => this.slots().filter((slot) => slot.product !== null).length,
   );
@@ -203,31 +175,16 @@ export class RoutinesComponent {
   /** The form contents when it was last empty, loaded or saved. */
   private cleanForm = JSON.stringify(this.currentRoutine());
 
-  productsForStep(step: RoutineStep): Product[] {
-    return this.catalog
-      .products()
-      .filter((product) => product.routineStep === step);
+  productFor(step: RoutineStep): Product | null {
+    return this.slots().find((slot) => slot.step === step)?.product ?? null;
   }
 
-  selectedProductId(step: RoutineStep): string {
-    return this.slots().find((slot) => slot.step === step)?.product?.id ?? "";
+  draftFor(step: RoutineStep): CustomDraft {
+    return this.customDrafts()[step] ?? EMPTY_DRAFT;
   }
 
-  /** An assigned product that is not in the catalog, such as a custom one. */
-  unlistedProduct(step: RoutineStep): Product | null {
-    const product = this.slots().find((slot) => slot.step === step)?.product;
-    return product &&
-      !this.productsForStep(step).some(({ id }) => id === product.id)
-      ? product
-      : null;
-  }
-
-  setSlotProduct(step: RoutineStep, event: Event): void {
-    const target = event.target;
-    if (!(target instanceof HTMLSelectElement)) return;
-    const product =
-      this.catalog.products().find((item) => item.id === target.value) ?? null;
-    this.assignProduct(step, product);
+  setDraft(step: RoutineStep, draft: CustomDraft): void {
+    this.customDrafts.update((drafts) => ({ ...drafts, [step]: draft }));
   }
 
   /** Puts the chosen alternative in the routine and redraws the page. */
@@ -239,7 +196,7 @@ export class RoutinesComponent {
     this.changeDetector.detectChanges();
   }
 
-  private assignProduct(step: RoutineStep, product: Product | null): void {
+  assignProduct(step: RoutineStep, product: Product | null): void {
     this.slots.update((slots) =>
       slots.map((slot) => (slot.step === step ? { ...slot, product } : slot)),
     );
@@ -247,40 +204,9 @@ export class RoutinesComponent {
     this.swapMessage.set("");
   }
 
-  customName(step: RoutineStep): string {
-    return this.customDrafts()[step]?.name ?? "";
-  }
-
-  customIngredients(step: RoutineStep): string {
-    return this.customDrafts()[step]?.ingredients ?? "";
-  }
-
-  setCustomDraft(
-    step: RoutineStep,
-    field: "name" | "ingredients",
-    event: Event,
-  ): void {
-    const target = event.target;
-    if (!(
-      target instanceof HTMLInputElement ||
-      target instanceof HTMLTextAreaElement
-    )) {
-      return;
-    }
-
-    this.customDrafts.update((drafts) => ({
-      ...drafts,
-      [step]: {
-        name: drafts[step]?.name ?? "",
-        ingredients: drafts[step]?.ingredients ?? "",
-        [field]: target.value,
-      },
-    }));
-  }
-
   assignCustomProduct(step: RoutineStep): void {
-    const draft = this.customDrafts()[step];
-    if (!draft?.name.trim()) return;
+    const draft = this.draftFor(step);
+    if (!draft.name.trim()) return;
 
     const ingredientsRaw = draft.ingredients.trim() || null;
     const parsed = this.inciParser.parse(ingredientsRaw);

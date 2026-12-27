@@ -1,0 +1,59 @@
+<label class="step-label" [attr.for]="'step-' + step().step">
+  {{ step().label }} <span class="optional">(optional)</span>
+</label>
+<select
+  #productSelect
+  [id]="'step-' + step().step"
+  [attr.aria-label]="step().label + ' product (optional)'"
+  (change)="selectProduct(productSelect.value)"
+>
+  <option value="" [selected]="!product()">Unassigned</option>
+  @if (unlistedProduct(); as option) {
+    <option [value]="option.id" selected>
+      {{ option.name }} · {{ option.brand }}
+    </option>
+  }
+  @for (option of catalogProducts(); track option.id) {
+    <option [value]="option.id" [selected]="option.id === product()?.id">
+      {{ option.name }} · {{ option.brand }}
+    </option>
+  }
+</select>
+<details class="custom-entry">
+  <summary>Add a custom product</summary>
+  <label>
+    Product name
+    <input
+      #nameInput
+      type="text"
+      [value]="draft().name"
+      (input)="
+        draftChange.emit({
+          name: nameInput.value,
+          ingredients: ingredientsInput.value,
+        })
+      "
+    />
+  </label>
+  <label>
+    Ingredients (optional)
+    <textarea
+      #ingredientsInput
+      [value]="draft().ingredients"
+      (input)="
+        draftChange.emit({
+          name: nameInput.value,
+          ingredients: ingredientsInput.value,
+        })
+      "
+    ></textarea>
+  </label>
+  <button
+    type="button"
+    class="button secondary"
+    [disabled]="!draft().name.trim()"
+    (click)="useCustom.emit()"
+  >
+    Use custom {{ step().label }} product
+  </button>
+</details>

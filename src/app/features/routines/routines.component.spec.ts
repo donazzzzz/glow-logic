@@ -158,7 +158,7 @@ describe("RoutinesComponent", () => {
     fixture.detectChanges();
 
     expect(component.canSave()).toBe(true);
-    expect(component.selectedProductId("lips")).toBe("custom-1");
+    expect(component.productFor("lips")?.id).toBe("custom-1");
     expect(
       component.slots().find((slot) => slot.step === "lips")?.product,
     ).toMatchObject({
@@ -298,18 +298,20 @@ describe("RoutinesComponent", () => {
       expect(select("serum").value).toBe("custom-4");
       expect(select("moisturizer").value).toBe(makeProduct().id);
       expect(select("toner").value).toBe("");
-      expect(component.customName("serum")).toBe("My serum");
+      expect(component.draftFor("serum").name).toBe("My serum");
       expect(
         fixture.nativeElement.querySelector(".editing-note").textContent,
       ).toContain("Evening care");
 
-      component.setCustomDraft("toner", "name", {
-        target: Object.assign(document.createElement("input"), {
-          value: "New",
-        }),
-      } as unknown as Event);
-      component.assignCustomProduct("toner");
-      expect(component.selectedProductId("toner")).toBe("custom-5");
+      const toner = select("toner").parentElement!;
+      const name = toner.querySelector<HTMLInputElement>("details input")!;
+      name.value = "New";
+      name.dispatchEvent(new Event("input"));
+      fixture.detectChanges();
+      toner.querySelector<HTMLButtonElement>("details button")!.click();
+      fixture.detectChanges();
+      expect(select("toner").value).toBe("custom-5");
+      expect(component.productFor("toner")?.name).toBe("New");
     });
 
     it("updates the routine instead of adding a copy, then clears the form", async () => {
@@ -455,7 +457,7 @@ describe("RoutinesComponent", () => {
 
     use.click();
     fixture.detectChanges();
-    expect(component.selectedProductId("moisturizer")).toBe("product-1");
+    expect(component.productFor("moisturizer")?.id).toBe("product-1");
     expect(page.querySelector(".warning-list")).toBeNull();
     expect(page.querySelector("glow-routine-alternatives")).toBeNull();
     expect(page.querySelector(".diagnostics")?.textContent).toContain(

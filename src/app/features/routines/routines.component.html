@@ -76,59 +76,14 @@
       </p>
       <div class="step-grid">
         @for (step of skincareSteps; track step.step) {
-          <div class="step-slot">
-            <label class="step-label" [attr.for]="'step-' + step.step">
-              {{ step.label }} <span class="optional">(optional)</span>
-            </label>
-            <select
-              [id]="'step-' + step.step"
-              [attr.aria-label]="step.label + ' product (optional)'"
-              (change)="setSlotProduct(step.step, $event)"
-            >
-              <option value="" [selected]="!selectedProductId(step.step)">
-                Unassigned
-              </option>
-              @if (unlistedProduct(step.step); as product) {
-                <option [value]="product.id" selected>
-                  {{ product.name }} · {{ product.brand }}
-                </option>
-              }
-              @for (product of productsForStep(step.step); track product.id) {
-                <option
-                  [value]="product.id"
-                  [selected]="product.id === selectedProductId(step.step)"
-                >
-                  {{ product.name }} · {{ product.brand }}
-                </option>
-              }
-            </select>
-            <details class="custom-entry">
-              <summary>Add a custom product</summary>
-              <label>
-                Product name
-                <input
-                  type="text"
-                  [value]="customName(step.step)"
-                  (input)="setCustomDraft(step.step, 'name', $event)"
-                />
-              </label>
-              <label>
-                Ingredients (optional)
-                <textarea
-                  [value]="customIngredients(step.step)"
-                  (input)="setCustomDraft(step.step, 'ingredients', $event)"
-                ></textarea>
-              </label>
-              <button
-                type="button"
-                class="button secondary"
-                [disabled]="!customName(step.step).trim()"
-                (click)="assignCustomProduct(step.step)"
-              >
-                Use custom {{ step.label }} product
-              </button>
-            </details>
-          </div>
+          <glow-routine-step
+            [step]="step"
+            [product]="productFor(step.step)"
+            [draft]="draftFor(step.step)"
+            (productChange)="assignProduct(step.step, $event)"
+            (draftChange)="setDraft(step.step, $event)"
+            (useCustom)="assignCustomProduct(step.step)"
+          />
         }
       </div>
     </fieldset>
@@ -140,59 +95,14 @@
       </p>
       <div class="step-grid makeup-grid">
         @for (step of makeupSteps; track step.step) {
-          <div class="step-slot">
-            <label class="step-label" [attr.for]="'step-' + step.step">
-              {{ step.label }} <span class="optional">(optional)</span>
-            </label>
-            <select
-              [id]="'step-' + step.step"
-              [attr.aria-label]="step.label + ' product (optional)'"
-              (change)="setSlotProduct(step.step, $event)"
-            >
-              <option value="" [selected]="!selectedProductId(step.step)">
-                Unassigned
-              </option>
-              @if (unlistedProduct(step.step); as product) {
-                <option [value]="product.id" selected>
-                  {{ product.name }} · {{ product.brand }}
-                </option>
-              }
-              @for (product of productsForStep(step.step); track product.id) {
-                <option
-                  [value]="product.id"
-                  [selected]="product.id === selectedProductId(step.step)"
-                >
-                  {{ product.name }} · {{ product.brand }}
-                </option>
-              }
-            </select>
-            <details class="custom-entry">
-              <summary>Add a custom product</summary>
-              <label>
-                Product name
-                <input
-                  type="text"
-                  [value]="customName(step.step)"
-                  (input)="setCustomDraft(step.step, 'name', $event)"
-                />
-              </label>
-              <label>
-                Ingredients (optional)
-                <textarea
-                  [value]="customIngredients(step.step)"
-                  (input)="setCustomDraft(step.step, 'ingredients', $event)"
-                ></textarea>
-              </label>
-              <button
-                type="button"
-                class="button secondary"
-                [disabled]="!customName(step.step).trim()"
-                (click)="assignCustomProduct(step.step)"
-              >
-                Use custom {{ step.label }} product
-              </button>
-            </details>
-          </div>
+          <glow-routine-step
+            [step]="step"
+            [product]="productFor(step.step)"
+            [draft]="draftFor(step.step)"
+            (productChange)="assignProduct(step.step, $event)"
+            (draftChange)="setDraft(step.step, $event)"
+            (useCustom)="assignCustomProduct(step.step)"
+          />
         }
       </div>
     </fieldset>
