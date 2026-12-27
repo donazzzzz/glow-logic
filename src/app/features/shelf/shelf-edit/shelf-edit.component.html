@@ -1,0 +1,57 @@
+<section>
+  @if (store.findItem(id()); as item) {
+    <header>
+      <h1>Edit shelf item</h1>
+      <p>{{ item.product.name }} · {{ item.product.brand }}</p>
+    </header>
+    <label for="shelf-opened">Opened on</label>
+    <input
+      id="shelf-opened"
+      type="date"
+      min="2000-01-01"
+      [max]="today"
+      aria-describedby="shelf-opened-hint"
+      [attr.aria-invalid]="openedValid() ? null : true"
+      [ngModel]="openedAt()"
+      (ngModelChange)="openedAt.set($event)"
+    />
+    <p id="shelf-opened-hint" class="hint" role="status">
+      @if (openedValid()) {
+        The use-by date is counted from this day.
+      } @else {
+        Enter a date from 2000 up to today.
+      }
+    </p>
+    <label for="shelf-notes">Notes</label>
+    <textarea
+      id="shelf-notes"
+      [ngModel]="notes()"
+      (ngModelChange)="notes.set($event)"
+    ></textarea>
+    <div class="actions">
+      <button
+        type="button"
+        class="button"
+        [disabled]="saving() || !openedValid()"
+        (click)="save()"
+      >
+        {{ saving() ? "Saving..." : "Save changes" }}
+      </button>
+      <a class="button secondary" [routerLink]="['/shelf', id()]">
+        {{ hasUnsavedChanges() ? "Cancel" : "Back to product" }}
+      </a>
+    </div>
+  } @else {
+    <glow-async-state
+      [loading]="store.loadStatus() === 'loading'"
+      [error]="
+        store.loadStatus() === 'error'
+          ? 'Your shelf could not be loaded. Check your connection.'
+          : ''
+      "
+      emptyMessage="Shelf item not found."
+      (retry)="store.reload()"
+    />
+    <a class="text-link" routerLink="/shelf">Back to my shelf</a>
+  }
+</section>
