@@ -2,10 +2,8 @@ import { inject, Injectable } from "@angular/core";
 import { CompatibilityWarning } from "../models/compatibility.model";
 import { AllergenCategory, Product } from "../models/product.model";
 import { Routine, RoutineStep } from "../models/routine.model";
-import {
-  CompatibilityEngineService,
-  FACE_BASE_STEPS,
-} from "./compatibility-engine.service";
+import { FACE_BASE_STEPS } from "./compatibility-engine/base-layer.rule";
+import { CompatibilityEngineService } from "./compatibility-engine.service";
 
 export interface RoutineAlternative {
   step: RoutineStep;
