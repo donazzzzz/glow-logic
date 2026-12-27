@@ -150,6 +150,7 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - The products table was never created in Supabase, only the ones for accounts. The app reads the catalog from the JSON file anyway, so I left it like that.
 - Checked the new ingredient names from these lists in CosIng too. It's 1327 names now and 1218 match exactly. That found 2 misspelled ones (Tocopheryl Acetate and Caprylic/Capric Triglyceride), fixed both.
 - Signed in again with an existing account on the live site too, that was the last login check left.
+- Professor also said the templates should be in their own HTML files, so I moved all 16 out of the components, a few at a time. Nothing changed in how the app looks or works, I compared the build before and after each group. The routine page went from 795 to 488 lines, splitting it up is next.
 - 153 tests passing, build ok.
 
 ## AI usage
@@ -158,6 +159,6 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists and made the lip pencil fix.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix and moved the templates into HTML files.
 - What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.
