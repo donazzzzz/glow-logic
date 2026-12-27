@@ -155,12 +155,18 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - "Add a custom product" was stretching the other steps in its row. Fixing the stretch still left a big empty space next to it, so now it opens as a small panel over the page and nothing moves. It closes after the product is used or when you go to another field.
 - 154 tests passing, build ok.
 
+## 2026-12-27 (later session)
+
+- Fixed printing a saved routine. On my phone, turning the preview to landscape showed the normal page instead of the checklist, and it didn't come back. The page removed the checklist as soon as the browser said printing was over, and it looks like phones say that every time the preview is redrawn. Now it stays until you touch the page or press a key.
+- A full routine went to a second page in landscape, so skincare and makeup are next to each other there. Checked with all 15 steps and the longest product names on A4 and Letter, always one page. That was in Chromium on the computer, still have to try it on the phone.
+- 155 tests passing, build ok.
+
 ## AI usage
 
 - Used AI for a big part of the code, so here's everything in one place instead of a line for every day.
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files and split the routine page.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page and fixed the printing.
 - What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.

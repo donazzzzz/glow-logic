@@ -39,7 +39,11 @@ const EMPTY_DRAFT: CustomDraft = { name: "", ingredients: "" };
     RoutineStepComponent,
     SavedRoutinesComponent,
   ],
-  host: { "(window:afterprint)": "printedRoutine.set(null)" },
+  // Not on afterprint: phones can send it while the print preview is still open.
+  host: {
+    "(window:pointerdown)": "printedRoutine.set(null)",
+    "(window:keydown)": "printedRoutine.set(null)",
+  },
   templateUrl: "./routines.component.html",
   styles: [
     `
@@ -274,7 +278,10 @@ export class RoutinesComponent {
     this.listMessage.set(`Deleted "${routine.name}".`);
   }
 
-  /** Shows the paper version, which the page needs before printing starts. */
+  /**
+   * Shows the paper version, which the page needs before printing starts.
+   * It stays until the page is used again, so the preview can be rotated.
+   */
   printRoutine(routine: Routine): void {
     this.printedRoutine.set(routine);
     this.changeDetector.detectChanges();

@@ -21,6 +21,15 @@ import {
           color: #000;
         }
       }
+      /* Side by side, so a full routine also fits on one landscape page. */
+      @media print and (orientation: landscape) {
+        .groups {
+          display: grid;
+          grid-auto-columns: minmax(0, 1fr);
+          grid-auto-flow: column;
+          gap: 2rem;
+        }
+      }
       h1 {
         font-size: 2rem;
         overflow-wrap: anywhere;

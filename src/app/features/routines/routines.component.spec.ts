@@ -383,9 +383,26 @@ describe("RoutinesComponent", () => {
         "Moisturizer Test Brand Daily Moisturizer",
       ]);
 
-      window.dispatchEvent(new Event("afterprint"));
-      fixture.detectChanges();
-      expect(sheet()).toBeNull();
+      vi.unstubAllGlobals();
+    });
+
+    it("keeps the printed checklist until the page is used again", () => {
+      const { fixture, button } = setup();
+      const page: HTMLElement = fixture.nativeElement;
+      const sheet = () => page.querySelector("glow-routine-sheet");
+      vi.stubGlobal("print", vi.fn());
+
+      for (const nextUse of ["pointerdown", "keydown"]) {
+        button("Print Evening care").click();
+        // Phones can send this while the preview is still open.
+        window.dispatchEvent(new Event("afterprint"));
+        fixture.detectChanges();
+        expect(sheet()).not.toBeNull();
+
+        window.dispatchEvent(new Event(nextUse));
+        fixture.detectChanges();
+        expect(sheet()).toBeNull();
+      }
       vi.unstubAllGlobals();
     });
 

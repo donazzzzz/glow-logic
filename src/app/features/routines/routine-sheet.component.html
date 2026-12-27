@@ -1,17 +1,21 @@
 <h1>{{ routine().name }}</h1>
 <p>{{ routine().period === "am" ? "Morning" : "Evening" }} routine</p>
-@for (group of groups(); track group.title) {
-  <h2>{{ group.title }}</h2>
-  <ul>
-    @for (step of group.steps; track step.label) {
-      <li>
-        <span class="box" aria-hidden="true"></span>
-        <span>
-          <strong>{{ step.label }}</strong>
-          {{ step.product }}
-        </span>
-      </li>
-    }
-  </ul>
-}
+<div class="groups">
+  @for (group of groups(); track group.title) {
+    <div>
+      <h2>{{ group.title }}</h2>
+      <ul>
+        @for (step of group.steps; track step.label) {
+          <li>
+            <span class="box" aria-hidden="true"></span>
+            <span>
+              <strong>{{ step.label }}</strong>
+              {{ step.product }}
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>
 <p class="note">Made with GlowLogic. Not medical advice.</p>
