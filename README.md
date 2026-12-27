@@ -28,24 +28,23 @@ Email/password sign-in, signup, session restoration, sign-out, and the profile r
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), [Incidecoder](https://incidecoder.com), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API`; its ingredient list matches Incidecoder, so that is its ingredients source. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. All 1,316 different ingredient names in the seed, plus the names used by the parser, were searched in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) on 26 December 2026; 1,209 are exact CosIng names. The rest are mostly combined labels (`Aqua/Water`), pigments written with a number and a name, or common and US names, with a few entries that remain unconfirmed. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. CosIng is an information database, not regulatory approval for an ingredient or product.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), [Incidecoder](https://incidecoder.com), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API`; its ingredient list matches Incidecoder, so that is its ingredients source. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. All 1,316 different ingredient names in the seed, plus the names used by the parser, were searched in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) on 26 December 2026; 1,209 are exact CosIng names. The rest are mostly combined labels (`Aqua/Water`), pigments written with a number and a name, or common and US names, with a few entries that remain unconfirmed. The lists changed on 27 December (see below) added 38 names that have not been searched yet. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. CosIng is an information database, not regulatory approval for an ingredient or product.
 
 The source labels were checked again on 27 December 2026, because many products labelled `Open Beauty Facts (ODbL)` could not be found there. Every ingredient list was compared with the full Open Beauty Facts data export and with the matching Incidecoder pages. Lists that matched neither were checked against the brand's own site, Skinsort and a few retailers, except where a site blocks automated requests. A product credits a site only if the same product is there and at least 80% of the ingredients match.
 
 | Ingredient source | Products |
 | --- | --- |
-| Incidecoder | 143 |
-| Manually added | 39 |
+| Incidecoder | 160 |
 | Open Beauty Facts (ODbL) | 35 |
-| Official brand/manufacturer | 16 |
+| Manually added | 20 |
+| Official brand/manufacturer | 18 |
 | Skinsort | 1 |
 
-The 39 `Manually added` lists are:
+For 20 products the page was found but its list was different from ours or longer, so those lists were replaced with the one on the page. Three products were renamed because their list belonged to a different product or version: NARS Natural Matte Longwear Foundation, Armani Luminous Silk Natural Glow Blurring Foundation and A-Ret Tretinoin Gel 0.05%. Garnier Skin Naturals Hyaluronic Aloe Toner and KIKO Matte Diaries Sketch & Define Matte Lip Pencil had the wrong name, and Catrice Cheek Lover Marbled Blush replaces the discontinued Oil-Infused one. Malena Lip Liner Pencil was swapped for Catrice Plumping Lip Liner because no source for its list could be found.
 
-- 11 with their real source in the product's source note (another site, or a combination of sites).
-- 20 where the product's page was found but shows a different list. Three of these are incomplete; for the other 17 the source is still unknown.
-- 5 with no matching page found.
-- 2 that belong to another product or version: Tretin Tretinoin Cream (a tretinoin gel's list) and Armani Luminous Silk Perfect Glow (the list of its newer version).
+The 20 `Manually added` lists are:
+
+- 19 with their real source in the product's source note. Five of these were looked up and added by hand (Garnier toner, Catrice blush and lip liner, KIKO lip gloss and lip pencil); the others come from another site or a combination of sites.
 - 1 single-ingredient coconut oil.
 
 The source note of each of these products says so, apart from the coconut oil.
