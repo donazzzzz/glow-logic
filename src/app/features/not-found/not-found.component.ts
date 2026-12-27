@@ -5,11 +5,7 @@ import { RouterLink } from "@angular/router";
   selector: "glow-not-found",
   standalone: true,
   imports: [RouterLink],
-  template: `
-    <h1>Page not found</h1>
-    <p>This page does not exist or has moved.</p>
-    <a class="button" routerLink="/catalog">Return to the catalog</a>
-  `,
+  templateUrl: "./not-found.component.html",
   styles: [
     `
       p {

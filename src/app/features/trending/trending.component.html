@@ -1,0 +1,39 @@
+<section>
+  <h1>Trending</h1>
+  <p>Catalog spotlight based on the supplied product dataset.</p>
+
+  @if (catalog.loading()) {
+    <glow-async-state emptyMessage="Loading products..." />
+  } @else if (catalog.loadError()) {
+    <glow-async-state [emptyMessage]="catalog.loadError()" />
+  } @else if (spotlight.length) {
+    <div class="product-grid">
+      @for (product of spotlight; track product.id) {
+        <glow-product-card
+          [product]="product"
+          [warnings]="avoided.warnings().get(product.id) ?? []"
+        >
+          <button
+            type="button"
+            class="button"
+            [class.secondary]="shelf.hasProduct(product.id)"
+            [attr.aria-label]="
+              (shelf.hasProduct(product.id)
+                ? 'Remove from shelf: '
+                : 'Add to shelf: ') + product.name
+            "
+            (click)="toggleShelf(product)"
+          >
+            {{
+              shelf.hasProduct(product.id)
+                ? "Remove from shelf"
+                : "Add to shelf"
+            }}
+          </button>
+        </glow-product-card>
+      }
+    </div>
+  } @else {
+    <glow-async-state emptyMessage="No spotlight products are available yet." />
+  }
+</section>
