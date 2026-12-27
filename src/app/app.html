@@ -32,6 +32,25 @@
       >Profile</a
     >
   </nav>
+  <button
+    class="theme-button"
+    type="button"
+    title="Night mode"
+    aria-label="Night mode"
+    [attr.aria-pressed]="nightMode()"
+    (click)="toggleNightMode()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        [attr.d]="nightMode() ? sunIcon : moonIcon"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.8"
+      />
+    </svg>
+  </button>
 </header>
 
 @if (menuOpen()) {
@@ -96,14 +115,14 @@
 
 <footer class="site-footer" [inert]="menuOpen()">
   <div class="footer-inner">
-    <p class="medical-note">
+    <p>
       <strong>Not Medical Advice</strong>
       <span>
         GlowLogic offers informational guidance and does not replace advice from
         a qualified professional.
       </span>
     </p>
-    <p class="data-note">
+    <p>
       <strong>Product data</strong>
       <span>
         <a

@@ -92,7 +92,7 @@
       <p class="section-hint">
         Listed in the order you put them on, from primer to setting spray.
       </p>
-      <div class="step-grid makeup-grid">
+      <div class="step-grid">
         @for (step of makeupSteps; track step.step) {
           <glow-routine-step
             [step]="step"
@@ -119,7 +119,7 @@
       }}
     </button>
     @if (saveMessage()) {
-      <p class="save-message" role="status">{{ saveMessage() }}</p>
+      <p role="status">{{ saveMessage() }}</p>
     }
   </form>
 

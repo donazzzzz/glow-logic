@@ -163,7 +163,10 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - All pages: matching titles, pink instead of orange, and links in the top bar on computers. Tried light green for "Add to shelf" but went back to the old color.
 - Routines, profile and shelf: steps go 3 in a row, the ingredients you avoid are boxes you can tap, and the use-by dates are green, yellow (less than 3 months left) or red (passed).
 - Home: added "How it works", "Use these first" with the closest use-by dates, and the Trending products on computers. The shelf and routine lists show everything now and scroll, before it was only the last 3.
-- 169 tests passing. The build works, but the links in the top bar put it at 501 kB, a bit over the 500 kB warning.
+- Added night mode with a button in the top bar. Claude Code made three color versions and I picked the deep green one. The site starts light and remembers the choice in the browser, and printing always stays white.
+- Cleaned up the css and html: removed 10 class names that did nothing, put the use-by tag colors in one file, and moved the fonts from styles.css to index.html. Compared pictures of every page before and after, and nothing changed.
+- The "Remove from shelf" button flashed when switching modes, because the hover fade ran then too. Fixed. Also made the pink boxes in night mode more plum, and used that color for "Shelf life" and the ticked ingredients in Profile.
+- 170 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
 
 ## AI usage
 
@@ -171,6 +174,6 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page, fixed the printing, ran the parser over the whole catalog and added what it was missing, and did the css changes I picked.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page, fixed the printing, ran the parser over the whole catalog and added what it was missing, and did the css changes I picked and night mode.
 - What I did: decided what to build and how it should look (no guessed ingredients, what to drop from my proposal, the pink palette, the use-by colors, and in the html the sections on Home, the page links in the top bar, titles you can click instead of extra links, and which texts to change or remove), told the tools what to do, tried the app, also on two phones(android and ios), and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.

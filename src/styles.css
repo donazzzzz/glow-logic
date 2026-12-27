@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap");
-
 :root {
   --color-ink: #202b25;
   --color-page: #f4f6f1;
@@ -19,6 +17,12 @@
   --color-border-strong: #c8d3c8;
   --color-control-border: #7d8c84;
   --color-danger: #9c2929;
+  --color-danger-soft: #fbe3df;
+  --color-green-soft: #e9efe8;
+  --color-field: #fff;
+  --color-fill: #3c714f;
+  --color-fill-strong: #1d4434;
+  --color-on-pink: #202b25;
   --radius: 0.5rem;
   --font-body: "DM Sans", "Avenir Next", sans-serif;
   --font-display: "Fraunces", Georgia, serif;
@@ -31,6 +35,8 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* The night mode colors are in index.html, so they load before the page shows. */
 
 * {
   box-sizing: border-box;
@@ -64,7 +70,7 @@ button {
 
 ::selection {
   background: var(--color-accent-light);
-  color: var(--color-ink);
+  color: var(--color-on-pink);
 }
 
 /* Shared text */
@@ -102,9 +108,9 @@ h1 {
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.6rem 1rem;
-  border: 1px solid var(--color-brand-dark);
+  border: 1px solid var(--color-fill-strong);
   border-radius: var(--radius);
-  background: var(--color-brand-dark);
+  background: var(--color-fill-strong);
   color: #fff;
   font-weight: 700;
   line-height: 1.2;
@@ -113,7 +119,7 @@ h1 {
 }
 
 .button:hover {
-  background: var(--color-brand);
+  background: var(--color-fill);
 }
 
 .button.secondary,
@@ -148,14 +154,19 @@ textarea {
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--color-field);
   color: var(--color-ink);
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
 }
 
 select {
   padding-right: 2.25rem;
   appearance: none;
-  background: #fff
+  background: var(--color-field)
     url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='m.5.5 2.5 2.5L5.5.5' fill='none' stroke='%231d4434'/></svg>")
     no-repeat right 0.9rem center / 0.75rem;
 }
@@ -165,8 +176,9 @@ textarea {
   resize: vertical;
 }
 
+/* Only while hovered, so switching to night mode does not fade the buttons. */
 @media (prefers-reduced-motion: no-preference) {
-  .button {
+  .button:hover {
     transition: background-color 0.15s;
   }
 }

@@ -1,0 +1,45 @@
+/* The date tags on My shelf and Home: green, yellow with less than 3 months
+   left, and red after the use-by date. The opening date is gray. */
+.use-by,
+.opened {
+  padding: 0.2rem 0.65rem;
+  border-radius: 1rem;
+  background: #bddcbf;
+  color: #1d4434;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.opened {
+  background: #eceeec;
+  color: #55625b;
+}
+
+.use-by.soon {
+  background: #ffe08a;
+  color: #5c3a00;
+}
+
+@media screen {
+  :host-context([data-theme="dark"]) .use-by {
+    background: #24452f;
+    color: #b9e3c3;
+  }
+
+  :host-context([data-theme="dark"]) .opened {
+    background: #2d3b33;
+    color: #c3cfc7;
+  }
+
+  :host-context([data-theme="dark"]) .use-by.soon {
+    background: #4d3c10;
+    color: #ffe08a;
+  }
+}
+
+/* Last, because the red one is the same in night mode. */
+.use-by.past,
+:host-context([data-theme="dark"]) .use-by.past {
+  background: #9c2929;
+  color: #fff;
+}

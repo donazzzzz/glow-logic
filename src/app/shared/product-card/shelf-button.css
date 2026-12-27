@@ -1,13 +1,13 @@
 /* The shelf button under a product card, for Catalog, Trending and Home.
    Every card repeats it, so it is a lighter green. Peach: on the shelf. */
 .product-grid .button {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
+  border-color: var(--color-fill);
+  background: var(--color-fill);
 }
 
 .product-grid .button:hover {
-  border-color: var(--color-brand-dark);
-  background: var(--color-brand-dark);
+  border-color: var(--color-fill-strong);
+  background: var(--color-fill-strong);
 }
 
 .product-grid .button.secondary {

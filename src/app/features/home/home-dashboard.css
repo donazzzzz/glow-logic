@@ -22,6 +22,7 @@
   padding: 1.1rem 1.25rem;
   border: 1px solid var(--card-line);
   border-radius: var(--radius);
+  background: var(--card-color);
 }
 
 .workspace-grid .workspace-section:hover {
@@ -176,6 +177,12 @@
   font-weight: 700;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+@media screen {
+  :host-context([data-theme="dark"]) .coverage-track {
+    background: rgb(255 255 255 / 16%);
+  }
 }
 
 @media (max-width: 600px) {

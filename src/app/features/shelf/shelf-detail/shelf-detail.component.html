@@ -14,7 +14,7 @@
     @if (warnings.length) {
       <glow-warning-list [warnings]="warnings" />
     }
-    <div class="notes">
+    <div class="notes shelf-life">
       <h2>Shelf life</h2>
       @if (item.product.openedAt; as openedAt) {
         <p>Opened {{ formatDay(openedAt) }}</p>

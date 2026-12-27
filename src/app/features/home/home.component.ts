@@ -24,6 +24,7 @@ import { TRENDING_PRODUCT_IDS } from "../trending/trending.component";
     "./home-dashboard.css",
     "./home-sections.css",
     "../../shared/product-card/shelf-button.css",
+    "../../shared/use-by-tag.css",
   ],
 })
 export class HomeComponent {

@@ -5,6 +5,48 @@
   <title>GlowLogic</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;display=swap">
+  <script>
+    /* The page starts light, unless night mode was picked before. */
+    try {
+      if (localStorage.getItem("glowlogic-theme") === "dark")
+        document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <style>
+    /* Night mode colors. Here and not in styles.css, which loads later, so the
+       page does not flash white. Only on screens, so printing stays light. */
+    @media screen {
+      :root[data-theme="dark"] {
+        --color-ink: #e8eee9;
+        --color-page: #121a16;
+        --color-surface: #19241f;
+        --color-brand: #8cc49d;
+        --color-brand-dark: #b4dbbf;
+        --color-muted: #a5b5ab;
+        --color-focus: #e88c9b;
+        --color-accent-light: #f4bfc7;
+        --color-accent-soft: #3c2531;
+        --color-accent-dark: #f4bfc7;
+        --color-peach: #3d2b22;
+        --color-peach-line: #7a5442;
+        --color-peach-dark: #f3bfa5;
+        --color-border: #2d3b33;
+        --color-border-strong: #46574d;
+        --color-danger: #f6aaa4;
+        --color-danger-soft: #3d1d1d;
+        --color-green-soft: #22352b;
+        --color-field: #121a16;
+        --color-fill-strong: #447b58;
+        color-scheme: dark;
+      }
+
+      [data-theme="dark"] select {
+        background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='m.5.5 2.5 2.5L5.5.5' fill='none' stroke='%23b4dbbf'/></svg>");
+      }
+    }
+  </style>
 </head>
 <body>
   <glow-root></glow-root>

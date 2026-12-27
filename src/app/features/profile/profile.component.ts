@@ -83,8 +83,8 @@ import { SessionService } from "../../core/services/session.service";
         border-color: var(--color-brand);
       }
       fieldset label:has(:checked) {
-        border-color: var(--color-brand);
-        background: #e9efe8;
+        border-color: var(--color-accent-dark);
+        background: var(--color-accent-soft);
         font-weight: 600;
       }
       fieldset label:has(:disabled) {

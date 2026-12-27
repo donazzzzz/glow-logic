@@ -43,7 +43,7 @@ import { CompatibilityWarning } from "../../core/models/compatibility.model";
       }
       .high {
         border-color: var(--color-danger);
-        background: #fbe3df;
+        background: var(--color-danger-soft);
       }
       .high svg,
       .high .severity-label {
@@ -59,6 +59,19 @@ import { CompatibilityWarning } from "../../core/models/compatibility.model";
       }
       .tip {
         border-color: #315a82;
+      }
+      @media screen {
+        :host-context([data-theme="dark"]) .caution {
+          border-color: #d9a441;
+          background: #3b2e10;
+        }
+        :host-context([data-theme="dark"]) .caution svg,
+        :host-context([data-theme="dark"]) .caution .severity-label {
+          color: #ffd98a;
+        }
+        :host-context([data-theme="dark"]) .tip {
+          border-color: #7fb0dd;
+        }
       }
     `,
   ],

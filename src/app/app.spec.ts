@@ -88,6 +88,30 @@ describe("AppComponent", () => {
     ]);
   });
 
+  it("starts in light mode, switches to night mode and remembers it", () => {
+    const root = document.documentElement;
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const button: HTMLButtonElement =
+      fixture.nativeElement.querySelector(".theme-button");
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+
+    button.click();
+    fixture.detectChanges();
+    expect(root.dataset["theme"]).toBe("dark");
+    expect(localStorage.getItem("glowlogic-theme")).toBe("dark");
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+
+    button.click();
+    fixture.detectChanges();
+    expect(root.dataset["theme"]).toBe("light");
+    expect(localStorage.getItem("glowlogic-theme")).toBe("light");
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+
+    localStorage.removeItem("glowlogic-theme");
+    delete root.dataset["theme"];
+  });
+
   it("gives every page its own title", () => {
     const titles = routes.map((route) => String(route.title));
 

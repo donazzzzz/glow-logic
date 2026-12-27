@@ -39,6 +39,10 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         border-radius: var(--radius);
         background: var(--color-surface);
       }
+      .shelf-life {
+        border-color: transparent;
+        background: var(--color-accent-soft);
+      }
       .notes h2 {
         margin-bottom: 0.4rem;
         font-size: 1rem;

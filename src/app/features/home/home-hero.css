@@ -21,7 +21,7 @@ h1 em {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 22rem;
   overflow: hidden;
-  background: var(--color-brand-dark);
+  background: #1d4434;
   color: #fff;
 }
 
@@ -41,7 +41,7 @@ h1 em {
 }
 
 .feature-copy .eyebrow {
-  color: var(--color-accent-soft);
+  color: #fde9ea;
 }
 
 .feature-copy h2 {
@@ -72,7 +72,7 @@ h1 em {
   min-height: 2.8rem;
   padding: 0.7rem 1.1rem;
   background: var(--color-accent-light);
-  color: var(--color-ink);
+  color: var(--color-on-pink);
   font-weight: 700;
   text-decoration: none;
 }
@@ -133,6 +133,17 @@ h1 em {
   font-family: var(--font-display);
   font-size: 2.2rem;
   font-weight: 500;
+}
+
+@media screen {
+  :host-context([data-theme="dark"]) .home-page {
+    --card-color: var(--color-surface);
+    --card-line: #46664f;
+  }
+
+  :host-context([data-theme="dark"]) .stat strong {
+    color: var(--color-accent-light);
+  }
 }
 
 @media (max-width: 600px) {

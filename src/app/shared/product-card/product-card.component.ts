@@ -33,7 +33,7 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
         box-shadow: 0 0.25rem 1rem rgb(17 34 27 / 8%);
       }
       @media (prefers-reduced-motion: no-preference) {
-        .product-card {
+        .product-card:hover {
           transition:
             border-color 0.15s,
             box-shadow 0.15s;
@@ -99,7 +99,7 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
         padding: 0 0.6rem;
         border: 1px solid var(--color-danger);
         border-radius: var(--radius);
-        background: #fbe3df;
+        background: var(--color-danger-soft);
         font-size: 0.85rem;
         overflow-wrap: anywhere;
       }

@@ -43,17 +43,17 @@
   </section>
 
   <section class="stats" aria-label="Your collection at a glance">
-    <article class="stat stat-catalog">
+    <article class="stat">
       <span>Catalog</span>
       <strong>{{ productCount() }}</strong>
       <small>products</small>
     </article>
-    <article class="stat stat-shelf">
+    <article class="stat">
       <span>My shelf</span>
       <strong>{{ shelfCount() }}</strong>
       <small>saved products</small>
     </article>
-    <article class="stat stat-routines">
+    <article class="stat">
       <span>Routines</span>
       <strong>{{ routineCount() }}</strong>
       <small>saved routines</small>
@@ -98,10 +98,7 @@
       }
     </section>
 
-    <section
-      class="workspace-section routine-section"
-      aria-labelledby="routines-title"
-    >
+    <section class="workspace-section" aria-labelledby="routines-title">
       <p class="eyebrow">YOUR RHYTHM</p>
       <h2 id="routines-title" class="section-title">
         <a routerLink="/routines">Recent routines</a>

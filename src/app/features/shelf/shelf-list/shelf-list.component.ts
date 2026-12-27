@@ -17,6 +17,7 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
   standalone: true,
   imports: [RouterLink, AsyncStateComponent, WarningListComponent],
   templateUrl: "./shelf-list.component.html",
+  styleUrl: "../../../shared/use-by-tag.css",
   styles: [
     `
       header p {
@@ -72,27 +73,6 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         flex-wrap: wrap;
         gap: 0.4rem;
         margin-top: 0.55rem;
-      }
-      .dates span {
-        padding: 0.2rem 0.65rem;
-        border-radius: 1rem;
-        background: #eceeec;
-        color: #55625b;
-        font-size: 0.8rem;
-        font-weight: 600;
-      }
-      /* The same colors as "Use these first" on Home. */
-      .dates .ok {
-        background: #bddcbf;
-        color: var(--color-brand-dark);
-      }
-      .dates .soon {
-        background: #ffe08a;
-        color: #5c3a00;
-      }
-      .dates .past {
-        background: var(--color-danger);
-        color: #fff;
       }
       .shelf-items .button {
         margin-right: -0.5rem;

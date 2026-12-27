@@ -30,10 +30,10 @@
             <p class="brand">{{ item.product.brand }}</p>
             @if (item.product.openedAt; as openedAt) {
               <p class="dates">
-                <span>Opened {{ formatDay(openedAt) }}</span>
+                <span class="opened">Opened {{ formatDay(openedAt) }}</span>
                 @if (useByDay(item.product); as useBy) {
                   @let status = useByStatus(useBy);
-                  &ngsp;<span [class]="status"
+                  &ngsp;<span class="use-by" [class]="status"
                     >{{ useByLabels[status] }} {{ formatDay(useBy) }}</span
                   >
                 }
