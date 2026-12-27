@@ -188,36 +188,60 @@ const ALLERGEN_PATTERNS: Partial<Record<AllergenCategory, RegExp>> = {
     /\b(?:nickel|cobalt|chromium|(?:di)?chromate|copper|cupric)\b|\bgold\b(?! of pleasure)|^ci 77(?:288|289|346|400|480)$/,
 };
 
+// Resins such as trimethylsiloxysilicate count too. Polysilicone-15 does not,
+// because it is a UV filter.
 const SILICONE_PATTERN =
-  /methicone|^dimethiconol$|siloxane|\bsilicone\b|^silicon oil$|polysilicone-11/;
+  /methicone|^dimethiconol(?: stearate)?$|silox(?:ane|y)|silsesquioxane|\bsilicone\b|^silicon oil$|polysilicone-(?:2|11)$/;
 
 const WATER_PATTERN =
   /^(?:maris )?aqua$|^eau(?: de mer)?$|\b(?:water|hydrosol)$|^snail secretion filtrate$/;
 
+/** Includes the French names on bilingual labels ("cire de candelilla"). */
 const OIL_PATTERN =
-  /\boil$|\b(?:butter|wax|beeswax|cera)$|^cera (?:alba|microcristallina)$|\btriglycerides?$|^c\d+-\d+ (?:alkane|isoparaffin)$|^(?:hydrogenated )?poly(?:isobutene|butene|decene|\(c6-14 olefin\))$/;
+  /\boil$|^(?:cire|huile) |\b(?:butter|wax|beeswax|cera)$|^cera (?:alba|microcristallina)$|\btriglycerides?$|^c\d+-\d+ (?:alkane|isoparaffin)$|^(?:hydrogenated )?poly(?:isobutene|butene|decene|\(c6-14 olefin\))$/;
 
 /** Ethoxylated oils and waxes are water-soluble emulsifiers, not oil phase. */
 const EMULSIFIER_PATTERN = /\b(?:peg|ppg|polyglyceryl)-\d/;
 
 /** Oil-phase hydrocarbons and esters whose names do not reveal their type. */
 const OIL_INGREDIENTS = new Set([
+  "behenyl behenate",
   "bis-diglyceryl polyacyladipate-2",
+  "butyl stearate",
   "butylene glycol dicaprylate/dicaprate",
   "c12-15 alkyl benzoate",
+  "ceresin",
+  "cetearyl behenate",
   "cetearyl ethylhexanoate",
+  "cetearyl isononanoate",
   "cetyl ethylhexanoate",
+  "cetyl palmitate",
   "coco-caprylate",
   "coco-caprylate/caprate",
   "coconut alkanes",
+  "decyl oleate",
+  "dibutyl adipate",
+  "dicaprylyl carbonate",
+  "dicaprylyl ether",
+  "diisopropyl adipate",
+  "diisopropyl sebacate",
   "diisostearyl malate",
+  "dimer dilinoleyl dimer dilinoleate",
+  "ethylhexyl hydroxystearate",
+  "ethylhexyl olivate",
   "ethylhexyl palmitate",
   "ethylhexyl stearate",
+  "heptyl undecylenate",
   "hexyl laurate",
+  "hydrogenated coco-glycerides",
+  "hydrogenated didecene",
+  "hydrogenated palm glycerides",
   "isoamyl laurate",
   "isocetyl stearate",
   "isocetyl stearoyl stearate",
+  "isodecyl neopentanoate",
   "isododecane",
+  "isoeicosane",
   "isohexadecane",
   "isononyl isononanoate",
   "isopropyl isostearate",
@@ -225,21 +249,43 @@ const OIL_INGREDIENTS = new Set([
   "isopropyl palmitate",
   "isostearyl isostearate",
   "isostearyl neopentanoate",
+  "isostearyl palmitate",
+  "jojoba esters",
+  "myristyl myristate",
   "neopentyl glycol dicaprylate/dicaprate",
+  "neopentyl glycol diheptanoate",
   "octyldodecanol",
+  "octyldodecyl neopentanoate",
   "octyldodecyl stearoyl stearate",
+  "oleyl erucate",
+  "ozokerite",
   "paraffin",
   "paraffinum liquidum",
+  "pentaerythrityl tetraethylhexanoate",
   "pentaerythrityl tetraisostearate",
   "petrolatum",
   "phytosteryl/isostearyl/cetyl/stearyl/behenyl dimer dilinoleate",
   "phytosteryl/octyldodecyl lauroyl glutamate",
+  "shea butter ethyl esters",
   "squalane",
   "squalene",
+  "stearyl caprylate",
+  "stearyl heptanoate",
+  "stearyl stearate",
+  "tribehenin",
+  "tridecane",
+  "tridecyl stearate",
   "tridecyl trimellitate",
   "triethylhexanoin",
+  "triheptanoin",
+  "trihydroxystearin",
   "triisodecyl trimellitate",
+  "triisostearin",
+  "triisostearyl citrate",
   "trimethylolpropane triisostearate",
+  "trimyristin",
+  "tristearin",
+  "undecane",
 ]);
 
 const ZERO_WIDTH_CHARACTERS = /[\u00ad\u200b-\u200d\u2060\ufeff]/g;
@@ -252,7 +298,7 @@ const INGREDIENT_SEPARATOR =
   /(?:;|,(?!(?<=\d,)(?:\d+(?:,\d+)*-[a-z]|\d+\s*%)))(?![^()]*\))/;
 
 /** Brackets that belong to a chemical name, such as "bis(tripeptide-1)". */
-const NAME_BRACKETS = /\b(poly|bis|tri|tris|tetrakis)\(([^()]*)\)/g;
+const NAME_BRACKETS = /\b(poly|bis|tri|tris|tetrakis) ?\(([^()]*)\)/g;
 
 interface Ingredient {
   name: string;

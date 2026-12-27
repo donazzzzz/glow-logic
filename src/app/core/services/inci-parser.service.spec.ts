@@ -583,6 +583,57 @@ describe("InciParserService", () => {
     expect(result.allergens).toEqual([]);
   });
 
+  it("recognizes silicone resins but not the look-alikes", () => {
+    const base = (name: string) =>
+      parser.parse(`Glycerin, ${name}, Propanediol`).baseType;
+
+    for (const silicone of [
+      "Trimethylsiloxysilicate",
+      "Polymethylsilsesquioxane",
+      "Dimethiconol Stearate",
+      "Polysilicone-2",
+    ]) {
+      expect(base(silicone), silicone).toBe("silicone");
+    }
+    // A pigment coating, treated silica and a UV filter.
+    for (const other of [
+      "Triethoxycaprylylsilane",
+      "Silica Silylate",
+      "Polysilicone-15",
+    ]) {
+      expect(base(other), other).toBe("unknown");
+    }
+  });
+
+  it("recognizes the oils, esters and waxes missing from catalog products", () => {
+    // The first five ingredients of the Golden Rose Lip Liner Pencil.
+    expect(
+      parser.parse(
+        "Stearic Acid, Hydrogenated Vegetable Oil, Cetyl Palmitate, Hydrogenated Castor Oil, Hydrogenated Coco-Glycerides",
+      ).baseType,
+    ).toBe("oil");
+
+    for (const oil of [
+      "Dicaprylyl Carbonate",
+      "Jojoba Esters",
+      "Tribehenin",
+      "Undecane",
+      "Ozokerite",
+      "Hydrogenated Poly (C6-14 Olefin)",
+      "Hydrogenated Vegetable Oil/Huile Végétale Hydrogénée",
+      "Candelilla Cera/Euphorbia Cerifera (Candelilla) Wax/Cire De Candelilla",
+    ]) {
+      expect(parser.parse(`${oil}, Tocopherol, Mica`).baseType, oil).toBe(
+        "oil",
+      );
+    }
+    for (const other of ["Cetearyl Alcohol", "Glyceryl Stearate"]) {
+      expect(parser.parse(`${other}, Tocopherol, Mica`).baseType, other).toBe(
+        "unknown",
+      );
+    }
+  });
+
   it("recognizes further CosIng UV filters and dimethiconol", () => {
     for (const filter of [
       "Terephthalylidene Dicamphor Sulfonic Acid",
