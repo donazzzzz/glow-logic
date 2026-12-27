@@ -21,7 +21,8 @@
     "routineStep": "makeup-remover",
     "paoMonths": 12,
     "ingredientsRaw": "Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Pelargonium Graveolens Flower Oil, Rosa Damascena Flower Oil, Ethylhexylglycerin, Limonene, Linalool",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list from Sephora UK and Chemist Warehouse; may be incomplete."
   },
   {
     "id": "skincare-003",
@@ -189,7 +190,7 @@
     "routineStep": "cleanser",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Zea Mays Oil, Sorbitol, Coco-Glucoside, Cetearyl Alcohol, Loess, Disodium Cocoyl Glutamate, Glycerin, Xanthan Gum, Sodium Cocoyl Glutamate, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Camellia Sinensis Leaf Extract, Helianthus Annuus (Sunflower) Seed Oil, Tocopherol, Maltodextrin, Citric Acid, Levulinic Acid, Sodium Anisate, Sodium Levulinate, Parfum, Linalool, Citronellol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-017",
@@ -201,7 +202,7 @@
     "routineStep": "cleanser",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua, Sodium Cocoamphoacetate, Propylene Glycol, Sodium Laureth Sulfate, Sodium Chloride, Citric Acid, Sodium Benzoate, Salicylic Acid",
-    "dataSource": "Incidecoder"
+    "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-018",
@@ -273,7 +274,8 @@
     "routineStep": "cleanser",
     "paoMonths": 12,
     "ingredientsRaw": "1,2-Hexanediol, Caprylyl Glycol, Coco-Glucoside, Disodium EDTA, Glycerin, Mica, Aqua/Water, Sodium Chloride, Sodium Cocoyl Glycinate, Sodium Hydroxide, Styrene/Acrylates Copolymer, Titanium Dioxide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list from the National Eczema Association, in alphabetical order, not label order."
   },
   {
     "id": "skincare-024",
@@ -297,7 +299,8 @@
     "routineStep": "cleanser",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Microcrystalline Cellulose, Propanediol, Sodium Cocoyl Glutamate, Glycerin, Acrylates Copolymer, Sodium Caproyl Methyltaurate, Coco-Betaine, Parfum, Saccharomyces/Camellia Sinensis Leaf/Cladosiphon Okamuranus/Rice Ferment Filtrate, Oryza Sativa (Rice) Powder, Chondrus Crispus Extract, Sodium Hyaluronate, Betaphycus Gelatinum Extract, Lauryl Glucoside, Potassium Hydroxide, Polyquaternium-39, Sodium Carbonate, Gluconolactone, Citrus Aurantium Bergamia Peel Oil, Citrus Limon Peel Oil, Lavandula Oil/Extract, Limonene, Linalool, Linalyl Acetate, Pinene, Phenoxyethanol, Ethylhexylglycerin, Sodium Benzoate, Alcohol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 77% match."
   },
   {
     "id": "skincare-026",
@@ -321,7 +324,7 @@
     "routineStep": "cleanser",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Coco-Glucoside, Butylene Glycol, Glycerin, Propanediol, Xanthan Gum, 1,2-Hexanediol, Polyglyceryl-10 Laurate, Centaurea Cyanus Flower Water, Cucumis Sativus (Cucumber) Fruit Extract, Helianthus Annuus (Sunflower) Seed Oil, Borago Officinalis Seed Oil, Hydrolyzed Soy Protein, Rosa Damascena Extract, Rosa Damascena Flower Water, Aloe Barbadensis Leaf Juice, Panax Ginseng Root Extract, Malva Sylvestris (Mallow) Flower Extract, Rosa Damascena Flower Oil, Tocopherol, Caprylic/Capric Triglyceride, Caprylyl Glycol, Hydrolyzed Jojoba Esters, Silica, Citric Acid, Pentylene Glycol, Caramel, Sodium Hydroxide, Sodium Benzoate, Potassium Sorbate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-028",
@@ -357,7 +360,8 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Methylpropanediol, PEG-8, Glycerin, PEG-40 Hydrogenated Castor Oil, Salicylic Acid, Maris Sal, Niacinamide, Sodium Hydroxide, Phenoxyethanol, 1,2-Hexanediol, Caprylyl Glycol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list from Ocado (Nivea UK)."
   },
   {
     "id": "skincare-031",
@@ -369,7 +373,8 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Alcohol Denat., Glycerin, Propanediol, Aloe Barbadensis Leaf Juice Powder, Vitis Vinifera Fruit Water (Grape Fruit Water), Sodium Hyaluronate, Sodium Hydroxide, Sodium Phytate, Caprylyl/Capryl Glucoside, Salicylic Acid, Parfum/Fragrance",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "The original source of this ingredient list could not be confirmed."
   },
   {
     "id": "skincare-032",
@@ -381,7 +386,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Oryza Sativa (Rice) Bran Water, 1,2-Hexanediol, Triethylhexanoin, Glycerin, Hydrogenated Poly(C6-14 Olefin), Tocopherol, Aqua/Water, Butylene Glycol, Methylpropanediol, Pentylene Glycol, Streptococcus Thermophilus Ferment, Pyrus Malus (Apple) Juice, Panthenol, Hydrolyzed Hyaluronic Acid, Polyquaternium-51, Betaine, Trilaureth-4 Phosphate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Oryza Sativa (Rice) Extract, Sea Salt, Aspergillus Ferment, Sodium Phytate, Citric Acid, Madecassoside, Hydroxypropyltrimonium Hyaluronate, Centella Asiatica Leaf Extract, Houttuynia Cordata Extract, Aloe Barbadensis Leaf Water, Bifida Ferment Extract, Hyaluronic Acid, Silanetriol, Avena Sativa (Oat) Kernel Extract, Lactobacillus Ferment, Hydrolyzed Rice Protein, Rice Amino Acids",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-033",
@@ -405,7 +410,8 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Houttuynia Cordata Flower/Leaf/Stem Water, Aqua/Water, 1,2-Hexanediol, Glycerin, Betaine, Butylene Glycol, Isopentyldiol, Panthenol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Disodium EDTA, Tromethamine, Centella Asiatica Extract, Arctium Lappa Root Extract, Phellinus Linteus Extract, Portulaca Oleracea Extract, Chamomilla Recutita (Matricaria) Flower Extract, Vitex Agnus-Castus Extract, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 55% match."
   },
   {
     "id": "skincare-035",
@@ -429,7 +435,8 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycolic Acid, Sodium Hydroxide, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Water, Alanine, Glutamic Acid, Aspartic Acid, Hexyl Nicotinate, Panax Ginseng Root Extract, Ethylhexylglycerin, Disodium EDTA, Biotin, Panthenol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Parfum, Caramel, CI 14700",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list combined from a Next product sheet and Skinsort; incomplete."
   },
   {
     "id": "skincare-037",
@@ -453,7 +460,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Niacinamide, Pentylene Glycol, 2,3-Butanediol, 1,2-Hexanediol, Betaine, Diethoxyethyl Succinate, Sodium DNA, Carbomer, Arginine, Panthenol, Ethylhexylglycerin, Adenosine, Hydrolyzed Corn Starch, Disodium EDTA, Allantoin, Sucrose, Lactobacillus Ferment, Pantothenic Acid, Alpha-Arbutin, Hydrolyzed Collagen, Centella Asiatica Extract, Propanediol, Tocopherol, Sodium Phytate, Sodium Hyaluronate, Hydrolyzed DNA, Caprylyl Glycol, Hydroxypropyltrimonium Hyaluronate, Acetyl Hexapeptide-8, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-039",
@@ -465,7 +472,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Limnanthes Alba (Meadowfoam) Seed Oil, Isopentyldiol, 1,2-Hexanediol, Squalane, Polyglyceryl-10 Stearate, Glyceryl Stearate Citrate, Sodium Stearoyl Glutamate, Inulin Lauryl Carbamate, Glyceryl Caprylate, Ethylhexylglycerin, Propanediol, Disodium EDTA, Carbomer, Mannitol, Acrylates/Stearyl Methacrylate Copolymer, Tremella Fuciformis Sporocarp Extract, Hyaluronic Acid, Camellia Sinensis Leaf Extract, Xanthan Gum, Ceramide NP, Camellia Japonica Flower Extract, Tocopherol, Acetyl Tetrapeptide-11",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-040",
@@ -501,7 +508,7 @@
     "routineStep": "toner",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, C12-15 Alkyl Benzoate, Coconut Alkanes, Glycerin, Polyglyceryl-3 Oleate, Polyglyceryl-10 Mono/Dioleate, Tocopheryl Acetate, Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Ceramide NP, Ceramide AP, Ceramide EOP, Beta-Glucan, Copper Gluconate, Magnesium Aspartate, Oleic Acid, Linoleic Acid, Linolenic Acid, Xanthan Gum, Zinc Gluconate, Euterpe Oleracea Sterols, Phosphatidylglycerol, Phytosphingosine, Caprylyl Glycol, Cholesterol, Coco-Caprylate/Caprate, PEG-7 Glyceryl Cocoate, Cetyl Hydroxyethylcellulose, Carbomer, Sodium Lauroyl Lactylate, Pentylene Glycol, 1,2-Hexanediol, Sodium Phytate, Phenoxyethanol, Ethylhexylglycerin, Sodium Benzoate, Chlorphenesin, Citric Acid",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-043",
@@ -513,7 +520,8 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Hyaluronate, Panthenol, Arginine, Allantoin",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list combined from Mightyape and Incidecoder; incomplete."
   },
   {
     "id": "skincare-044",
@@ -525,7 +533,8 @@
     "routineStep": "serum",
     "paoMonths": 6,
     "ingredientsRaw": "Tretinoin, PEG-4 Olivate, Olive Oil PEG-7 Esters, Methyl Hydroxybenzoate, Propyl Hydroxybenzoate, Propylene Glycol, Silicon Oil, Caprylic/Capric Triglyceride, Carbomer, Triethanolamine, Purified Water",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list matches A-Ret Tretinoin Gel 0.05%, not this cream."
   },
   {
     "id": "skincare-045",
@@ -537,7 +546,8 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan Gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list from a Next product sheet for the 60 ml size."
   },
   {
     "id": "skincare-046",
@@ -549,7 +559,8 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Sodium Hyaluronate, Propanediol, Pentylene Glycol, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Trisodium Ethylenediamine Disuccinate, Citric Acid, Ethoxydiglycol, Caprylyl Glycol, Hexylene Glycol, Ethylhexylglycerin, Phenoxyethanol, Chlorphenesin",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list combined from a Next product sheet and a Cosmetics & Toiletries article; original formula, order not confirmed."
   },
   {
     "id": "skincare-047",
@@ -573,7 +584,7 @@
     "routineStep": "serum",
     "paoMonths": 6,
     "ingredientsRaw": "Squalane, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Retinol, Solanum Lycopersicum (Tomato) Fruit Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydroxymethoxyphenyl Decanone, BHT",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "skincare-049",
@@ -585,7 +596,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Glycolic Acid, Aqua/Water, Aloe Barbadensis Leaf Water, Sodium Hydroxide, Propanediol, Glycerin, Cocamidopropyl Dimethylamine, Salicylic Acid, Daucus Carota Sativa Juice, Lactic Acid, Tartaric Acid, Citric Acid, Panthenol, Sodium Hyaluronate Crosspolymer, Tasmannia Lanceolata Fruit/Leaf Extract, Pentylene Glycol, Xanthan Gum, Polysorbate 20, Trisodium Ethylenediamine Disuccinate, Potassium Sorbate, Sodium Benzoate, Ethylhexylglycerin, 1,2-Hexanediol, Caprylyl Glycol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-050",
@@ -609,7 +620,7 @@
     "routineStep": "serum",
     "paoMonths": 2,
     "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Cyclohexasiloxane, Glycerin, Alcohol Denat., Potassium Hydroxide, Polymethylsilsesquioxane, Polysilicone-11, Dimethicone, Propylene Glycol, Pentaerythrityl Tetraethylhexanoate, C13-14 Isoparaffin, PEG-20 Methyl Glucose Sesquistearate, Sodium Hyaluronate, Adenosine, Poloxamer 338, Ammonium Polyacryloyldimethyl Taurate, Disodium EDTA, Hydrolyzed Hyaluronic Acid, Caprylyl Glycol, Laureth-7, Acetyl Dipeptide-1 Cetyl Ester, Xanthan Gum, Toluene Sulfonic Acid, Polyacrylamide, Tocopherol, Salicylic Acid, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-052",
@@ -621,7 +632,8 @@
     "routineStep": "serum",
     "paoMonths": 3,
     "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Ferulic Acid, Tocopherol, Ethylhexylglycerin, Sodium Hydroxide",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list combined from Incidecoder, German Drugstore, Skinsignal and Skincarisma; incomplete."
   },
   {
     "id": "skincare-053",
@@ -633,7 +645,7 @@
     "routineStep": "serum",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Oleyl Erucate, Glycerin, Triheptanoin, Cetearyl Olivate, Sorbitan Olivate, Cyclodextrin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Biosaccharide Gum-1, Allantoin, Retinal, Rubus Chamaemorus (Cloudberry) Seed Oil, Panthenol, Citric Acid, Tocopheryl Acetate, Disodium EDTA, Pentylene Glycol, Lonicera Japonica (Honeysuckle) Flower Extract, Lonicera Caprifolium (Honeysuckle) Flower Extract, Ethylhexylglycerin, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-054",
@@ -645,7 +657,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Propanediol, Dimethicone, Cetearyl Ethylhexanoate, Niacinamide, Ammonium Polyacryloyldimethyl Taurate, Dipotassium Glycyrrhizate, Hydrogenated Lecithin, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Cetearyl Alcohol, Behentrimonium Methosulfate, Dimethiconol, Lecithin, Sodium Citrate, Retinol, Sodium Hyaluronate, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Alcohol, Isopropyl Myristate, Caprylyl Glycol, Citric Acid, Trisodium Ethylenediamine Disuccinate, Pentylene Glycol, Phytosphingosine, Xanthan Gum, Polysorbate 20, Ethylhexylglycerin",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-055",
@@ -669,7 +681,7 @@
     "routineStep": "serum",
     "paoMonths": 3,
     "ingredientsRaw": "Aqua/Water, Ethoxydiglycol, Ascorbic Acid, Glycerin, Propylene Glycol, Laureth-23, Tocopherol, Phenoxyethanol, Sodium Hydroxide, Ferulic Acid, Carnosine, Panthenol, Sodium Hyaluronate, Pentylene Glycol, Taraxacum Officinale Rhizome/Root Extract, Maltodextrin, Citric Acid, Eperua Falcata Bark Extract",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-057",
@@ -681,7 +693,8 @@
     "routineStep": "serum",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Glycerin, Ethylhexylglycerin, Stearic Acid, Polysorbate 60, Sorbitan Isostearate, BHT, Vanilla Planifolia Fruit Extract, Dipteryx Odorata Bean Extract, Coumarin, Retinaldehyde, Tocopherol, CI 14700, CI 77891",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "Ingredient list combined from Skinsort and Sephora; incomplete."
   },
   {
     "id": "skincare-058",
@@ -717,7 +730,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycolic Acid, Butylene Glycol, Glycerin, Sodium Hydroxide, Lactic Acid, Salicylic Acid, Tartaric Acid, Vitis Vinifera (Grape) Juice Extract, Aloe Barbadensis Leaf Juice, Opuntia Ficus-Indica Extract, Aesculus Hippocastanum (Horse Chestnut) Seed Extract, Camellia Sinensis Leaf Extract, Rubus Idaeus (Raspberry) Fruit Extract, Saccharomyces Cerevisiae Extract, Buddleja Davidii Meristem Cell Culture, Sclerocarya Birrea Seed Oil, Sodium Hyaluronate Crosspolymer, Allantoin, Hydroxyethylcellulose, Galactoarabinan, Propanediol, Citric Acid, Tetrasodium Glutamate Diacetate, Xanthan Gum, Hexylene Glycol, Phenoxyethanol, Sodium Benzoate, Caprylyl Glycol, Potassium Sorbate, Pentylene Glycol, Sodium Carbonate, Sodium Chloride, Disodium Phosphate, Sodium Phosphate, Ethylhexylglycerin",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-061",
@@ -741,7 +754,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Bifida Ferment Lysate, Glycerin, Alcohol Denat., Dimethicone, Hydroxyethylpiperazine Ethane Sulfonic Acid, Ascorbyl Glucoside, Sodium Hyaluronate, Sodium Hydroxide, Sodium Benzoate, Phenoxyethanol, Adenosine, Faex Extract, PEG-20 Methyl Glucose Sesquistearate, PEG-60 Hydrogenated Castor Oil, Salicyloyl Phytosphingosine, Ammonium Polyacryloyldimethyl Taurate, Limonene, Xanthan Gum, Caprylyl Glycol, Disodium EDTA, Octyldodecanol, Citronellol, Parfum",
-    "dataSource": "Skinsort"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-063",
@@ -753,7 +766,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Propylene Glycol, Glycerin, Alcohol Denat., PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin, Hydroxypropyl Tetrahydropyrantriol, 3-O-Ethyl Ascorbic Acid, PPG-6-Decyltetradeceth-30, Phenoxyethanol, Salicylic Acid, Xanthan Gum, Hydroxyethylcellulose, Potassium Hydroxide, Citric Acid, Sodium Citrate, Tocopheryl Acetate, Lavandula Angustifolia Oil, Disodium EDTA, Adenosine, Linalool, Butylene Glycol, Tocopherol, Citrus Aurantium Tachibana Peel Extract, Paeonia Suffruticosa Root Extract",
-    "dataSource": "Skinsort"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-064",
@@ -765,7 +778,7 @@
     "routineStep": "serum",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Propanediol, Glycereth-26, Glycerin, Niacinamide, 2,3-Butanediol, 1,2-Hexanediol, Cetyl Ethylhexanoate, Citrullus Lanatus (Watermelon) Fruit Extract, Sodium Hyaluronate, Eclipta Prostrata Extract, Melia Azadirachta Leaf Extract, Polyglyceryl-3 Methylglucose Distearate, Tromethamine, Glyceryl Stearate, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ethylhexylglycerin, Xanthan Gum, Polyquaternium-51, Moringa Oleifera Seed Oil, Parfum, Benzyl Benzoate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-065",
@@ -801,7 +814,7 @@
     "routineStep": "eye-cream",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Panax Ginseng Root Extract, Glycerin, Dipropylene Glycol, Caprylic/Capric Triglyceride, 1,2-Hexanediol, Pentaerythrityl Tetraethylhexanoate, Niacinamide, Butylene Glycol Dicaprylate/Dicaprate, Cetearyl Alcohol, Sorbitan Olivate, Cetearyl Olivate, Butylene Glycol, Hydrogenated Lecithin, Tromethamine, Carbomer, Glyceryl Stearate, Macadamia Ternifolia Seed Oil, Adenosine, Theobroma Cacao Extract, Dextrin, Cholesterol, Polyglyceryl-10 Oleate, Retinal, Brassica Campestris Sterols, Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate, Silica, Sodium Hyaluronate, Tocopherol, Aluminum/Magnesium Hydroxide Stearate, Potassium Cetyl Phosphate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Ceramide NP, Palmitoyl Tripeptide-5, Disodium EDTA, Ethylhexylglycerin",
-    "dataSource": "Skinsort"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-068",
@@ -825,7 +838,7 @@
     "routineStep": "eye-cream",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Simmondsia Chinensis (Jojoba) Seed Oil, Butyrospermum Parkii (Shea) Butter, Isododecane, Coconut Alkanes, 3-O-Ethyl Ascorbic Acid, Cetearyl Alcohol, Glycerin, C18-38 Alkyl Hydroxystearoyl Stearate, Dilinoleic Acid/Propanediol Copolymer, Polymethylsilsesquioxane, Cocoyl Proline, Dimethicone Crosspolymer, Pentaerythrityl Tetraisostearate, Tetrahexyldecyl Ascorbate, Ascorbic Acid, Gold, Glutathione, Citrus Nobilis (Mandarin Orange) Fruit Extract, Citrus Paradisi (Grapefruit) Peel Extract, Glucosyl Hesperidin, Tocopherol, Tamarindus Indica Seed Polysaccharide, Poncirus Trifoliata Fruit Extract, Morus Alba Root Extract, Linoleic Acid, Linolenic Acid, Jojoba Esters, Caprylyl Glycol, Coco-Caprylate/Caprate, Propanediol, Polyglyceryl-3 Cocoate, Polyglyceryl-4 Caprate, Polyglyceryl-6 Caprylate, Polyglyceryl-6 Ricinoleate, HDI/Trimethylol Hexyllactone Crosspolymer, Polyacrylate-13, Butylene Glycol, Polyglyceryl-3 Stearate, Polysorbate 20, Sodium Citrate, Polyisobutene, Beheneth-5, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Behenyl Alcohol, Sodium Hydroxide, Sorbic Acid, Sorbitan Isostearate, Citric Acid, Hydrolyzed Vegetable Protein, Stearic Acid, Palmitic Acid, Oleic Acid, Sorbitol, Silica, Sodium Benzoate, 1,2-Hexanediol, Xanthan Gum, Phenoxyethanol, Leuconostoc/Radish Root Ferment Filtrate, Mica, Iron Titanium Dioxide, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491)",
-    "dataSource": "Manually added"
+    "dataSource": "Open Beauty Facts (ODbL)"
   },
   {
     "id": "skincare-070",
@@ -837,7 +850,7 @@
     "routineStep": "eye-cream",
     "paoMonths": 6,
     "ingredientsRaw": "Cyclopentasiloxane, Aqua/Water, Isostearyl Palmitate, Polyethylene, Butylene Glycol, Polysilicone-11, Ethylene/Acrylic Acid Copolymer, Morus Bombycis Root Extract, Caffeine, Phytosphingosine, Triticum Vulgare Bran Extract, Scutellaria Baicalensis Root Extract, Whey Protein, Olea Europaea Fruit Extract, Camellia Sinensis Leaf Extract, Cholesterol, Linoleic Acid, Tocopheryl Acetate, Magnesium Ascorbyl Phosphate, Pyridoxine Dipalmitate, Sucrose, Glycerin, Dimethicone, Glyceryl Laurate, PEG/PPG-18/18 Dimethicone, Petrolatum, Cetyl PEG/PPG-10/1 Dimethicone, Propylene Carbonate, Sodium Chloride, Quaternium-90 Bentonite, Disodium EDTA, Phenoxyethanol, CI 77491, CI 77492, CI 77499",
-    "dataSource": "Skinsort"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-071",
@@ -873,7 +886,8 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Bambusa Vulgaris Water, 1,2-Hexanediol, Propanediol, Aqua/Water, Glycerin, Hydrogenated Polydecene, C14-22 Alcohols, C12-20 Alkyl Glucoside, Caprylic/Capric Triglyceride, Codium Fragile Extract, Palmaria Palmata Extract, Chondrus Crispus Extract, Sargassum Pallidum Extract, Butylene Glycol, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Panthenol, Vinyl Dimethicone, Cetyl Alcohol, Carbomer, Tromethamine, Sodium DNA, Hydrogenated Lecithin, Dextrin, Gardenia Florida Fruit Extract, Polyglutamic Acid, Hydrolyzed Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Potassium Hyaluronate, Sodium Hyaluronate Crosspolymer, Pentylene Glycol, Sodium Acetylated Hyaluronate, Guaiazulene",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list is incomplete. The Lookfantastic page for this product lists 10 more ingredients."
   },
   {
     "id": "skincare-074",
@@ -921,7 +935,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Helianthus Annuus Hybrid Oil, Rosa Moschata Seed Oil, Hydrogenated Coco-Glycerides, Cetearyl Alcohol, Alcohol, Simmondsia Chinensis Seed Oil, Butyrospermum Parkii Butter, Prunus Amygdalus Dulcis Oil, Caprylic/Capric Triglyceride, Glyceryl Stearate, Saccharide Isomerate, Sodium Hyaluronate, Helianthus Annuus Seed Oil, Sodium Stearoyl Glutamate, Cetearyl Glucoside, Glyceryl Caprylate, Xanthan Gum, Tocopherol, Levulinic Acid, P-Anisic Acid, Phytic Acid, Sodium Levulinate, Sodium Citrate, Citric Acid, Sodium Hydroxide, Sodium Chloride, Lavandula Oil/Extract, Pelargonium Graveolens Flower Oil, Terpineol, Citronellol, Linalool, Linalyl Acetate, Geraniol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "skincare-078",
@@ -933,7 +947,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Helianthus Annuus Hybrid Oil, Rosa Moschata Seed Oil, Simmondsia Chinensis Seed Oil, Cetearyl Alcohol, Olea Europaea Fruit Oil, Persea Gratissima Oil, Sesamum Indicum Seed Oil, Glyceryl Stearate, Alcohol, Jojoba Esters, Saccharide Isomerate, Myristyl Alcohol, Sodium Hyaluronate, Helianthus Annuus Seed Oil, Helianthus Annuus Seed Cera, Acacia Decurrens Flower Cera, Polyglycerin-3, Myristyl Glucoside, Sodium Stearoyl Glutamate, Cetearyl Glucoside, Glyceryl Caprylate, Acacia Senegal Gum, Xanthan Gum, Tocopherol, Levulinic Acid, P-Anisic Acid, Phytic Acid, Sodium Levulinate, Sodium Chloride, Sodium Citrate, Citric Acid, Sodium Hydroxide, Lavandula Oil/Extract, Pelargonium Graveolens Flower Oil, Citronellol, Linalool, Linalyl Acetate, Geraniol, Terpineol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "skincare-079",
@@ -1005,7 +1019,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Caprylic/Capric Triglyceride, Pentaerythrityl Tetraethylhexanoate, Polyglyceryl-3 Methylglucose Distearate, Niacinamide, Ceramide NP, Cholesterol, Phytosphingosine, Camellia Sinensis Leaf Extract, Stearic Acid, Oleic Acid, Lactic Acid, Hydrogenated Lecithin, Cetearyl Alcohol, Panthenol, Carbomer, Xanthan Gum, Tromethamine, 1,2-Hexanediol, Caprylyl Glycol, Hydroxyacetophenone, Caprylhydroxamic Acid",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-085",
@@ -1017,7 +1031,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Saccharomyces/Rice Ferment Filtrate, Dimethicone, Propanediol, Glycerin, Diglycerin, Diphenylsiloxy Phenyl Trimethicone, Camellia Sinensis Leaf Extract, Cladosiphon Okamuranus Extract, PEG-9 Polydimethylsiloxyethyl Dimethicone, Gold, Belamcanda Chinensis Root Extract, Rosa Multiflora Fruit Extract, Houttuynia Cordata Extract, Sophora Angustifolia Root Extract, Sodium Hyaluronate, Lecithin, Pistacia Lentiscus (Mastic) Gum, Sodium Chloride, Sodium Citrate, Mica, Tin Oxide, Dimethicone/PEG-10/15 Crosspolymer, Dimethicone/Phenyl Vinyl Dimethicone Crosspolymer, Tocopherol, Butylene Glycol, Ethylhexylglycerin, Dipropylene Glycol, Parfum, Alcohol, Phenoxyethanol, Limonene, Linalool, Citral, Titanium Dioxide (CI 77891)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-086",
@@ -1053,7 +1067,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Butylene Glycol, Glycerin, Trisiloxane, Trehalose, Saccharomyces Lysate Extract, Sodium Hyaluronate, Aloe Barbadensis Leaf Extract, Aloe Barbadensis Leaf Water, Silybum Marianum Extract, Camellia Sinensis Leaf Extract, Aloe Barbadensis Leaf Polysaccharides, Sorbitol, Sodium Polyaspartate, Caffeine, Thermus Thermophilus Ferment, Lactobacillus Ferment Lysate, Palmitoyl Hexapeptide-12, Caprylyl Glycol, Sucrose, Hydroxyethyl Urea, Ammonium Acryloyldimethyltaurate/VP Copolymer, Oleth-10, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Saccharide Isomerate, Hydrogenated Lecithin, Tromethamine, Glyceryl Polymethacrylate, Disodium EDTA, PEG-8, Hexylene Glycol, Citric Acid, Sodium Citrate, Tocopheryl Acetate, BHT, Magnesium Ascorbyl Phosphate, Phenoxyethanol, Sodium Benzoate, Potassium Sorbate, CI 14700, CI 19140",
-    "dataSource": "Skinsort"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-089",
@@ -1065,7 +1079,7 @@
     "routineStep": "moisturizer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii (Shea) Butter, Behenyl Alcohol, Xylitylglucoside, Niacinamide, Squalane, Sodium Acrylates Copolymer, Phenoxyethanol, Anhydroxylitol, 1,2-Hexanediol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xylitol, Lecithin, Ethylhexylglycerin, Glucose, Bisabolol, Sodium Hyaluronate, Teprenone, Polysorbate 60, Sorbitan Isostearate, Caprylyl Glycol, Euterpe Oleracea Fruit Extract, Potassium Sorbate, Acetyl Tetrapeptide-2, Citric Acid, Sorbic Acid, Lactic Acid/Glycolic Acid Copolymer, Tocopherol, Polyvinyl Alcohol, Palmitoyl Heptapeptide-27, Palmitoyl Oligopeptide-78, Palmitoyl Octapeptide-24, Sodium Hydroxide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-090",
@@ -1077,7 +1091,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Alcohol Denat., Triethyl Citrate, Diisopropyl Sebacate, Silica, Ethylhexyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Sodium Citrate, Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate, Perlite, Tocopherol, Caprylic/Capric Triglyceride, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Caprylyl Glycol, Citric Acid, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Drometrizole Trisiloxane, Hydroxyethylcellulose, Terephthalylidene Dicamphor Sulfonic Acid, Triethanolamine, Trisodium Ethylenediamine Disuccinate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-091",
@@ -1089,7 +1103,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Ethylhexyl Methoxycinnamate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (Nano), Triethylhexanoin, Glycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sorbitan Sesquioleate, Panthenol, Polyester-5, Sodium Acetate, Sodium Silicoaluminate, Xanthan Gum, Polysorbate 60, Sodium Acetylated Hyaluronate, Alcohol, Decyl Glucoside, Propylene Glycol, Squalane, Sorbitan Isostearate, BHT, Disodium EDTA, Caprylhydroxamic Acid, Propanediol, Phenoxyethanol, Ethylhexylglycerin",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-092",
@@ -1113,7 +1127,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Niacinamide, Coco-Caprylate/Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin, 1,2-Hexanediol, Butylene Glycol, Pentylene Glycol, Behenyl Alcohol, Poly C10-30 Alkyl Acrylate, Polyglyceryl-3 Methylglucose Distearate, Decyl Glucoside, Oryza Sativa (Rice) Extract, Tromethamine, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Stearoyl Glutamate, Polyacrylate Crosspolymer-6, Ethylhexylglycerin, Adenosine, Xanthan Gum, T-Butyl Alcohol, Tocopherol, Oryza Sativa (Rice) Germ Extract, Camellia Sinensis Leaf Extract, Aspergillus Ferment, Bacillus/Soybean Ferment Extract, Cocos Nucifera (Coconut) Fruit Extract, Lactobacillus/Pumpkin Ferment Extract, Lactobacillus/Rice Ferment, Macrocystis Pyrifera (Kelp) Extract, Monascus/Rice Ferment, Panax Ginseng Root Extract, Saccharomyces/Rice Ferment Filtrate, Saccharum Officinarum (Sugarcane) Extract",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-094",
@@ -1137,7 +1151,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Alcohol Denat., Diisopropyl Sebacate, Silica, Isopropyl Myristate, Ethylhexyl Salicylate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Glycerin, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Propanediol, Drometrizole Trisiloxane, Perlite, Caprylic/Capric Triglyceride, Tocopherol, Hydroxyacetophenone, Hydroxyethylcellulose, Sodium Hyaluronate, Thermus Thermophilus Ferment, Phenoxyethanol, Triethanolamine, Trisodium Ethylenediamine Disuccinate, Caprylyl Glycol, Terephthalylidene Dicamphor Sulfonic Acid, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Potassium Sorbate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-096",
@@ -1161,7 +1175,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Avobenzone, Homosalate, Octisalate, Octocrylene, Isododecane, Dimethicone Crosspolymer, Dimethicone/Bis-Isobutyl PPG-20 Crosspolymer, Polymethylsilsesquioxane, Isohexadecane, Dicaprylyl Carbonate, Meadowfoam Estolide, Caprylic/Capric Triglyceride, Polyester-7, Neopentyl Glycol Diheptanoate, Lithothamnion Calcareum Extract, Caprylyl Glycol, Butyrospermum Parkii (Shea) Butter, Jojoba Esters, Mannitol, Boswellia Serrata Resin Extract, Lecithin, Microcrystalline Cellulose, Diatomaceous Earth, Zinc Sulfate, Silica, Tocopherol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-098",
@@ -1173,7 +1187,8 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Zinc Oxide, Lactic Acid, Glycolic Acid, Citric Acid, Hyaluronic Acid, Niacinamide, Panthenol, Tocopherol, Helianthus Annuus Seed Oil, Polysorbate 20, Phenoxyethanol, Ethylhexylglycerin",
-    "dataSource": "Incidecoder"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 20% match."
   },
   {
     "id": "skincare-099",
@@ -1185,7 +1200,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Diphenylsiloxy Phenyl Trimethicone, Avobenzone, Homosalate, Octisalate, Octocrylene, Mineral Oil (Paraffinum Liquidum), Hydroxystearic Acid, Triethylhexanoin, PEG/PPG-9/2 Dimethyl Ether, Methyl Methacrylate Crosspolymer, Dibutyl Lauroyl Glutamide, C12-15 Alkyl Benzoate, Polyamide-8, Silica Dimethyl Silylate, Argania Spinosa Kernel Oil, Tocopheryl Acetate, PEG/PPG-14/7 Dimethyl Ether, Lecithin, Glycyrrhiza Glabra (Licorice) Root Extract, PPG-17, Castor Oil/IPDI Copolymer, Caprylic/Capric Triglyceride, BHT, Tocopherol, PEG-6, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Silica, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-100",
@@ -1197,7 +1212,7 @@
     "routineStep": "spf",
     "paoMonths": 12,
     "ingredientsRaw": "Zinc Oxide, Aqua/Water, C12-15 Alkyl Benzoate, Sorbitan Oleate Decylglucoside Crosspolymer, Argania Spinosa Kernel Oil, Tocopheryl Acetate, Ammonium Acryloyldimethyltaurate/VP Copolymer, Glycerin, Caramel, Polyester-5, Squalane, Butyrospermum Parkii (Shea) Butter Extract, Bisabolol, Phospholipids, Tocopherol, Ethyl Ferulate, Urea, Ethylhexylglycerin, Gluconolactone, Triethoxycaprylylsilane, Dimethicone, Sodium Chloride, Benzyl Alcohol, Sodium Benzoate, Sorbic Acid, Chlorphenesin, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-001",
@@ -1209,7 +1224,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, PEG-150 Distearate, Polysorbate 80, Niacinamide, Rosmarinus Officinalis (Rosemary) Leaf Water, Melissa Officinalis Flower/Leaf/Stem Water, Mentha Piperita (Peppermint) Leaf Water, Sodium Hyaluronate, Sodium Ascorbyl Phosphate, Menthol, Pentylene Glycol, Propylene Glycol, PEG-240/HDI Copolymer Bis-Decyltetradeceth-20 Ether, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Ethylhexylglycerin, Caprylyl Glycol, Disodium EDTA, Trideceth-9, 1,2-Hexanediol, Blue 1 (CI 42090), Yellow 5 (CI 19140)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-002",
@@ -1221,7 +1236,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Niacinamide, PEG-150 Distearate, Polysorbate 80, Tocopherol, Hylocereus Undatus Fruit Extract, Sodium Hyaluronate, PEG-240/HDI Copolymer Bis-Decyltetradeceth-20 Ether, Potassium Laurate, 1,2-Hexanediol, Hydroxyacetophenone, Disodium EDTA, Pentylene Glycol, Phenoxyethanol, Ethylhexylglycerin, Caprylyl Glycol, Red 40 (CI 16035), Yellow 5 (CI 19140)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-003",
@@ -1233,7 +1248,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Didecene, Squalane, Propylene Glycol, Glycerin, Octyldodecanol, Cetyl PEG/PPG-10/1 Dimethicone, Dimethicone, Polyglyceryl-4 Isostearate, Synthetic Fluorphlogopite, Isoamyl Laurate, Hydrogenated Styrene/Isoprene Copolymer, Sodium Chloride, Phenoxyethanol, Caprylic/Capric Triglyceride, Ethylhexyl Hydroxystearate, Disteardimonium Hectorite, Propylene Carbonate, Ethylhexylglycerin, Caprylyl Glycol, Helianthus Annuus (Sunflower) Seed Oil, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate, Disodium EDTA, Triethoxycaprylylsilane, Tocopherol, Polymethylsilsesquioxane, Calendula Officinalis Flower Extract, Tin Oxide, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Aluminum Hydroxide, Titanium Dioxide (CI 77891), Yellow Iron Oxide (CI 77492), Red Iron Oxide (CI 77491), Black Iron Oxide (CI 77499), Bismuth Oxychloride (CI 77163)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-004",
@@ -1245,7 +1260,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, PVP, Propanediol, Cucumis Sativus (Cucumber) Juice, Niacinamide, Sodium Hyaluronate, Carbomer, Ethylhexylglycerin, Sodium Hydroxide, Citric Acid, Phenoxyethanol, Sodium Benzoate, Potassium Sorbate, Parfum, Tetramethyl Acetyloctahydronaphthalenes, CI 42090 (Blue 1)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-005",
@@ -1257,7 +1272,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Didecene, Isododecane, Glycerin, Propanediol, Squalane, Polyglyceryl-4 Oleate, Hydrogenated Styrene/Isoprene Copolymer, Polyglyceryl-3 Polyricinoleate, Magnesium Sulfate, Tocopherol, Synthetic Fluorphlogopite, Triethoxycaprylylsilane, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, Mica, Tin Oxide, CI 77163 (Bismuth Oxychloride), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-006",
@@ -1269,7 +1284,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, PVP, Xylitylglucoside, Carbomer, Anhydroxylitol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Xylitol, Ethylhexylglycerin, Sodium Hydroxide, Phenoxyethanol, Parfum, Dimethyl Phenethyl Acetate, CI 19140 (Yellow 5), CI 42090 (Blue 1)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-007",
@@ -1281,7 +1296,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Cyclohexasiloxane, Alcohol Denat., Butyrospermum Parkii Butter / Shea Butter, Dimethicone, Ammonium Polyacryloyldimethyl Taurate, Polyglyceryl-6 Distearate, Mica, Polysilicone-11, Phenoxyethanol, Pentaerythrityl Tetraethylhexanoate, Jojoba Esters, Capryloyl Salicylic Acid, Caprylyl Glycol, Sodium Citrate, Polyacrylamide, Boron Nitride, Polyglyceryl-3 Beeswax, Cetyl Alcohol, C13-14 Isoparaffin, Adenosine, Disodium EDTA, Citric Acid, Laureth-7, Synthetic Fluorphlogopite, Tin Oxide, Alumina, Triethoxysilylethyl Polydimethylsiloxyethyl Dimethicone, Isopropyl Titanium Triisostearate, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-008",
@@ -1293,7 +1308,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aloe Barbadensis Leaf Water, Aqua/Water, Glycerin, Alcohol Denat., PEG-150 Distearate, Polyglyceryl-10 Eicosanedioate/Tetradecanedioate, Diglycerin, Cannabis Sativa (Hemp) Seed Extract, Opuntia Ficus-Indica Flower Extract, Prunus Avium (Sweet Cherry) Flower Extract, Agave Tequilana Leaf Extract, Sodium Hyaluronate, Niacinamide, Sorbitol, Pullulan, Inositol, Betaine, Carbomer, Maltose, Xylitol, Sodium Hydroxide, Sodium Benzoate, Potassium Sorbate, Sodium Phytate, Benzophenone-4, Dehydroacetic Acid, Phenoxyethanol, Propylene Glycol, Panthenol, Vegetable Amino Acids, Citric Acid, Benzoic Acid, Yellow 5 (CI 19140), Blue 1 (CI 42090), Red 33 (CI 17200)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-009",
@@ -1305,7 +1320,8 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Dimethicone, C9-12 Alkane, Isododecane, Silica, C13-15 Alkane, Dimethicone/Vinyl Dimethicone Crosspolymer, Isononyl Isononanoate, Dimethicone Crosspolymer, Dimethicone Crosspolymer-3, Phenoxyethanol, Tocopheryl Acetate, Parfum, Triethoxycaprylylsilane, Dimethyl Phenethyl Acetate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Tocopherol, CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list matches the Adore Beauty (retailer) page for this product."
   },
   {
     "id": "makeup-010",
@@ -1317,7 +1333,8 @@
     "routineStep": "primer",
     "paoMonths": 24,
     "ingredientsRaw": "Isododecane, Dimethicone, Dimethicone/Vinyl Dimethicone Crosspolymer, Polysilicone-11, Methyl Trimethicone, Caprylyl Methicone, Dimethicone Crosspolymer, Trisiloxane, Caprylyl Glycol, PEG-12 Dimethicone/PPG-20 Crosspolymer, Tocopheryl Acetate, Lauroyl Lysine, Helianthus Annuus (Sunflower) Seed Extract, Cucumis Sativus (Cucumber) Fruit Extract, Hordeum Vulgare Extract, Propylene Glycol Dicaprate, Phenoxyethanol, BHT",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 22% match."
   },
   {
     "id": "makeup-011",
@@ -1329,7 +1346,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Didecene, Mica, Glycerin, Propanediol, Squalane, Cetyl PEG/PPG-10/1 Dimethicone, Isoamyl Laurate, Hydrogenated Styrene/Isoprene Copolymer, Sodium Chloride, Caprylic/Capric Triglyceride, Hydroxyacetophenone, Polyglyceryl-4 Isostearate, 1,2-Hexanediol, Caprylyl Glycol, Trisodium Ethylenediamine Disuccinate, Hoya Lacunosa Flower Extract, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Bismuth Oxychloride (CI 77163)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-012",
@@ -1341,7 +1358,7 @@
     "routineStep": "primer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Propanediol, Glycerin, Mica, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Caprylyl Glycol, Phenethyl Alcohol, Ethylhexylglycerin, Polysorbate 60, Ascorbyl Tetraisopalmitate, Carica Papaya (Papaya) Seed Oil, Rosa Canina Fruit Oil, Lactic Acid, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-013",
@@ -1353,7 +1370,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Talc, PEG-10 Dimethicone, Trimethylsiloxysilicate, Niacinamide, Isododecane, Silica, Glycerin, Cetyl PEG/PPG-10/1 Dimethicone, Sodium Chloride, Magnesium Sulfate, Hydrogen Dimethicone, Cetyl Alcohol, Dimethicone/Vinyl Dimethicone Crosspolymer, Disteardimonium Hectorite, Methicone, Propylene Carbonate, Triethoxycaprylylsilane, Ethylhexylglycerin, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, Sodium Dehydroacetate, Potassium Sorbate, Benzoic Acid, Dehydroacetic Acid, Parfum, Acetyl Cedrene, Amyl Salicylate, Camphor, Linalyl Acetate, Tetramethyl Acetyloctahydronaphthalenes, Aluminum Hydroxide, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-014",
@@ -1365,7 +1382,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Isododecane, Talc, Coco-Caprylate, Hydrogenated Tetradecenyl/Methylpentadecene, Trimethylsiloxysilicate, Cetyl PEG/PPG-10/1 Dimethicone, Propanediol, Dimethicone, Sodium Chloride, PEG-10 Dimethicone, Sodium Hyaluronate, Citrullus Lanatus (Watermelon) Seed Oil, Tocopherol, Disteardimonium Hectorite, Caprylyl Glycol, Triethoxycaprylylsilane, Dimethiconol Stearate, Hexylene Glycol, Aluminum Hydroxide, Potassium Sorbate, Sodium Dehydroacetate, Phenoxyethanol, Parfum, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-015",
@@ -1377,7 +1394,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, C12-15 Alkyl Benzoate, Zinc Oxide, Propanediol, C13-15 Alkane, Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate, C9-12 Alkane, Isododecane, Isopentyldiol, Ceramide NP, Tocopherol, Distarch Phosphate, Saccharide Isomerate, Triethoxycaprylylsilane, Magnesium Sulfate, Pentylene Glycol, Zinc Stearate, Xanthan Gum, Tridecane, Disteardimonium Hectorite, Lecithin, Squalane, Ascorbyl Palmitate, Stearic Acid, Citric Acid, Sodium Citrate, Sodium Benzoate, Sodium Dehydroacetate, Parfum, Terpineol, Vanillin, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-016",
@@ -1389,7 +1406,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Cyclopentasiloxane, Talc, Trimethylsiloxysilicate, PEG-10 Dimethicone, Glycerin, Cetyl PEG/PPG-10/1 Dimethicone, Aloe Barbadensis Leaf Juice, Sodium Hyaluronate, Sodium Chloride, Disteardimonium Hectorite, Hydrogen Dimethicone, Propylene Carbonate, Aluminum Hydroxide, Sodium Phytate, Tropolone, Phenoxyethanol, Sodium Dehydroacetate, Parfum, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-017",
@@ -1401,7 +1418,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Cyclohexasiloxane, Nylon-12, Isododecane, Alcohol Denat., Cyclopentasiloxane, PEG-10 Dimethicone, Cetyl PEG/PPG-10/1 Dimethicone, PEG-20, Polyglyceryl-4 Isostearate, Disteardimonium Hectorite, Phenoxyethanol, Magnesium Sulfate, Disodium Stearoyl Glutamate, HDI/Trimethylol Hexyllactone Crosspolymer, Methylparaben, Acrylates Copolymer, Tocopherol, Butylparaben, Aluminum Hydroxide, Alumina, Silica, Glycerin, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-018",
@@ -1413,7 +1430,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Isododecane, Alcohol Denat., Trimethylsiloxysilicate, Butylene Glycol, PEG-10 Dimethicone, Perlite, Synthetic Fluorphlogopite, Nylon-12, Isopropyl Lauroyl Sarcosinate, Diisopropyl Sebacate, HDI/Trimethylol Hexyllactone Crosspolymer, Bis-PEG/PPG-14/14 Dimethicone, Disteardimonium Hectorite, Magnesium Sulfate, Phenoxyethanol, Disodium Stearoyl Glutamate, Silica Silylate, Dipentaerythrityl Tetrahydroxystearate/Tetraisostearate, Hydrolyzed Soy Protein, Proline, PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin, Tocopherol, Niacinamide, Glycerin, Aluminum Hydroxide, Silica, Glutamic Acid, Limonene, Tin Oxide, Pentylene Glycol, Glyceryl Acrylate/Acrylic Acid Copolymer, Linalool, Parfum, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides, Mica, CI 77288 / Chromium Oxide Greens, Kaolin",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-019",
@@ -1425,7 +1442,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Isododecane, Alcohol Denat., Butylene Glycol, Trimethylsiloxysilicate, PEG-10 Dimethicone, Perlite, Synthetic Fluorphlogopite, Nylon-12, Isopropyl Lauroyl Sarcosinate, Diisopropyl Sebacate, Disteardimonium Hectorite, HDI/Trimethylol Hexyllactone Crosspolymer, Bis-PEG/PPG-14/14 Dimethicone, Magnesium Sulfate, Aluminum Hydroxide, Phenoxyethanol, Disodium Stearoyl Glutamate, Hydrogen Dimethicone, Dipentaerythrityl Tetrahydroxystearate/Tetraisostearate, Parfum, Silica Silylate, Acrylonitrile/Methyl Methacrylate/Vinylidene Chloride Copolymer, Tocopherol, Hexyl Cinnamal, Silica, Isobutane, Benzyl Salicylate, Linalool, Alpha-Isomethyl Ionone, Benzyl Alcohol, BHT, Citronellol, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides, CI 77510 / Ferric Ammonium Ferrocyanide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-020",
@@ -1437,7 +1454,8 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Isododecane, Dimethicone, Alcohol Denat., Trimethylsiloxysilicate, Butylene Glycol, PEG-10 Dimethicone, Perlite, Sodium Hyaluronate, Nylon-12, Isopropyl Lauroyl Sarcosinate, Diisopropyl Sebacate, Disteardimonium Hectorite, HDI/Trimethylol Hexyllactone Crosspolymer, Bis-PEG/PPG-14/14 Dimethicone, Magnesium Sulfate, Synthetic Fluorphlogopite, Ethylhexyl Hydroxystearate, Phenoxyethanol, Cellulose, Dipentaerythrityl Tetrahydroxystearate/Tetraisostearate, Silica Silylate, Disodium Stearoyl Glutamate, Calcium Aluminum Borosilicate, Tocopherol, Moroccan Lava Clay, Glycerin, Aluminum Hydroxide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 77% match."
   },
   {
     "id": "makeup-021",
@@ -1449,7 +1467,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dicaprylyl Ether, Dicaprylyl Carbonate, Glycerin, Corn Starch Modified, Isododecane, Trimethylsiloxysilicate, Sodium Chloride, Tri(Polyglyceryl-3/Lauryl) Hydrogenated Trilinoleate, Stearalkonium Bentonite, Silica, Cetyl PEG/PPG-10/1 Dimethicone, 2,3-Butanediol, Propylene Carbonate, Parfum, Mica, Tocopherol, Sodium Benzoate, Triethoxycaprylylsilane, Chlorphenesin, Ascorbyl Palmitate, Propylene Glycol, Panthenol, Cucumis Melo (Melon) Fruit Extract, Methicone, Pyrus Malus (Apple) Fruit Extract, Prunus Armeniaca (Apricot) Fruit Extract, Potassium Sorbate, Pantolactone, Benzoic Acid, Sorbic Acid, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-022",
@@ -1461,7 +1479,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Diphenylsiloxy Phenyl Trimethicone, Phenyl Trimethicone, Caprylyl Methicone, Trimethylsiloxysilicate, Propylene Glycol Dibenzoate, Isododecane, Glycerin, Butylene Glycol, Methyl Trimethicone, Lauryl Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, C13-15 Alkane, Polymethylsilsesquioxane, Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, Alcohol Denat., Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Sorbitan Sesquioleate, Disteardimonium Hectorite, 1,2-Hexanediol, Palmitoyl Tetrapeptide-10, Arnica Montana Flower Extract, Hydrolyzed Hyaluronic Acid, Squalane, Pseudozyma Epicola/Camellia Sinensis Seed Oil Ferment Extract Filtrate, Pseudozyma Epicola/Apricot Kernel Oil/Olive Fruit Oil/Sweet Almond Oil/Sunflower Seed Oil/Licorice Root Extract Ferment Extract Filtrate, Pseudozyma Epicola/Apricot Kernel Oil/Olive Fruit Oil/Sunflower Seed Oil/Sweet Almond Oil/(Angelica Gigas/Lithospermum Erythrorhizon) Root Ferment Extract Filtrate, Solanum Lycopersicum (Tomato) Fruit Extract, Dunaliella Salina Extract, Hedychium Coronarium Root Extract, Tocopherol, Althaea Rosea Flower Extract, Taraxacum Officinale (Dandelion) Extract, Perilla Ocymoides Leaf Extract, Panax Notoginseng Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Chamomilla Recutita (Matricaria) Extract, Centella Asiatica Extract, Pseudozyma Epicola/Sunflower Seed Oil Ferment Extract Filtrate, Caprylyl Glycol, Ethylhexylglycerin, Magnesium Sulfate, Polypropylsilsesquioxane, Acrylates/Dimethicone Copolymer, Triethoxycaprylylsilane, Dimethicone/Vinyl Dimethicone Crosspolymer, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-023",
@@ -1473,7 +1491,8 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, C15-19 Alkane, Isododecane, Glycerin, Sorbitol, Alcohol Denat., Hydrogenated Starch Hydrolysate, Cetyl PEG/PPG-10/1 Dimethicone, Polyglyceryl-4 Isostearate, Aluminum Starch Octenylsuccinate, Synthetic Fluorphlogopite, Disteardimonium Hectorite, Phenoxyethanol, Magnesium Sulfate, Cellulose Gum, Dimethiconol, Silica Silylate, Disodium Stearoyl Glutamate, Caprylyl Glycol, Propylene Carbonate, Parfum, PEG/PPG-18/18 Dimethicone, Trihydroxystearin, Niacinamide, Aluminum Hydroxide, Hydrolyzed Lupine Protein, Acetylated Glycol Stearate, Benzyl Salicylate, Silica, Hexyl Cinnamal, Benzyl Alcohol, Pancratium Maritimum Extract, Limonene, Linalool, Sodium Benzoate, Kaolin, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Tocopherol, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list matches the newer version of this foundation, Luminous Silk Natural Glow Blurring."
   },
   {
     "id": "makeup-024",
@@ -1485,19 +1504,19 @@
     "routineStep": "foundation",
     "paoMonths": 24,
     "ingredientsRaw": "Aqua/Water, Methyl Trimethicone, Dimethicone, Trimethylsiloxysilicate, Niacinamide, PEG-10 Dimethicone, Glycerin, PEG-9 Polydimethylsiloxyethyl Dimethicone, Sodium Chloride, Titanium Dioxide, Silica, Sodium Hyaluronate, Laminaria Saccharina Extract, Lactobacillus Ferment, Butylene Glycol, Triethyl Citrate, Alumina, Disteardimonium Hectorite, Dimethicone/PEG-10/15 Crosspolymer, Triethoxycaprylylsilane, Tocopheryl Acetate, Resveratrol, Sodium Citrate, Phenoxyethanol, Chlorphenesin, Sorbic Acid, Potassium Sorbate, Mica, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-025",
     "legacyCode": "M25",
     "brand": "NARS",
-    "name": "Natural Radiant Longwear Foundation",
+    "name": "Natural Matte Longwear Foundation",
     "category": "makeup",
     "tier": "high-end",
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Polyisobutene, Trimethylsiloxysilicate, Silica, Undecane, C9-12 Alkane, Ethylhexyl Olivate, Propanediol, Polyglyceryl-3 Diisostearate, Glycerin, Dipeptide-15, Tridecane, Lauroyl Lysine, Polyglyceryl-6 Polyricinoleate, Sea Salt/Maris Sal/Sel Marin, Chlorella Vulgaris Extract, Disteardimonium Hectorite, Stearic Acid, Aluminum Hydroxide, Coco-Caprylate/Caprate, Squalane, Niacinamide, Sodium Dilauramidoglutamide Lysine, Magnesium Chloride, Tocopherol, Lecithin, Lactic Acid, Phenoxyethanol, May Contain: Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Manually added"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-026",
@@ -1509,7 +1528,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Octisalate, Titanium Dioxide, Aqua/Water, Alcohol, Methyl Trimethicone, Isododecane, Phenyl Trimethicone, Glycerin, PEG-9 Polydimethylsiloxyethyl Dimethicone, Trimethyl Pentaphenyl Trisiloxane, Acrylates/Dimethicone Copolymer, Dimethicone, Butylene Glycol, Cetyl Dimethicone, Niacinamide, Disteardimonium Hectorite, Cellulose, Cetyl PEG/PPG-10/1 Dimethicone, Sodium Myristoyl Glutamate, Parfum, Propylene Carbonate, Chlorphenesin, VP/VA Copolymer, Stearic Acid, Alumina, Hyaluronic Acid, Aluminum Hydroxide, Tocopherol, Tromethamine, Pentylene Glycol, Iris Florentina Root Extract, Tropaeolum Majus Flower/Leaf/Stem Extract, Sodium Benzoate, Potassium Sorbate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Triisopropanolamine, Acetyl Hexapeptide-8, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-027",
@@ -1521,7 +1540,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Zinc Oxide, Aqua/Water, Squalane, Shea Butter Ethyl Esters, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butyloctyl Salicylate, Propanediol, Isopropyl Isostearate, Polyglyceryl-3 Diisostearate, Methylpropanediol, Niacinamide, Sodium Chloride, Lecithin, Caprylyl Glycol, Silica, Aloe Barbadensis Leaf Juice Powder, Bisabolol, Hydrolyzed Sodium Hyaluronate, Allantoin, Phenylpropanol, Sodium Myristoyl Glutamate, Sodium Hyaluronate, Tetrasodium Glutamate Diacetate, Aluminum Hydroxide, Polyhydroxystearic Acid, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-028",
@@ -1533,7 +1552,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Isododecane, Dimethicone, Coco-Caprylate/Caprate, Cetyl PEG/PPG-10/1 Dimethicone, Butylene Glycol, Glycerin, Propanediol, Silica, Opuntia Ficus-Indica Stem Extract, Tocopherol, Disteardimonium Hectorite, Sodium Chloride, Dimethicone Crosspolymer, Hydroxyacetophenone, Magnesium Sulfate, PEG-10 Dimethicone, Triethoxycaprylylsilane, 1,2-Hexanediol, Caprylyl Glycol, Lecithin, Sodium Gluconate, Ascorbyl Palmitate, Citric Acid, Sodium Benzoate, Potassium Sorbate, Aluminum Hydroxide, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-029",
@@ -1545,7 +1564,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Cyclopentasiloxane, Butylene Glycol, Diisopropyl Adipate, Ethylhexyl Methoxycinnamate, Titanium Dioxide, Caprylic/Capric Triglyceride, Lauryl PEG-10 Tris(Trimethylsiloxy)Silylethyl Dimethicone, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Sodium Chloride, Trimethylsiloxysilicate, Disteardimonium Hectorite, Polyhydroxystearic Acid, Phenoxyethanol, Imidazolidinyl Urea, Silica, Alumina, Caprylyl Glycol, Parfum, Stearic Acid, Disodium EDTA, Triethoxycaprylylsilane, Polyquaternium-51, BHT, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-030",
@@ -1557,7 +1576,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Coco-Caprylate/Caprate, PEG-10 Dimethicone, Butylene Glycol, Synthetic Fluorphlogopite, Titanium Dioxide (Nano), Glycerin, Erythritol, Silica, Zea Mays Starch, Cetyl PEG/PPG-10/1 Dimethicone, Trimethylsiloxysilicate, Disteardimonium Hectorite, Sodium Chloride, Helianthus Annuus Seed Oil, Tocopheryl Acetate, Sodium Hyaluronate, Urea, Allantoin, Maltose, Fructose, Glucose, Tocopherol, Beta-Sitosterol, Squalene, Lauroyl Lysine, Sodium Lactate, Sodium PCA, Trehalose, Stearic Acid, Polyglyceryl-2 Tetraisostearate, Pentylene Glycol, Aluminum Hydroxide, Sodium Hydroxide, Citric Acid, Phenoxyethanol, Ethylhexylglycerin, Parfum, Linalyl Acetate, Pinene, Terpineol, May Contain: Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Manually added"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-031",
@@ -1569,7 +1588,7 @@
     "routineStep": "foundation",
     "paoMonths": 12,
     "ingredientsRaw": "Cyclopentasiloxane, Aqua/Water, Alcohol, Trimethylsiloxysilicate, Polyurethane-35, PEG-9 Polydimethylsiloxyethyl Dimethicone, Phenyl Trimethicone, Glycerin, Silica, Disteardimonium Hectorite, Sodium Myristoyl Glutamate, Glyceryl Undecyl Dimethicone, Phenoxyethanol, Propylene Carbonate, VP/VA Copolymer, Tetrasodium EDTA, Parfum, Aluminum Hydroxide, Linalool, Limonene, Citronellol, BHT, Tocopherol, CI 19140 (Yellow 5, Yellow 5 Lake), CI 42090 (Blue 1 Lake), CI 77007 (Ultramarines), CI 77163 (Bismuth Oxychloride), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-032",
@@ -1581,7 +1600,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Isododecane, Isononyl Isononanoate, Glycerin, Polyglyceryl-3 Polyricinoleate, Lauroyl Lysine, Tocopherol, Polyglyceryl-3 Diisostearate, Hydrogenated Polycyclopentadiene, Disteardimonium Hectorite, Potassium Cetyl Phosphate, Sodium Chloride, Synthetic Beeswax, Ethylhexylglycerin, Xanthan Gum, Lecithin, Tetrasodium Glutamate Diacetate, Ascorbyl Palmitate, Citric Acid, Phenoxyethanol, Parfum, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-033",
@@ -1593,7 +1612,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Talc, Dimethicone, Dicaprylyl Ether, Cetyl PEG/PPG-10/1 Dimethicone, Glycerin, Isododecane, Trimethylsiloxysilicate, Hydrogen Dimethicone, Stevia Rebaudiana Extract, Sodium Hyaluronate, Tocopherol, Sodium Chloride, Magnesium Sulfate, Polysilicone-11, Disteardimonium Hectorite, Propylene Carbonate, Ethylhexylglycerin, Laureth-12, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, Sodium Dehydroacetate, Potassium Sorbate, Benzoic Acid, Dehydroacetic Acid, Sorbic Acid, Parfum, Aluminum Hydroxide, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-034",
@@ -1605,7 +1624,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Triethylhexanoin, Ethylhexyl Palmitate, Mica, Sorbitan Sesquioleate, Euphorbia Cerifera Cera (Euphorbia Cerifera (Candelilla) Wax), Diisostearoyl Polyglyceryl-3 Dimer Dilinoleate, Helianthus Annuus (Sunflower) Seed Wax, Tribehenin, Synthetic Fluorphlogopite, Tapioca Starch, Butyrospermum Parkii (Shea) Butter, Bisabolol, Tocopherol, Helianthus Annuus (Sunflower) Seed Oil, Tocopheryl Acetate, Ricinus Communis (Castor) Seed Oil, Sodium Hyaluronate, Ascorbyl Palmitate, Hydrogenated Castor Oil, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-035",
@@ -1629,7 +1648,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Isododecane, Glycerin, PEG-9 Polydimethylsiloxyethyl Dimethicone, Propylene Glycol, Disteardimonium Hectorite, Silica, Dimethicone Crosspolymer, PEG-10 Dimethicone, Cetyl PEG/PPG-10/1 Dimethicone, Phenoxyethanol, Sodium Chloride, Polyglyceryl-4 Stearate, Caprylyl Glycol, Disodium Stearoyl Glutamate, Ethylhexylglycerin, Chlorphenesin, Aluminum Hydroxide, Steareth-20, Lycium Barbarum Fruit Extract, Chlorhexidine Digluconate, Sodium Benzoate, N-Hydroxysuccinimide, Lactic Acid, Potassium Sorbate, Tocopherol, Sodium Citrate, Palmitoyl Tripeptide-1, Chrysin, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Palmitoyl Tetrapeptide-7, Citric Acid, Biotin, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-037",
@@ -1641,7 +1660,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Polyisobutene, Hydrogenated Polydecene, Isononyl Isononanoate, Polyglyceryl-3 Diisostearate, Glycerin, Trimethylsiloxysilicate, Disteardimonium Hectorite, Butylene Glycol, Silica, Sorbitan Olivate, Sorbitan Sesquiisostearate, Glyceryl Behenate / Eicosadioate, Polyhydroxystearic Acid, Camellia Sinensis Leaf Extract, Helianthus Annuus Seed Oil / Sunflower Seed Oil, Tremella Fuciformis Polysaccharide, Centella Asiatica Extract, Allantoin, Tocopherol, Sodium Chloride, Magnesium Sulfate, Ethylhexylglycerin, Phenoxyethanol, CI 77491, CI 77492, CI 77499 / Iron Oxides, CI 77891 / Titanium Dioxide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-038",
@@ -1653,7 +1672,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Dimethicone, Propylene Glycol, Butylene Glycol Dicaprylate/Dicaprate, Trimethylsiloxysilicate, Polyglyceryl-4 Diisostearate/Polyhydroxystearate/Sebacate, Ethylhexyl Hydroxystearate, Cetyl PEG/PPG-10/1 Dimethicone, Caprylic/Capric Triglyceride, PEG-10 Dimethicone, Disteardimonium Hectorite, Sodium Chloride, Phenoxyethanol, Acrylates/Polytrimethylsiloxymethacrylate Copolymer, Polyhydroxystearic Acid, Triethoxysilylethyl Polydimethylsiloxyethyl Dimethicone, Isopropyl Titanium Triisostearate, Dimethicone/Vinyl Dimethicone Crosspolymer, Trihydroxystearin, Silica, Ethylhexylglycerin, Caprylyl Glycol, Disodium EDTA, Sodium Hyaluronate, Rosa Damascena Flower Water, Titanium Dioxide (CI 77891), Yellow Iron Oxide (CI 77492), Red Iron Oxide (CI 77491), Black Iron Oxide (CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-039",
@@ -1677,7 +1696,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Cyclopentasiloxane, Cyclohexasiloxane, Butylene Glycol, Methyl Methacrylate Crosspolymer, PEG-10 Dimethicone, Trimethylsiloxysilicate, Sodium Chloride, Disteardimonium Hectorite, Cetyl PEG/PPG-10/1 Dimethicone, Triethyl Citrate, Aluminum Hydroxide, Triethoxycaprylylsilane, Phenoxyethanol, Dimethicone/Vinyl Dimethicone Crosspolymer, Parfum, Ethylhexylglycerin, Olea Europaea (Olive) Fruit Oil, Disodium EDTA, Butyrospermum Parkii (Shea) Butter, Mangifera Indica (Mango) Seed Butter, Ulmus Davidiana Root Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Helianthus Annuus (Sunflower) Seed Oil, Convallaria Majalis Bulb/Root Extract, Leontopodium Alpinum Flower/Leaf Extract, Lilium Candidum Flower Extract, Magnolia Liliflora Flower Extract, Paeonia Lactiflora Root Extract, Tocopherol, Amyl Cinnamal, Benzyl Salicylate, Geraniol, Hexyl Cinnamal, Hydroxycitronellal, Limonene, Linalool, Glycerin, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, May Contain: Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Manually added"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-041",
@@ -1689,7 +1708,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Polyisobutene, Isononyl Isononanoate, Propanediol, Glycerin, Polyglyceryl-3 Polyricinoleate, Polyglyceryl-3 Diisostearate, Disteardimonium Hectorite, Sorbitan Isostearate, Magnesium Sulfate, Sodium Dehydroacetate, Caprylyl Glycol, 1,2-Hexanediol, Magnesium Stearate, Tocopheryl Acetate, Sodium Lauroyl Glutamate, Lysine, Magnesium Chloride, Sodium Hyaluronate, Cassia Angustifolia Seed Polysaccharide, Centella Asiatica Extract, Lactobacillus Ferment Lysate, Camellia Sinensis Leaf Extract, Punica Granatum Bark/Fruit Extract, Lactobacillus Ferment, Caffeine, Aluminum Hydroxide (CI 77002), Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Manually added"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-042",
@@ -1701,7 +1720,8 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Mica, Octyldodecanol, Polyglyceryl-2 Dipolyhydroxystearate, Ethylhexyl Olivate, Undecane, Glycerin, Polyhydroxystearic Acid, Polyglyceryl-3 Diisostearate, Galactoarabinan, Helianthus Annuus (Sunflower) Seed Cera (Wax), Tridecane, Propanediol, Lecithin, Glyceryl Oleate, Pentylene Glycol, Panthenol, Sodium Hyaluronate, Palmitoyl Tripeptide-5, Caffeine, Squalane, Dunaliella Salina (Algae) Extract, Tocopherol, Maltodextrin, Arnica Montana Flower Extract, Helianthus Annuus (Sunflower) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Oil, Foeniculum Vulgare (Fennel) Fruit Oil, Potassium Sorbate, Sodium Benzoate, Glycine Soja (Soybean) Oil, Phenethyl Alcohol, Ascorbyl Palmitate, Hydrogenated Palm Glycerides Citrate, Phytosterols, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 73% match."
   },
   {
     "id": "makeup-043",
@@ -1713,7 +1733,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Polyglyceryl-6 Polyricinoleate, Butylene Glycol, Ethylhexyl Olivate, Glycerin, Heptyl Undecylenate, Polyglyceryl-2 Isostearate, Disteardimonium Hectorite, Polyglyceryl-10 Pentaisostearate, Magnesium Sulfate, Aloe Barbadensis Leaf Juice, Collagen Amino Acids, Caffeine, Hedychium Coronarium Root Extract, Echium Plantagineum Seed Oil, Helianthus Annuus (Sunflower) Seed Oil Unsaponifiables, Arnica Montana Flower Extract, Orobanche Rapum Extract, Cardiospermum Halicacabum Flower/Leaf/Vine Extract, Tocopherol, Hydrogenated Lecithin, Squalane, Octyldodecanol, Silica, Propanediol, Mica, Ethylhexylglycerin, Sodium Hyaluronate, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Manually added"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-044",
@@ -1725,7 +1745,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Cyclopentasiloxane, Hydrogenated Polyisobutene, Glycerin, Sorbitan Isostearate, Propylene Glycol, Ozokerite, Cera Microcristallina / Microcrystalline Wax, Magnesium Sulfate, Disteardimonium Hectorite, Disodium Stearoyl Glutamate, Methylparaben, Butylparaben, Phenoxyethanol, Acrylates Copolymer, Tocopherol, Silica, Chamomilla Recutita Flower Extract, Alumina, Aluminum Hydroxide, Mica, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-045",
@@ -1737,7 +1757,7 @@
     "routineStep": "concealer",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Undecane, Dimethicone, Glycerin, Tridecane, Polyglyceryl-4 Isostearate, Pentylene Glycol, Cetyl PEG/PPG-10/1 Dimethicone, Hexyl Laurate, Magnesium Sulfate, Disteardimonium Hectorite, Rosa Gallica Flower Extract, Helianthus Annuus Seed Oil / Sunflower Seed Oil, Moringa Oleifera Seed Extract, Nymphaea Alba Flower Extract, Isobutane, Sorbitol, Trihydroxystearin, Cellulose Gum, Aluminum Hydroxide, Disodium Phosphate, Disodium Stearoyl Glutamate, Propanediol, Propylene Glycol, Citric Acid, Acetylated Glycol Stearate, Ethylhexylglycerin, Acrylonitrile/Methyl Methacrylate/Vinylidene Chloride Copolymer, Tocopherol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, CI 77491, CI 77492, CI 77499 / Iron Oxides, CI 77891 / Titanium Dioxide",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-046",
@@ -1749,7 +1769,7 @@
     "routineStep": "powder",
     "paoMonths": 24,
     "ingredientsRaw": "Talc, Aluminum Starch Octenylsuccinate, Sapphire Powder, Aqua/Water, Magnesium Stearate, Caprylic/Capric Triglyceride, Bis-Diglyceryl Polyacyladipate-2, Ethylhexyl Palmitate, Caprylyl Glycol, Hexylene Glycol, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-047",
@@ -1761,7 +1781,7 @@
     "routineStep": "powder",
     "paoMonths": 24,
     "ingredientsRaw": "Mica, Kaolin, Caprylic/Capric Triglyceride, Synthetic Fluorphlogopite, Magnesium Stearate, Copernicia Cerifera Cera, Silica, Glyceryl Caprylate, Pentylene Glycol, Saccharomyces Ferment, Magnolia Officinalis Bark Extract, Potassium Sorbate, Sodium Benzoate, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-048",
@@ -1773,7 +1793,7 @@
     "routineStep": "powder",
     "paoMonths": 12,
     "ingredientsRaw": "Synthetic Fluorphlogopite, Silica, Alumina, Helianthus Annuus (Sunflower) Seed Oil, Tocopheryl Acetate, Aloe Barbadensis Leaf Extract, Tocopherol, Squalane, Ethylhexylglycerin, Phenoxyethanol, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77742 (Manganese Violet)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-049",
@@ -1785,7 +1805,7 @@
     "routineStep": "powder",
     "paoMonths": 24,
     "ingredientsRaw": "Talc, Perlite, Triisostearin, Phenyl Trimethicone, Magnesium Stearate, Caprylyl Glycol, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-050",
@@ -1797,7 +1817,7 @@
     "routineStep": "powder",
     "paoMonths": 30,
     "ingredientsRaw": "Talc, Mica, Magnesium Stearate, Polyethylene, Petrolatum, Phenyl Trimethicone, Dimethicone, Polybutene, Isostearyl Neopentanoate, Ethylhexyl Methoxycinnamate, Tocopheryl Acetate, Methylparaben, Cocos Nucifera (Coconut) Oil, Paraffinum Liquidum / Mineral Oil / Huile Minerale, Propylparaben, Zinc Oxide, Parfum, Aloe Barbadensis Leaf Extract, BHT, Butylphenyl Methylpropional, Benzyl Salicylate, Citronellol, Hexyl Cinnamal, Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde, Linalool, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Ultramarines (CI 77007)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-051",
@@ -1809,7 +1829,7 @@
     "routineStep": "powder",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Synthetic Fluorphlogopite, Silica, Dimethicone, Nylon-12, Caprylyl Glycol, Pentylene Glycol, Oryza Sativa Starch / Oryza Sativa (Rice) Starch, Phenyl Trimethicone, Sodium Dehydroacetate, Octyldodecyl Stearoyl Stearate, Diisostearyl Malate, Parfum, Tocopheryl Acetate, Benzyl Salicylate, Sorbitan Sesquioleate, Hexyl Cinnamal, Linalool, Coumarin, Hydroxycitronellal, Benzyl Benzoate, Iron Oxides (CI 77492, CI 77491), Ultramarines (CI 77007), Red 30 (CI 73360), Red 28 Lake (CI 45410), Yellow 5 Lake (CI 19140), Manganese Violet (CI 77742)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-052",
@@ -1821,7 +1841,7 @@
     "routineStep": "powder",
     "paoMonths": 18,
     "ingredientsRaw": "Talc, Mica, Polymethyl Methacrylate, Dimethicone, Silica, Pentaerythrityl Tetraisostearate, Cetearyl Ethylhexanoate, Zinc Stearate, Zea Mays (Corn) Starch, Chlorphenesin, Potassium Sorbate, Tocopheryl Acetate, PEI-10, Propylene Glycol, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Rosa Multiflora Flower Wax, Tetrasodium EDTA, Aqua/Water, Dimethiconol, Tilia Cordata Flower Extract, Methylparaben, Ethylparaben, Propylparaben, Butylparaben, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-053",
@@ -1833,7 +1853,7 @@
     "routineStep": "powder",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Magnesium Myristate, Nylon-12, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Zea Mays (Corn) Starch, Ascorbyl Palmitate, Tocopherol, Lauroyl Lysine, Polymethyl Methacrylate, Methicone, Sodium Dehydroacetate, Methylparaben, Propylparaben, Butylparaben",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-054",
@@ -1845,7 +1865,8 @@
     "routineStep": "powder",
     "paoMonths": 12,
     "ingredientsRaw": "Aluminum Starch Octenylsuccinate, Mica, Silica, Dimethicone, Sodium Hyaluronate, Aqua/Water, Dimethicone/Vinyl Dimethicone Crosspolymer, Phenoxyethanol, Ethylhexylglycerin, Iron Oxides (CI 77492, CI 77491, CI 77499), Titanium Dioxide (CI 77891)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Zalando page for this product is only a 69% match."
   },
   {
     "id": "makeup-055",
@@ -1857,7 +1878,7 @@
     "routineStep": "powder",
     "paoMonths": 12,
     "ingredientsRaw": "Nylon-12, Talc, Zea Mays (Corn) Starch, Aqua/Water, Phenoxyethanol, Caprylyl Glycol, Ethylhexylglycerin, Hexylene Glycol, O-Cymen-5-Ol, Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-056",
@@ -1869,7 +1890,8 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Mica, Zea Mays (Corn) Starch, Octyldodecanol, Octyldodecyl Stearoyl Stearate, Hibiscus Sabdariffa Flower Extract, Gardenia Taitensis Flower, Tropolone, Tocopherol, Cocos Nucifera (Coconut) Oil, Caprylyl Glycol, 1,2-Hexanediol, Xanthan Gum, Tin Oxide, CI 15850 (Red 7 Lake), CI 77491 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The original source of this ingredient list could not be confirmed."
   },
   {
     "id": "makeup-057",
@@ -1881,7 +1903,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Isononyl Isononanoate, Ricinus Communis (Castor) Seed Oil, Ethylhexyl Palmitate, C12-15 Alkyl Benzoate, Helianthus Annuus (Sunflower) Seed Wax, Euphorbia Cerifera Cera (Candelilla) Wax, Mica, Silica, Synthetic Fluorphlogopite, Dicalcium Phosphate Dihydrate, Tocopheryl Acetate, Helianthus Annuus (Sunflower) Seed Oil, Tocopherol, Ascorbyl Palmitate, Benzyl Alcohol, Aroma (Flavor), Tin Oxide, CI 77491, CI 77492 (Iron Oxides), CI 77891 (Titanium Dioxide), CI 45410 (Red 28 Lake)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-058",
@@ -1893,7 +1915,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Ricinus Communis (Castor) Seed Oil, Octyldodecanol, Neopentyl Glycol Dicaprylate/Dicaprate, Kaolin, Calcium Carbonate, Isostearyl Alcohol, Oryza Sativa Cera, Euphorbia Cerifera Cera, Cocos Nucifera (Coconut) Oil, Tocopheryl Acetate, Disteardimonium Hectorite, Glyceryl Caprylate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Parfum, Aluminum Hydroxide, CI 15850 (Red 6 Lake / Red 7 Lake), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-059",
@@ -1905,7 +1927,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Mica, Zea Mays (Corn) Starch, Octyldodecanol, Octyldodecyl Stearoyl Stearate, Cetearyl Ethylhexanoate, Tropolone, Caprylyl Glycol, 1,2-Hexanediol, Xanthan Gum, Tin Oxide, CI 15850, CI 77492, CI 77491, CI 77891",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-060",
@@ -1917,7 +1939,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Mica, Talc, Silica, Lauroyl Lysine, Trimethylsiloxyphenyl Dimethicone, Ethylhexyl Palmitate, Zinc Stearate, Octyldodecanol, Mangifera Indica Seed Butter / Mango Seed Butter, Helianthus Annuus Seed Oil / Sunflower Seed Oil, Prunus Amygdalus Dulcis Oil / Sweet Almond Oil, Butyrospermum Parkii Butter / Shea Butter, Aroma / Flavor, Caprylyl Glycol, Isostearyl Isostearate, Octyldodecyl Stearoyl Stearate, Tocopherol, Phenoxyethanol, Linalool, Limonene, Titanium Dioxide (CI 77891), CI 15850 / Red 7 Lake, CI 45410 / Red 28 Lake",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-061",
@@ -1929,7 +1951,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Hydrogenated Polyisobutene, Hydrogenated Poly(C6-14 Olefin), Octyldodecanol, Trimethylolpropane Triisostearate, Boron Nitride, Hydrogenated Styrene/Methylstyrene/Indene Copolymer, Illite, C9-12 Alkane, Trimethylsiloxysilicate, Alumina, Disteardimonium Hectorite, Phenyl Trimethicone, Ethylene/Propylene/Styrene Copolymer, Propylene Carbonate, Sorbitan Sesquioleate, Triethoxycaprylylsilane, Ethylhexylglycerin, Tin Oxide, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Butylene/Ethylene/Styrene Copolymer, Tocopherol, Rosa Damascena Flower Water, Aqua/Water, Ricinus Communis (Castor) Seed Oil, Sodium Hyaluronate, Hydrogenated Castor Oil, Hibiscus Mutabilis Flower Extract, Phenoxyethanol, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 28 Lake (CI 45410), Red 6 Lake (CI 15850), Red 7 Lake (CI 15850), Yellow 5 Lake (CI 19140), Yellow 6 Lake (CI 15985), Blue 1 Lake (CI 42090)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-062",
@@ -1941,7 +1963,8 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Mica, Dimethicone, Silica, Synthetic Fluorphlogopite, Simmondsia Chinensis (Jojoba) Seed Oil, Vitis Vinifera (Grape) Leaf Extract, Pseudozyma Epicola/Olive Fruit Oil Ferment Filtrate, Lauroyl Lysine, Cetearyl Ethylhexanoate, Caprylyl Glycol, Magnesium Aluminum Silicate, Tin Oxide, Calcium Sodium Borosilicate, Calcium Aluminum Borosilicate, Hexylene Glycol, Polysorbate 80, Sorbitan Oleate, Sorbitan Stearate, Polysorbate 20, Acrylamide/Sodium Acryloyldimethyltaurate Copolymer, Octyldodecyl Stearoyl Stearate, Nylon-12, Isopropyl Palmitate, Tocopheryl Acetate, Isohexadecane, Aqua/Water, Propanediol, Phenoxyethanol, Sodium Dehydroacetate, Aluminum Hydroxide, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 7 (CI 15850), Yellow 5 Lake (CI 19140), Yellow 6 Lake (CI 15985)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 78% match."
   },
   {
     "id": "makeup-063",
@@ -1953,7 +1976,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Hydrogenated Polyisobutene, Hydrogenated Poly(C6-14 Olefin), Mica, Octyldodecanol, Ethylene/Propylene/Styrene Copolymer, Trimethylsiloxysilicate, Isododecane, 1,2-Hexanediol, Disteardimonium Hectorite, Sorbitan Sesquioleate, Propylene Carbonate, Triethoxycaprylylsilane, Aluminum Hydroxide, Helianthus Annuus (Sunflower) Seed Oil, Gardenia Florida Fruit Extract, Nelumbo Nucifera (Sacred Lotus) Flower Extract, Nymphaea Odorata Root Extract, Iron Oxides (CI 77491, CI 77492, CI 77499), Red 7 Lake (CI 15850), Yellow 6 Lake (CI 15985), Titanium Dioxide (CI 77891), Yellow 5 Lake (CI 19140), Red 28 Lake (CI 45410), Blue 1 Lake (CI 42090)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-064",
@@ -1977,7 +2000,8 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "PPG-3 Benzyl Ether Myristate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Ethylhexyl Stearate, Triisostearyl Citrate, Diisostearyl Malate, Polyethylene, Polybutene, Silica, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Nylon-12, Disteardimonium Hectorite, Octyldodecanol, Tocopheryl Acetate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Propylene Carbonate, Synthetic Fluorphlogopite, Mica, Magnesium Myristate, Octyldodecyl Stearoyl Stearate, Glyceryl Triacetyl Ricinoleate, PEG-12 Dimethicone, Caprylic/Capric Triglyceride, Caprylyl Glycol, Polyhydroxystearic Acid, Hexylene Glycol, Hydrogenated Phosphatidylcholine, Trimyristin, Triethoxycaprylylsilane, Phenoxyethanol, Potassium Sorbate, Farnesol, Linalool, Tin Oxide, CI 77891 (Titanium Dioxide), CI 15850 (Red 7 Lake), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 19140 (Yellow 5 Lake), CI 15850 (Red 6 Lake), CI 73360 (Red 30 Lake), CI 45410 (Red 28 Lake), CI 16035 (Red 40 Lake), CI 77163 (Bismuth Oxychloride)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The IPSY page for this product is only a 50% match."
   },
   {
     "id": "makeup-066",
@@ -1989,7 +2013,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Sorbitol, Propanediol, Butylene Glycol, Aloe Barbadensis Leaf Juice, Niacinamide, Hibiscus Rosa-Sinensis Flower Extract, Hylocereus Undatus Fruit Extract, Kappaphycus Alvarezii Extract, Tremella Fuciformis Polysaccharide, Chlorella Ferment, Tocopherol, Maris Aqua/Sea Water/Eau De Mer, Allantoin, Agarose, Carbomer, Sodium Hydroxide, Glyceryl Acrylate/Acrylic Acid Copolymer, PVM/MA Copolymer, Potassium Carbonate, Citric Acid, 1,2-Hexanediol, Caprylyl Glycol, Ethylhexylglycerin, Benzoic Acid, Potassium Sorbate, Sodium Benzoate, Benzyl Alcohol, Phenoxyethanol, Parfum, Linalool, Red 22 (CI 45380), Red 28 (CI 45410), Red 33 (CI 17200), Red 40 (CI 16035), Yellow 6 (CI 15985)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-067",
@@ -2001,7 +2025,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Glycerin, Polysorbate 20, Sodium Dehydroacetate, Hydroxyacetophenone, 1,2-Hexanediol, Caprylyl Glycol, Parfum, Sodium Hydroxide, Tetrasodium EDTA, Maltodextrin, Citric Acid, Geraniol, Citronellol, Linalool, Hexyl Cinnamal, CI 75470 (Carmine)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-068",
@@ -2013,7 +2037,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Dimethicone, Mica, Zinc Oxide, Boron Nitride, Dimethicone/Vinyl Dimethicone Crosspolymer, Caprylyl Glycol, Silica, Triethoxycaprylylsilane, Phenoxyethanol, Aluminum Hydroxide, CI 15850 (Red 7), CI 19140 (Yellow 5), CI 45410 (Red 28), CI 77007 (Ultramarines), CI 77491 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-069",
@@ -2025,7 +2049,8 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Ricinus Communis (Castor) Seed Oil, Synthetic Wax, C12-15 Alkyl Benzoate, Coconut Alkanes, Helianthus Annuus (Sunflower) Seed Oil, Kaolin, Mangifera Indica (Mango) Seed Butter, Citrus Aurantium Dulcis (Orange) Peel Wax, Coco-Caprylate/Caprate, Simmondsia Chinensis (Jojoba) Seed Oil, Punica Granatum Flower Extract, Ceramide NP, Sodium Hyaluronate, Prunus Armeniaca (Apricot) Kernel Oil, Oryza Sativa (Rice) Bran Extract, Oryza Sativa (Rice) Bran Wax, Helianthus Annuus (Sunflower) Extract, Persea Gratissima (Avocado) Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydrogenated Castor Oil, Hydrogenated Vegetable Oil, Tocopheryl Acetate, Tocopherol, Polyglyceryl-3 Diisostearate, Bis-Stearyl Dimethicone, Sorbitan Tristearate, Isopropyl Titanium Triisostearate, Synthetic Fluorphlogopite, Tin Oxide, Parfum, Limonene, Linalool, Citral, Pinene, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 6 Lake (CI 15850), Red 28 Lake (CI 45410), Yellow 5 Lake (CI 19140)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 41% match."
   },
   {
     "id": "makeup-070",
@@ -2037,7 +2062,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Aluminum Starch Octenylsuccinate, Mica, Octyldodecyl Stearoyl Stearate, Pentaerythrityl Tetraisostearate, Phenyl Trimethicone, Sorbic Acid, Sodium Dehydroacetate, Aluminum Calcium Sodium Silicate, Tin Oxide, Parfum, CI 77891 (Titanium Dioxide), CI 15850 (Red 6 / Red 7 Lake), CI 77492 (Iron Oxides), CI 19140 (Yellow 5 Lake), CI 77007 (Ultramarines), CI 77491 (Iron Oxides), CI 77499 (Iron Oxides), CI 15985 (Yellow 6 Lake), CI 75470 (Carmine)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-071",
@@ -2049,7 +2074,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Dimethicone, Dimethicone/Vinyltrimethylsiloxysilicate Crosspolymer, Polyglyceryl-2 Triisostearate, Tribehenin, Hydrogenated Polydecene, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Tocopheryl Acetate, Dimethicone/Vinyl Dimethicone Crosspolymer, VP/Hexadecene Copolymer, Cetyl PEG/PPG-10/1 Dimethicone, Silica, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Phenoxyethanol, Parfum, Aluminum Hydroxide, Kaolin, Tocopherol, Vanillin, CI 15850 (Red 6 / Red 6 Lake), CI 42090 (Blue 1 Lake), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-072",
@@ -2061,7 +2086,7 @@
     "routineStep": "blush",
     "paoMonths": 12,
     "ingredientsRaw": "Talc, Zinc Stearate, Zea Mays Starch / Corn Starch, Dimethicone, Caprylic/Capric Triglyceride, Dimethicone/Vinyl Dimethicone Crosspolymer, Silica, Mica, Caprylyl Glycol, Triethoxycaprylylsilane, Squalane, Ethylhexylglycerin, Kaolin, Potassium Sorbate, Aluminum Hydroxide, Alaria Esculenta Extract, Rosa Canina Fruit Extract, Tocopherol, CI 77891 / Titanium Dioxide, CI 15850 / Red 7 / Red 7 Lake / Red 6, CI 19140 / Yellow 5 Lake, CI 77491, CI 77492, CI 77499 / Iron Oxides, CI 77007 / Ultramarines",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-073",
@@ -2073,7 +2098,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Ethylhexyl Palmitate, Dimethicone, Cellulose, Aluminum Starch Octenylsuccinate, C10-18 Triglycerides, Synthetic Wax, Kaolin, Dimethicone Crosspolymer, Silica Dimethyl Silylate, Butyrospermum Parkii (Shea) Butter, Propylene Carbonate, Glyceryl Caprylate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Citric Acid, Aluminum Hydroxide, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-074",
@@ -2085,7 +2110,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Ricinus Communis (Castor) Seed Oil, Octyldodecanol, Neopentyl Glycol Dicaprylate/Dicaprate, Calcium Carbonate, Kaolin, Isostearyl Alcohol, Oryza Sativa (Rice) Bran Wax, Euphorbia Cerifera Cera (Candelilla) Wax, Cocos Nucifera (Coconut) Oil, Disteardimonium Hectorite, Tocopheryl Acetate, Glyceryl Caprylate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Aluminum Hydroxide, Parfum, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-075",
@@ -2097,7 +2122,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Hydrogenated Polyisobutene, Glycerin, Mica, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Tocopherol, Lauryl Glucoside, Polyglyceryl-6 Laurate, Hydrolyzed Jojoba Esters, Boron Nitride, Myristyl Glucoside, Ethylhexylglycerin, Sorbitan Isostearate, Xanthan Gum, Citric Acid, Sodium Citrate, Phenoxyethanol, Parfum, Tin Oxide, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-076",
@@ -2109,7 +2134,8 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Ethylhexyl Palmitate, Cetearyl Ethylhexanoate, Hydrogenated Polyisobutene, Isodecyl Neopentanoate, Dimer Dilinoleyl Dimer Dilinoleate, Synthetic Wax, Polyglyceryl-2 Triisostearate, Cera Microcristallina / Microcrystalline Wax, Euphorbia Cerifera Cera / Candelilla Wax, Hydrogenated Castor Oil, Ricinus Communis Seed Oil / Castor Seed Oil, Tocopherol, Tocopheryl Acetate, Phenoxyethanol, Synthetic Fluorphlogopite, Tin Oxide, Mica, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 68% match."
   },
   {
     "id": "makeup-077",
@@ -2121,7 +2147,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Isostearyl Isostearate, Octyldodecanol, Pentaerythrityl Tetraisostearate, Diisostearyl Malate, Hydrogenated Polyisobutene, Tridecyl Trimellitate, Synthetic Fluorphlogopite, Synthetic Wax, Mica, Paraffin, VP/Hexadecene Copolymer, Polyglyceryl-2 Triisostearate, Silica Dimethyl Silylate, Cera Microcristallina / Microcrystalline Wax, Mangifera Indica Seed Butter / Mango Seed Butter, Theobroma Grandiflorum Seed Butter, Butyrospermum Parkii Butter / Shea Butter, Squalane, Aluminum Hydroxide, Tocopherol, Phenoxyethanol, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-078",
@@ -2133,7 +2159,7 @@
     "routineStep": "bronzer",
     "paoMonths": 24,
     "ingredientsRaw": "Talc, Synthetic Sapphire, Mica, Dimethiconol Stearate, Isostearyl Neopentanoate, Octyldodecyl Stearoyl Stearate, Astrocaryum Murumuru Seed Butter, Parfum, Astrocaryum Tucuma Seed Butter, Theobroma Grandiflorum Seed Butter, Ascorbyl Palmitate, Citric Acid, Glyceryl Oleate, Glyceryl Stearate, Lauroyl Lysine, Lecithin, Polybutene, Tin Oxide, Tocopherol, Aluminum Hydroxide, Caprylyl Glycol, Hexylene Glycol, Phenoxyethanol, Iron Oxides (CI 77491, CI 77492, CI 77499), Red 7 Lake (CI 15850), Titanium Dioxide (CI 77891), Yellow 5 Lake (CI 19140)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-079",
@@ -2145,7 +2171,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Synthetic Fluorphlogopite, Dimethicone, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Zea Mays (Corn) Starch, Caprylic/Capric Triglyceride, Silica, Cetyl Ethylhexanoate, Boron Nitride, Octyldodecanol, Bis-Diglyceryl Polyacyladipate-2, Sorbitan Stearate, Polymethylsilsesquioxane, Glycerin, Triethoxycaprylylsilane, Phenoxyethanol, Magnesium Aluminum Silicate, Tin Oxide, Caprylyl Glycol, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Aqua/Water, Isohexadecane, Polysorbate 80, Ethylhexylglycerin, Sorbitan Oleate, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-080",
@@ -2157,7 +2183,8 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Caprylic/Capric Triglyceride, Synthetic Wax, Neopentyl Glycol Diheptanoate, Silica, Hydrogenated Polydecene, Polyglyceryl-2 Triisostearate, Hydrogenated Poly(C6-14 Olefin), Kaolin, Magnesium/Potassium/Silicon/Fluoride/Hydroxide/Oxide, Bis-Diglyceryl Polyacyladipate-2, Calophyllum Inophyllum Seed Oil, Glycerin, Palmitoyl Tripeptide-1, Palmitoyl Tripeptide-5, Tocopherol, Caprylyl Glycol, Ethylhexylglycerin, Glyceryl Caprylate, Pentaerythrityl Tetraisostearate, Boron Nitride, Dicalcium Phosphate, Disteardimonium Hectorite, Lauryl Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, Polyhydroxystearic Acid, Sorbitan Sesquioleate, Stearalkonium Hectorite, Triethoxycaprylylsilane, VP/Hexadecene Copolymer, Aqua/Water, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 7 (CI 15850), Red 30 (CI 73360), Blue 1 Lake (CI 42090), Yellow 5 Lake (CI 19140)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list matches the SkinSAFE page for this product."
   },
   {
     "id": "makeup-081",
@@ -2169,7 +2196,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "C15-19 Alkane, Octyldodecanol, Pentaerythrityl Tetraisostearate, Tridecyl Trimellitate, Synthetic Wax, Raphanus Sativus Seed Extract, Cera Microcristallina/Microcrystalline Wax, Synthetic Fluorphlogopite, Silica Silylate, Mica, Hydrogenated Rice Bran Wax, Dicalcium Phosphate, Disteardimonium Hectorite, Oryza Sativa Bran Cera, Tocopheryl Acetate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Helianthus Annuus Seed Oil, Rosmarinus Officinalis Leaf Extract, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492), Blue 1 Lake (CI 42090)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-082",
@@ -2181,7 +2208,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Caprylic/Capric Triglyceride, Kaolin, Caprylyl Caprylate/Caprate, Simmondsia Chinensis (Jojoba) Seed Oil, Polyethylene, Mica, Polyhydroxystearic Acid, Lecithin, Behenylcarbamoylpropyl Polysilsesquioxane, Tocopherol, Ascorbyl Palmitate, Citric Acid, Rubus Idaeus (Raspberry) Leaf Cell Culture, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891), Blue 1 Lake (CI 42090), Red 30 Lake (CI 73360), Red 7 Lake (CI 15850)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-083",
@@ -2194,7 +2221,7 @@
     "paoMonths": 12,
     "ingredientsRaw": "Synthetic Fluorphlogopite, Mica, Calcium Carbonate, Lauroyl Lysine, Zinc Stearate, Boron Nitride, Caprylic/Capric Triglyceride, Silica, Oryza Sativa (Rice) Bran Wax, Bis-Diglyceryl Polyacyladipate-2, Ethylhexylglycerin, Sodium Dehydroacetate, Passiflora Edulis Seed Oil, Tocopherol, Helianthus Annuus (Sunflower) Seed Oil, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide), CI 15850 (Red 7), CI 77007 (Ultramarines), CI 19140 (Yellow 5 Lake), CI 42090 (Blue 1 Lake), CI 77742 (Manganese Violet)",
     "dataSource": "Makeup API",
-    "ingredientsSource": "Open Beauty Facts (ODbL)"
+    "ingredientsSource": "Incidecoder"
   },
   {
     "id": "makeup-084",
@@ -2206,7 +2233,8 @@
     "routineStep": "bronzer",
     "paoMonths": 18,
     "ingredientsRaw": "Diisostearyl Malate, Polybutene, Octyldodecanol, Synthetic Wax, Copernicia Cerifera (Carnauba) Wax, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Dicalcium Phosphate, Mica, Silica, Tin Oxide, Synthetic Fluorphlogopite, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Blue 1 Lake (CI 42090)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 63% match."
   },
   {
     "id": "makeup-085",
@@ -2218,7 +2246,7 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Mica, Dimethicone, Boron Nitride, Ethylhexyl Palmitate, Silica, Bis-Diglyceryl Polyacyladipate-2, Octyldodecyl Stearoyl Stearate, Magnesium Stearate, Caprylyl Glycol, Triethoxycaprylylsilane, Phenoxyethanol, Parfum, Coumarin, Vanillin, CI 16035 (Red 40), CI 77007 (Ultramarines), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-086",
@@ -2230,7 +2258,7 @@
     "routineStep": "bronzer",
     "paoMonths": 18,
     "ingredientsRaw": "Mica, Zinc Stearate, Aluminum Starch Octenylsuccinate, Isocetyl Stearoyl Stearate, Caprylic/Capric Triglyceride, Dimethicone, Ethylhexyl Palmitate, Lauroyl Lysine, Ethylhexylglycerin, Phenoxyethanol, Aluminum Hydroxide, CI 77491 (Iron Oxides), CI 77492 (Iron Oxides), CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-087",
@@ -2242,7 +2270,8 @@
     "routineStep": "bronzer",
     "paoMonths": 12,
     "ingredientsRaw": "Alumina, Mica, Cetearyl Ethylhexanoate, Silica, Glycerin, Tin Oxide, Hydrolyzed Rice Protein, Caprylyl Glycol, Ethylhexylglycerin, Aqua/Water, Sodium Isostearate, Squalane, Polysorbate 20, 1,2-Hexanediol, Gellan Gum, Calcium Chloride, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Synthetic Fluorphlogopite, CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 73360 (Red 30 Lake), CI 15850 (Red 6, Red 7 Lake), CI 77007 (Ultramarines), CI 77510 (Ferric Ferrocyanide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 65% match."
   },
   {
     "id": "makeup-088",
@@ -2254,7 +2283,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Butylene Glycol, Betaine, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Hydroxypropyl Cyclodextrin, Silica, Mica, Pentylene Glycol, Disodium Phosphate, Tin Oxide, Sodium Phosphate, Benzyl Alcohol, Sodium Benzoate, Potassium Sorbate, Parfum, CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-089",
@@ -2266,7 +2295,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Glycerin, Butylene Glycol, Enantia Chlorantha Bark Extract, Cucumis Sativus (Cucumber) Fruit Extract, Pentylene Glycol, Sodium Lauryl Sulfoacetate, Sodium Oleoyl Sarcosinate, Sodium Phytate, Triethyl Citrate, Sodium Oleate, Sodium Chloride, Oleanolic Acid, Benzyl Salicylate, Citric Acid, Sodium Benzoate, Potassium Sorbate, Benzyl Alcohol, Parfum, Geraniol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-090",
@@ -2290,7 +2319,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Alcohol, VP/VA Copolymer, Propylene Glycol, Disodium EDTA, Niacinamide, Sodium Salicylate, Plantago Lanceolata Leaf Extract, Mahonia Aquifolium Flower/Leaf/Stem Extract, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-092",
@@ -2302,7 +2331,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Propanediol, Glycerin, PVP, Diglycerin, Citrus Aurantium Dulcis (Orange) Flower Extract, Bambusa Vulgaris Water, Hamamelis Virginiana (Witch Hazel) Water, Camellia Sinensis Leaf Extract, VP/VA Copolymer, Sorbitol, Ascorbic Acid, Hyaluronic Acid, Sea Water/Maris Aqua/Eau De Mer, Caprylyl Glycol, Polyglutamic Acid, Ethylhexylglycerin, Sodium Hydroxide, 1,2-Hexanediol, Sodium Benzoate, Sodium Chloride, Citric Acid, Phenoxyethanol, Sodium Carbonate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-093",
@@ -2314,7 +2343,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, AMP-Acrylates/Allyl Methacrylate Copolymer, PVP, Phenoxyethanol, Pentylene Glycol, Propanediol, Polysorbate 20, Glycerin, Ethylhexylglycerin, Parfum, Aloe Barbadensis Leaf Juice Powder, Caprylic/Capric Triglyceride, Camellia Sinensis Leaf Extract, Pistacia Lentiscus (Mastic) Gum, Hydrogenated Lecithin, Phenethyl Alcohol, Potassium Sorbate, Citric Acid",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-094",
@@ -2326,7 +2355,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Butane, Alcohol Denat., Isobutane, Diisopropyl Adipate, Magnesium Carbonate, Alcohol, Methacryloyl Ethyl Betaine/Acrylates Copolymer, Aqua/Water, Parfum, Hamamelis Virginiana (Witch Hazel) Water, Aloe Barbadensis Leaf Juice, Panthenol, Camellia Sinensis Leaf Extract, Tocopheryl Acetate, Glycerin, Phenoxyethanol, Cucumis Sativus (Cucumber) Fruit Extract, Benzoic Acid, Limonene, Linalool, Hexyl Cinnamal",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-095",
@@ -2338,7 +2367,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Isononyl Isononanoate, Polyglyceryl-10 Oleate, Propanediol, Glycerin, Panthenol, Ectoin, Beta-Glucan, Ceramide NP, Ceramide AP, Ceramide EOP, Magnolia Officinalis Bark Extract, Xanthan Gum, Phytosphingosine, Caprylyl Glycol, Cholesterol, Carbomer, Sodium Lauroyl Lactylate, Sodium Stearoyl Glutamate, Phenoxyethanol, Ethylhexylglycerin, Citric Acid",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-096",
@@ -2350,7 +2379,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Propylene Glycol, Niacinamide, PEG-7 Glyceryl Cocoate, Centella Asiatica Leaf Water, Tetraselmis Suecica Extract, Tocopherol, Glycerin, Silica Dimethyl Silylate, Acrylates/Beheneth-25 Methacrylate Copolymer, PVP, Ethylhexylglycerin, Sodium Hydroxide, Lactic Acid, Citric Acid, Phenoxyethanol, Sodium Benzoate, Potassium Sorbate, Benzyl Alcohol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-097",
@@ -2362,7 +2391,7 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Alcohol, Glycerin, Poloxamer 407, PVP, Phenoxyethanol, Disodium EDTA, Ethylhexylglycerin, Mangifera Indica Fruit Extract, Carica Papaya Fruit Extract, Ananas Sativus Fruit Extract, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-098",
@@ -2374,7 +2403,8 @@
     "routineStep": "setting-spray",
     "paoMonths": 12,
     "ingredientsRaw": "Alcohol Denat., Propane, Butane, Isobutane, VP/VA Copolymer, Glycerin, Panthenol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 75% match."
   },
   {
     "id": "makeup-099",
@@ -2398,7 +2428,8 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Propylene Glycol, Styrene/Acrylates/Ammonium Methacrylate Copolymer, Polyurethane-35, Cera Alba / Beeswax, Synthetic Fluorphlogopite, Glyceryl Stearate, Cetyl Alcohol, PEG-200 Glyceryl Stearate, Ethylenediamine/Stearyl Dimer Dilinoleate Copolymer, Copernicia Cerifera Cera / Carnauba Wax, Stearic Acid, Palmitic Acid, Ethylene/VA Copolymer, Alcohol Denat., Paraffin, Aminomethyl Propanediol, Phenoxyethanol, Caprylyl Glycol, Glycerin, Hydroxyethylcellulose, Methylparaben, Butylene Glycol, Methylpropanediol, Rayon, Xanthan Gum, Caprylic/Capric Triglyceride, Sodium Laureth Sulfate, Myristic Acid, Laureth-21, PEG-40 Hydrogenated Castor Oil, Silica, Tetrasodium EDTA, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Potassium Sorbate, Phenylpropanol, Sodium Dehydroacetate, Bambusa Vulgaris Extract, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891), Ultramarines (CI 77007), Black 2 (CI 77266)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Maybelline page for this product is only a 72% match."
   },
   {
     "id": "makeup-101",
@@ -2410,7 +2441,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Behenyl Behenate, Acrylates Copolymer, Cetearyl Alcohol, Stearic Acid, Palmitic Acid, Poly C10-30 Alkyl Acrylate, PVP, VP/Eicosene Copolymer, Aminomethyl Propanediol, Phenoxyethanol, Caprylyl Glycol, Pentylene Glycol, Potassium Cetyl Phosphate, Myristic Acid, 2-Oleamido-1,3-Octadecanediol, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-102",
@@ -2422,7 +2453,8 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Glycerin, Alcohol, PEG/PPG-14/4 Dimethicone, PVP, PEG-40 Hydrogenated Castor Oil, Triisopropanolamine, Propylene Glycol, Caprylyl Glycol, Laureth-21, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Sodium Dehydroacetate, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Incidecoder page for this product is only a 21% match."
   },
   {
     "id": "makeup-103",
@@ -2434,7 +2466,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, PVP, Propylene Glycol, Panthenol, Hydroxyethylcellulose, Acrylates Copolymer, Ethylhexylglycerin, Sodium Hydroxide, Phenoxyethanol, Parfum",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-104",
@@ -2446,7 +2478,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Propylene Glycol, Acrylates/Ethylhexyl Acrylate Copolymer, Laureth-21, Acrylates/Dimethylaminoethyl Methacrylate Copolymer, C11-15 Pareth-7, PEG-40 Hydrogenated Castor Oil, Sodium Laureth-12 Sulfate, Sodium Lauryl Sulfate, Ammonium Acrylates Copolymer, Disodium Laureth Sulfosuccinate, Caprylyl Glycol, Butylene Glycol, Potassium Sorbate, Sodium Dehydroacetate, Phenoxyethanol, Black 2 (CI 77266)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-105",
@@ -2458,7 +2490,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Propylene Glycol, Styrene/Acrylates/Ammonium Methacrylate Copolymer, Polyurethane-35, Cera Alba / Beeswax, Synthetic Fluorphlogopite, Glyceryl Stearate, Cetyl Alcohol, PEG-200 Glyceryl Stearate, Ethylenediamine/Stearyl Dimer Dilinoleate Copolymer, Copernicia Cerifera Cera / Carnauba Wax, Stearic Acid, Palmitic Acid, Ethylene/VA Copolymer, Alcohol Denat., Camellia Sinensis Leaf Extract, Paraffin, Glycerin, Methylpropanediol, Sodium Laureth Sulfate, Myristic Acid, Phenylpropanol, Aminomethyl Propanediol, Disodium EDTA, Hydroxyethylcellulose, Caprylic/Capric Triglyceride, Caprylyl Glycol, Tetrasodium EDTA, Xanthan Gum, Butylene Glycol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Potassium Sorbate, Phenoxyethanol, CI 77499 / Iron Oxides, CI 77491 / Iron Oxides, CI 77492 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-106",
@@ -2470,7 +2502,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Alcohol Denat., Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Polyacrylate-2 Crosspolymer, Glycerin, Tromethamine, Sorbitol, Acrylates Copolymer, Panthenol, Polysorbate 60, Sorbitan Isostearate, Butylene Glycol, Citric Acid, Allantoin, Ethylhexylglycerin, Sodium PCA, Sodium Lactate, Arginine, Aspartic Acid, Propylene Glycol, PCA, Biotin, Pelvetia Canaliculata Extract, Laminaria Digitata Extract, Glycine, Alanine, Serine, Threonine, Valine, Isoleucine, Proline, Histidine, Phenylalanine, 1,2-Hexanediol, Caprylyl Glycol, Benzoic Acid, Myristoyl Pentapeptide-17, Sodium Benzoate, Phenoxyethanol",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-107",
@@ -2494,7 +2526,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Aqua/Water, Paraffin, Glyceryl Stearate, Synthetic Beeswax, Stearic Acid, Butylene Glycol, Acacia Senegal Gum, Palmitic Acid, Oryza Sativa (Rice) Bran Wax, Polybutene, VP/Eicosene Copolymer, Aminomethyl Propanediol, Ozokerite, Tropolone, Hydrogenated Vegetable Oil, Stearyl Stearate, Hydroxyethylcellulose, Phenoxyethanol, CI 77499 (Iron Oxides)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-109",
@@ -2506,7 +2538,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 6,
     "ingredientsRaw": "Isododecane, Cera Microcristallina (Microcrystalline Wax), Aqua/Water, Euphorbia Cerifera Cera (Candelilla) Wax, Kaolin, Trimethylsiloxysilicate, Copernicia Cerifera Cera (Carnauba) Wax, Disteardimonium Hectorite, VP/Eicosene Copolymer, Butylene Glycol, Sorbitan Isostearate, Ricinus Communis (Castor) Seed Oil, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Tocopherol, Silica, Propylene Carbonate, Trimethyl Pentanyl Diisobutyrate, Ethylhexylglycerin, Phenoxyethanol, Potassium Sorbate, CI 77499 (Iron Oxides)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-110",
@@ -2518,7 +2550,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 24,
     "ingredientsRaw": "Hydrogenated Coco-Glycerides, Simmondsia Chinensis (Jojoba) Seed Oil, Copernicia Cerifera Cera (Carnauba) Wax, Euphorbia Cerifera Cera (Candelilla) Wax, Hydrogenated Soybean Oil, Glyceryl Rosinate, Butyrospermum Parkii (Shea) Butter, Olea Europaea (Olive) Oil Unsaponifiables, Glycine Soja (Soybean) Oil, Tocopherol, Glyceryl Caprylate, Propanediol, Beta-Sitosterol, Squalene, Benzoic Acid, Sorbic Acid, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-111",
@@ -2530,7 +2562,7 @@
     "routineStep": "eyes-brows",
     "paoMonths": 24,
     "ingredientsRaw": "Dimethicone, Helianthus Annuus (Sunflower) Seed Wax, Rhus Verniciflua Peel Cera, Trimethylsiloxysilicate, Synthetic Wax, Calcium Carbonate, Hydrogenated Castor Oil Dimer Dilinoleate, VP/Hexadecene Copolymer, Synthetic Beeswax, Octyldodecanol, Euphorbia Cerifera Cera (Candelilla) Wax, Aluminum Hydroxide, Disteardimonium Hectorite, Tocopherol, Glyceryl Caprylate, Polyglyceryl-6 Polyhydroxystearate, Polyglyceryl-6 Polyricinoleate, Propylene Carbonate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Polyglycerin-6, Ascorbyl Palmitate, Mica, CI 77266 (Black 2) (Nano), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-112",
@@ -2542,7 +2574,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Isododecane, Mica, Synthetic Wax, Polybutene, Trimethylsiloxysilicate, Isoamyl Laurate, Silica, Sucrose Tetrastearate Triacetate, Hydrogenated Jojoba Oil, Cetearyl Behenate, Synthetic Fluorphlogopite, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, CI 77891 / Titanium Dioxide, CI 77491, CI 77492, CI 77499 / Iron Oxides",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-113",
@@ -2554,7 +2586,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Aqua/Water, Polyvinyl Alcohol, Pentylene Glycol, Glycerin, Bis-Ethoxydiglycol Cyclohexane 1,4-Dicarboxylate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, 1,2-Hexanediol, PPG-26-Buteth-26, Squalane, Polyisobutene, Phenoxyethanol, PEG-40 Hydrogenated Castor Oil, Parfum, Diisostearyl Malate, Hydroxyacetophenone, Polysorbate 60, Tocopheryl Acetate, Bifida Ferment Filtrate, Ethylhexylglycerin, Tromethamine, Sorbitan Isostearate, Sodium Acetylated Hyaluronate, Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate, CI 15985 / Yellow 6, CI 17200 / Red 33, CI 19140 / Yellow 5, CI 45380 / Red 22, CI 42090 / Blue 1",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-114",
@@ -2566,7 +2598,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Polyisobutene, Hydrogenated Polyisobutene, Pentaerythrityl Tetraisostearate, Paraffinum Liquidum / Mineral Oil, Diisostearyl Malate, Polyglyceryl-3 Diisostearate, Rosa Canina Fruit Oil, Rubus Chamaemorus Seed Oil, Rubus Idaeus Seed Oil / Raspberry Seed Oil, Squalane, Barium Sulfate, Aroma / Flavor, Caprylic/Capric Triglyceride, Dibutyl Ethylhexanoyl Glutamide, Ethylhexylglycerin, Tocopherol, Tocopheryl Acetate, Diethylhexyl Syringylidenemalonate, Sorbic Acid, Phenoxyethanol, Benzyl Alcohol, Alumina, Aluminum Hydroxide, CI 15850 / Red 7 Lake, CI 77491, CI 77492, CI 77499 / Iron Oxides, CI 77891 / Titanium Dioxide, CI 42090 / Blue 1 Lake",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-115",
@@ -2578,7 +2610,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Bis-Diglyceryl Polyacyladipate-2, Tridecyl Trimellitate, Polyisobutene, Diisostearyl Malate, Synthetic Wax, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Silica, Glyceryl Behenate/Eicosadioate, Tocopheryl Acetate, Limnanthes Alba (Meadowfoam) Seed Oil, Hydrolyzed Sodium Hyaluronate, Vanillyl Butyl Ether, Ethyl Menthane Carboxamide, Capsaicin, Glyceryl Behenate, Ethylhexylglycerin, Lactic Acid, Phenoxyethanol, Parfum, Limonene, Linalool, Eugenol, CI 15850 (Red 6 Lake), CI 15850 (Red 7 Lake), CI 45410 (Red 27), CI 45410 (Red 28 Lake)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   },
   {
     "id": "makeup-116",
@@ -2590,7 +2622,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Polybutene, Caprylic/Capric Triglyceride, Polyethylene, Dicalcium Phosphate, Cera Microcristallina (Microcrystalline Wax), Mica, Helianthus Annuus (Sunflower) Seed Oil, Citrullus Lanatus (Watermelon) Seed Oil, Sodium Hyaluronate, Lycium Barbarum Fruit Extract, Cucumis Sativus (Cucumber) Fruit Extract, Tocopherol, Tocopheryl Acetate, Stearalkonium Hectorite, Propylene Carbonate, Ricinus Communis (Castor) Seed Oil, Zingiber Officinale (Ginger) Root Extract, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Hydrogenated Castor Oil, Silica, Benzyl Alcohol, Parfum, Aroma (Flavor), Linalool, Calcium Aluminum Borosilicate, Calcium Titanium Borosilicate, Calcium Sodium Borosilicate, Synthetic Fluorphlogopite, Tin Oxide, Alumina, CI 15850, CI 19140, CI 42090, CI 77491, CI 77891",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-117",
@@ -2602,7 +2634,8 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Polybutene, Octyldodecanol, Octyldodecyl Stearoyl Stearate, Silica Dimethyl Silylate, Triethylhexanoin, Triisodecyl Trimellitate, Isocetyl Stearate, Diisostearyl Malate, Pentaerythrityl Tetraisostearate, Phenylpropyldimethylsiloxysilicate, Glyceryl Behenate/Eicosadioate, Elaeis Guineensis Oil, Gossypium Herbaceum Seed Oil, Bidens Pilosa Extract, Linum Usitatissimum Seed Oil, Tocopherol, Diethylhexyl Syringylidenemalonate, Caprylic/Capric Triglyceride, Ethyl Vanillin, Mica, Synthetic Fluorphlogopite, Calcium Sodium Borosilicate",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The original source of this ingredient list could not be confirmed."
   },
   {
     "id": "makeup-118",
@@ -2614,7 +2647,8 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "C18-36 Acid Triglyceride, Bis-Diglyceryl Polyacyladipate-2, Pentaerythrityl Tetraisostearate, Polybutene, Tridecyl Trimellitate, Diisostearyl Malate, Silica Dimethyl Silylate, Phenoxyethanol, Ethylhexyl Palmitate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Calcium Sodium Borosilicate, Ethylhexylglycerin, Calcium Aluminum Borosilicate, Tocopheryl Acetate, Sodium Saccharin, Sorbic Acid, Alumina, Silica, Polybutylene Terephthalate, Trihydroxystearin, Cocos Nucifera Oil / Coconut Oil, Aluminum Hydroxide, Ethylene/VA Copolymer",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list is incomplete. The Incidecoder page for this product lists 22 more ingredients."
   },
   {
     "id": "makeup-119",
@@ -2626,7 +2660,7 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "Mica, Caprylic/Capric Triglyceride, Stearyl Dimethicone, Hydrogenated Palm Glycerides, Polyglyceryl-3 Methylglucose Distearate, Octadecene, Cera Microcristallina (Microcrystalline Wax), Kaolin, Synthetic Wax, Polyethylene, Tocopherol, Ascorbyl Palmitate, CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-120",
@@ -2638,7 +2672,7 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "Cyclopentasiloxane, Synthetic Wax, Isododecane, Polybutene, Hydrogenated Cottonseed Oil, Mica, Ceresin, Ozokerite, Microcrystalline Wax / Cera Microcristallina, Ethylhexyl Palmitate, Simmondsia Chinensis (Jojoba) Seed Oil, Tocopherol, Ascorbyl Palmitate, Silica Dimethyl Silylate, Butylene Glycol, Caprylyl Glycol, Phenoxyethanol, Sodium Hyaluronate, Hexylene Glycol, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 7 Lake (CI 15850)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-121",
@@ -2650,7 +2684,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Diisostearyl Malate, Hydrogenated Polyisobutene, Polybutene, Hydrogenated Poly (C6-14 Olefin), Butyrospermum Parkii (Shea) Butter, Microcrystalline Wax/Cera Microcristallina, Octyldodecanol, Synthetic Wax, Disteardimonium Hectorite, Astrocaryum Murumuru Seed Butter, Sodium Hyaluronate, Vanillin, Tocopherol, Propylene Carbonate, Polyglyceryl-2 Diisostearate, Mica, BHT",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-122",
@@ -2674,7 +2708,8 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Hydrogenated Polyisobutene, Tridecyl Trimellitate, Polybutene, Pentaerythrityl Tetraisostearate, Phytosteryl/Octyldodecyl Lauroyl Glutamate, Ethylene/Propylene/Styrene Copolymer, Ethylhexyl Palmitate, Caprylic/Capric Triglyceride, Butylene/Ethylene/Styrene Copolymer, Parfum, Polyglyceryl-2 Triisostearate, Luffa Cylindrica Seed Oil, Prunus Avium (Sweet Cherry) Seed Oil, Trimethylolpropane Triisostearate, Diisostearyl Malate, Tocopherol, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Undaria Pinnatifida Extract, Benzyl Alcohol, Propyl Gallate, CI 12085, CI 15850, CI 45410, CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "This ingredient list is incomplete. The Incidecoder page for this product lists 11 more ingredients."
   },
   {
     "id": "makeup-124",
@@ -2686,7 +2721,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Polybutene, Hydrogenated Polydecene, Bis-Diglyceryl Polyacyladipate-2, Hydrogenated Styrene/Isoprene Copolymer, Cera Microcristallina/Microcrystalline Wax, Silica, Rubus Chamaemorus Seed Oil, Garcinia Indica Seed Butter, Euterpe Oleracea Sterols, Palmitoyl Hexapeptide-12, Palmitoyl Tripeptide-1, Tocopheryl Acetate, Tocopherol, Irvingia Gabonensis Kernel Butter, Citrus Aurantium Dulcis (Orange) Peel Wax, Linoleic Acid, Linolenic Acid, Oleic Acid, Lactic Acid, Helianthus Annuus (Sunflower) Seed Oil, Caprylic/Capric Triglyceride, Copernicia Cerifera (Carnauba) Wax, Hydrogenated Coco-Glycerides, Octyldodecanol, Ethylhexyl Palmitate, Tribehenin, Sorbitan Isostearate, Stearalkonium Hectorite, Propylene Carbonate, Parfum, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Pentaerythrityl Tetraisostearate, Citral, Limonene, Linalool",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-125",
@@ -2698,7 +2733,8 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "C10-18 Triglycerides, Hydrogenated Vegetable Oil, Caprylic/Capric Triglyceride, Mica, Synthetic Japan Wax, Tocopherol, Ascorbyl Palmitate, CI 77742 (Manganese Violet), CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 15850 (Red 7)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The original source of this ingredient list could not be confirmed."
   },
   {
     "id": "makeup-126",
@@ -2710,7 +2746,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Isododecane, Mica, Synthetic Wax, Polybutene, Trimethylsiloxysilicate, Sucrose Tetrastearate Triacetate, Isoamyl Laurate, Silica, Hydrogenated Jojoba Oil, Cetearyl Behenate, Synthetic Fluorphlogopite, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, CI 77891 (Titanium Dioxide), CI 15850 (Red 7 Lake / Red 6 / Red 7), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 45410 (Red 28 Lake), CI 19140 (Yellow 5 Lake), CI 77742 (Manganese Violet), CI 15985 (Yellow 6 Lake), CI 42090 (Blue 1 Lake)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-127",
@@ -2722,7 +2758,8 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "C10-18 Triglycerides, Talc, Hydrogenated Vegetable Oil, Caprylic/Capric Triglyceride, Rhus Succedanea Fruit Cera, Tocopherol, Ascorbyl Palmitate, CI 77891 (Titanium Dioxide), CI 15985 (Yellow 6 Lake), CI 45410 (Red 28 Lake), CI 77503",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The original source of this ingredient list could not be confirmed."
   },
   {
     "id": "makeup-128",
@@ -2734,7 +2771,8 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "C10-18 Triglycerides, Caprylic/Capric Triglyceride, Hydrogenated Vegetable Oil, Cera Alba (Beeswax), Synthetic Japan Wax, Hydrogenated Castor Oil, Stearyl Heptanoate, Hydrogenated Coco-Glycerides, Stearic Acid, Tristearin, BHT, Methylparaben, Propylparaben, Mica, Talc, CI 15850 (Red 6 / Red 7 Lake), CI 42090 (Blue 1 Lake), CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Manually added",
+    "sourceNotes": "The source of this ingredient list could not be confirmed. The Golden Rose page for this product is only a 72% match."
   },
   {
     "id": "makeup-129",
@@ -2746,7 +2784,7 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "Methyl Trimethicone, Oryza Sativa Bran Cera, Synthetic Fluorphlogopite, Trimethylsiloxysilicate, Octyldodecanol, Acrylates/Dimethicone Copolymer, Persea Gratissima (Avocado) Oil, Tocopheryl Acetate, Disteardimonium Hectorite, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Propylene Carbonate, Parfum, CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-130",
@@ -2758,7 +2796,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Diisostearyl Malate, Tridecyl Trimellitate, Polyisobutene, Silica, Simmondsia Chinensis (Jojoba) Seed Oil, Limnanthes Alba (Meadowfoam) Seed Oil, Tocopheryl Acetate, Hydrolyzed Sodium Hyaluronate, Glyceryl Behenate, Ethylhexylglycerin, Phenoxyethanol, Parfum, Linalool, Citronellol, Limonene, CI 15850 (Red 6 Lake / Red 7 Lake), CI 42090 (Blue 1 Lake), CI 45410 (Red 28 Lake / Red 27), CI 19140 (Yellow 5 Lake), CI 15985 (Yellow 6 Lake)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-131",
@@ -2770,7 +2808,7 @@
     "routineStep": "lips",
     "paoMonths": 12,
     "ingredientsRaw": "Polyisobutene, C15-19 Alkane, Isostearyl Isostearate, Diisostearyl Malate, Isononyl Isononanoate, Hydrogenated Polyisobutene, Bis-Diglyceryl Polyacyladipate-2, Polyglyceryl-2 Triisostearate, Ethylhexyl Palmitate, Hydrogenated Styrene/Isoprene Copolymer, Hydrogenated Polycyclopentadiene, Cera Microcristallina (Microcrystalline Wax), Synthetic Wax, Limnanthes Alba (Meadowfoam) Seed Oil, Tocopheryl Acetate, Tocopherol, Palmitoyl Tripeptide-1, Glyceryl Caprylate, Ethylhexylglycerin, Tribehenin, Menthone Glycerin Acetal, Sorbitan Isostearate, Aqua/Water, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Aroma (Flavor), Aluminum Hydroxide, CI 15850 (Red 6 Lake / Red 7), CI 19140 (Yellow 5 Lake), CI 73360 (Red 30 Lake), CI 77491, CI 77492, CI 77499 (Iron Oxides), CI 77891 (Titanium Dioxide)",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Incidecoder"
   },
   {
     "id": "makeup-132",
@@ -2806,6 +2844,6 @@
     "routineStep": "lips",
     "paoMonths": 24,
     "ingredientsRaw": "Ricinus Communis (Castor) Seed Oil, Triisostearoyl Polyglyceryl-3 Dimer Dilinoleate, Isoeicosane, Polyglyceryl-2 Diisostearate/IPDI Copolymer, Ethylhexyl Methoxycinnamate, Synthetic Wax, Diphenyl Dimethicone, Mica, Lanolin, Cera Microcristallina (Microcrystalline Wax), Glycerin, Ozokerite, Myristyl Lactate, Polyethylene, Polyglyceryl-3 Diisostearate, Phenyl Trimethicone, Lauryl PEG/PPG-18/18 Methicone, Titanium Dioxide, Silica, Dimethicone/Vinyl Dimethicone Crosspolymer, Stearyl Dimethicone, Caprylyl Glycol, Lactic Acid, Aqua/Water, Isopropyl Titanium Triisostearate, Disteardimonium Hectorite, Tocopheryl Acetate, Aluminum Hydroxide, Stearic Acid, Triethyl Citrate, Ammonium Hydroxide, Butylene Glycol, Isoceteth-10, Ammonium Glycyrrhizate, Parfum, Sodium Hyaluronate, Saccharin, Tocopherol, Synthetic Fluorphlogopite, Tin Oxide, CI 15850, CI 77891, CI 77491, CI 77492, CI 77499, CI 77742, CI 77120",
-    "dataSource": "Open Beauty Facts (ODbL)"
+    "dataSource": "Official brand/manufacturer"
   }
 ]

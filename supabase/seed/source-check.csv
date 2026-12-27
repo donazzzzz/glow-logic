@@ -1,0 +1,235 @@
+id,brand,name,previous_label,label,result,match_percent,matching_page
+skincare-001,Garnier,SkinActive Micellar Cleansing Water,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0603084093847
+skincare-002,SKIN1004,Madagascar Centella Light Cleansing Oil,Incidecoder,Manually added,from earlier notes,,
+skincare-003,Nivea,Soothing Micellar Water,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/nivea-soothing-micellar-water-2
+skincare-004,Organic Coconut Oil,Virgin Coconut Oil (Single-Ingredient),Manually added,Manually added,single ingredient,,
+skincare-005,Bioderma,Sensibio H2O Micellar Water,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3401345935571
+skincare-006,The INKEY List,Oat Cleansing Balm,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/the-inkey-list-oat-cleansing-balm
+skincare-007,Anua,Heartleaf Pore Control Cleansing Oil,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/anua-heartleaf-pore-control-cleansing-oil
+skincare-008,Banila Co,Clean It Zero Original Cleansing Balm,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/banila-co-clean-it-zero-original
+skincare-009,Clinique,Take The Day Off Cleansing Balm,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/clinique-take-the-day-off-cleansing-balm
+skincare-010,Farmacy,Green Clean Makeup Meltaway Cleansing Balm,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/farmacy-green-clean
+skincare-011,Elemis,Pro-Collagen Cleansing Balm,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0641628001736
+skincare-012,Then I Met You,Living Cleansing Balm,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/then-i-met-you-living-cleansing-balm
+skincare-013,La Roche-Posay,Effaclar Purifying Foaming Gel,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/la-roche-posay-effaclar-purifying-foaming-gel
+skincare-014,CeraVe,Foaming Cleanser,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3337875597357
+skincare-015,Bioderma,Sébium Gel Moussant,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3401399277092
+skincare-016,alverde,Clear Waschcreme Heilerde (Clay Cleanser),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/alverde-naturkosmetik-clear-waschcreme
+skincare-017,Eucerin,DermoPure Clinical Purifying Cleanser,Incidecoder,Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/4005800192883
+skincare-018,CeraVe,Hydrating Cleanser,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3337875597180
+skincare-019,CeraVe,SA Smoothing Cleanser,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3337875795456
+skincare-020,Cetaphil,Gentle Skin Cleanser,Official brand/manufacturer,Official brand/manufacturer,confirmed,100,https://www.cetaphil.com/us/products/gentle-skin-cleanser
+skincare-021,COSRX,Low pH Good Morning Gel Cleanser,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/cosrx-low-ph-good-morning-gel-cleanser
+skincare-022,Geek & Gorgeous,Jelly Joker Gentle Cleanser,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/geek-gorgeous-jelly-joker-low-ph-gentle-cleanser
+skincare-023,Vanicream,Gentle Facial Cleanser,Open Beauty Facts (ODbL),Manually added,from earlier notes,,
+skincare-024,Youth To The People,Superfood Antioxidant Cleanser,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/youth-to-the-people-age-prevention-superfood-cleanser
+skincare-025,Tatcha,The Rice Wash Skin-Softening Cleanser,Open Beauty Facts (ODbL),Manually added,list differs,77,https://incidecoder.com/products/tatcha-the-rice-wash-5
+skincare-026,Aestura,ATOBARRIER365 Foaming Cleanser,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/aestura-atobarrier-365-bubble-cleanser-2
+skincare-027,Fresh,Soy Face Cleanser,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/fresh-soy-face-cleanser
+skincare-028,The Ordinary,Glycolic Acid 7% Exfoliating Toner,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/the-ordinary-glycolic-acid-7-toning-solution
+skincare-029,I'm From,Rice Toner,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/8809581074767
+skincare-030,Nivea,Derma Skin Clear Toner,Open Beauty Facts (ODbL),Manually added,from earlier notes,,
+skincare-031,Garnier,SkinActive Hyaluronic Aloe Toner,Incidecoder,Manually added,not confirmed,,
+skincare-032,Dr. Althea,345 Relief Cream Mist,Open Beauty Facts (ODbL),Incidecoder,confirmed,97,https://incidecoder.com/products/dr-althea-345-relief-cream-mist-3
+skincare-033,Paula's Choice,Skin Perfecting 2% BHA Liquid Exfoliant,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0787734079020
+skincare-034,Anua,Heartleaf 77% Soothing Toner,Open Beauty Facts (ODbL),Manually added,list differs,55,https://incidecoder.com/products/anua-heartleaf-77-soothing-toner
+skincare-035,Byoma,Milky Toner,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/byoma-milky-toner
+skincare-036,Pixi,Glow Tonic (5% Glycolic Acid),Incidecoder,Manually added,from earlier notes,,
+skincare-037,Haruharu Wonder,Black Rice Hyaluronic Toner (Free of Alcohol & Fragrance),Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/haruharu-wonder-black-rice-hyaluronic-toner-free-of-alcohol-fragrance
+skincare-038,COSRX,5 PDRN B5 Vital Soothing Toner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/cosrx-5-pdrn-collagen-intense-vitalizing-serum
+skincare-039,LANEIGE,Cream Skin Cerapeptide Refiner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/laneige-cream-skin-cerapeptide-tm-refiner
+skincare-040,Tower 28 Beauty,SOS Daily Rescue Facial Spray,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/tower-28-beauty-sos-daily-rescue-facial-spray
+skincare-041,SK-II,Facial Treatment Essence,Incidecoder,Incidecoder,confirmed,86,https://incidecoder.com/products/sk-ii-facial-treatment-essence
+skincare-042,rhode,Glazing Milk,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/rhode-skin-glazing-milk
+skincare-043,COSRX,Advanced Snail 96 Mucin Power Essence,Incidecoder,Manually added,from earlier notes,,
+skincare-044,Tretin,Tretinoin Cream 0.05%,Incidecoder,Manually added,list of another product,100,https://skinsignal.com/products/a-ret-tretinoin-gel-0-05
+skincare-045,The Ordinary,Niacinamide 10% + Zinc 1%,Incidecoder,Manually added,from earlier notes,,
+skincare-046,The Ordinary,Hyaluronic Acid 2% + B5,Incidecoder,Manually added,from earlier notes,,
+skincare-047,The Ordinary,Multi-Peptide + Copper Peptides 1% Serum,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0769915233179
+skincare-048,The Ordinary,Retinol 0.5% in Squalane,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://theordinary.com/en-us/retinol-05-in-squalane-serum-100440.html
+skincare-049,The Ordinary,AHA 30% + BHA 2% Peeling Solution,Open Beauty Facts (ODbL),Incidecoder,confirmed,92,https://incidecoder.com/products/the-ordinary-aha-30-bha-2-peeling-solution-7
+skincare-050,La Roche-Posay,Hyalu B5 Pure Hyaluronic Acid Serum,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/la-roche-posay-hyalu-b5-pure-hyaluronic-acid-suractivated-serum
+skincare-051,La Roche-Posay,Pure Vitamin C10 Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/la-roche-posay-pure-vitamin-c10
+skincare-052,Geek & Gorgeous,C-Glow 15% Vitamin C Serum,Incidecoder,Manually added,from earlier notes,,
+skincare-053,Geek & Gorgeous,A-Game 5 (0.05% Retinal),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/geek-gorgeous-101-a-game-5-0-05-retinal-serum
+skincare-054,CeraVe,Resurfacing Retinol Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/cerave-resurfacing-retinol-serum
+skincare-055,PanOxyl,Acne Foaming Wash (10% Benzoyl Peroxide),Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/panoxyl-10-acne-foaming-wash
+skincare-056,SkinCeuticals,C E Ferulic (New Patent-Pending Formula),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/skinceuticals-c-e-ferulic-2
+skincare-057,Medik8,Crystal Retinal 6,Incidecoder,Manually added,from earlier notes,,
+skincare-058,Sunday Riley,Good Genes All-In-One Lactic Acid Treatment,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/sunday-riley-good-genes-lactic-acid-treatment
+skincare-059,Estée Lauder,Advanced Night Repair Synchronized Multi-Recovery Complex,Incidecoder,Incidecoder,confirmed,95,https://incidecoder.com/products/estee-lauder-advanced-night-repair-synchronized-multi-recovery-complex
+skincare-060,Drunk Elephant,T.L.C. Framboos Glycolic Night Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/drunk-elephant-t-l-c-framboos-glycolic-night-serum-2
+skincare-061,SKIN1004,Madagascar Centella Ampoule,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/skin1004-madagascar-centella-ampoule
+skincare-062,Lancôme,Advanced Génifique Youth Activating Concentrate,Skinsort,Incidecoder,confirmed,100,https://incidecoder.com/products/lancome-advanced-genifique-youth-activating-concentrate
+skincare-063,Kiehl's,Clearly Corrective Dark Spot Solution,Skinsort,Incidecoder,confirmed,100,https://incidecoder.com/products/kiehls-kiehls-clearly-corrective-dark-spot-solution
+skincare-064,Glow Recipe,Watermelon Glow Niacinamide Dew Drops,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/glow-recipe-watermelon-glow-niacinamide-dew-drops
+skincare-065,CeraVe,Eye Repair Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3606000537613
+skincare-066,The Ordinary,Caffeine Solution 5% + EGCG,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0769915190670
+skincare-067,Beauty of Joseon,Revive Eye Serum : Ginseng + Retinal,Skinsort,Incidecoder,confirmed,100,https://incidecoder.com/products/beauty-of-joseon-revive-eye-serum
+skincare-068,Kiehl's,Creamy Eye Treatment with Avocado,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3700194714413
+skincare-069,OLEHENRIKSEN,Banana Bright+ Eye Crème,Manually added,Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/2000000152396
+skincare-070,Clinique,All About Eyes,Skinsort,Incidecoder,confirmed,89,https://incidecoder.com/products/clinique-all-about-eyes
+skincare-071,Dr. Althea,345 Relief Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/8809447256429
+skincare-072,Dr. Althea,147 Barrier Cream,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/dr-althea-147-barrier-cream-2026-version
+skincare-073,Dr. Althea,Aqua Marine Watery Cream,Open Beauty Facts (ODbL),Manually added,list differs,77,https://www.lookfantastic.com/p/dr.althea-aqua-marine-watery-cream-50ml/17966559/
+skincare-074,Nivea,Creme (Classic Blue Tin),Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3414090801329
+skincare-075,CeraVe,Moisturising Lotion,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0065519928436
+skincare-076,Garnier,Pure Active Salicylic Fresh & Matte Gel-Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,91,https://world.openbeautyfacts.org/product/3600542663311
+skincare-077,alverde,Wildrose Day Cream,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,95,https://www.dm.de/p/d/1234577/alverde-naturkosmetik-gesichtscreme-wildrose
+skincare-078,alverde,Wildrose Night Cream,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,95,https://www.dm.de/p/d/1234616/alverde-naturkosmetik-nachtcreme-wildrose
+skincare-079,The Ordinary,100% Organic Cold-Pressed Rose Hip Seed Oil,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0769915190342
+skincare-080,CeraVe,Moisturising Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3337875597388
+skincare-081,La Roche-Posay,Cicaplast Baume B5+,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3337875816847
+skincare-082,Neutrogena,Hydro Boost Water Gel,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/7891010255725
+skincare-083,Avène,Cicalfate+ Restorative Protective Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3282770204667
+skincare-084,Byoma,Moisturizing Gel-Cream,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/byoma-moisturising-gel-cream
+skincare-085,Tatcha,The Water Cream,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/tatcha-the-water-cream-2
+skincare-086,Tatcha,The Dewy Skin Cream,Skinsort,Skinsort,confirmed,100,https://skinsort.com/products/tatcha/the-dewy-skin-cream
+skincare-087,Kiehl's,Ultra Facial Cream,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3605970360757
+skincare-088,Clinique,Moisture Surge 100H Auto-Replenishing Hydrator,Skinsort,Incidecoder,confirmed,100,https://incidecoder.com/products/clinique-moisture-surge-100h-auto-replenishing-hydrator-aloe-bioferment-ha
+skincare-089,rhode,Barrier Restore Cream,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/rhode-skin-barrier-restore-cream
+skincare-090,La Roche-Posay,Anthelios UVMune 400 Invisible Fluid SPF 50+,Open Beauty Facts (ODbL),Incidecoder,confirmed,89,https://incidecoder.com/products/la-roche-posay-anthelios-uvmune-400-invisible-fluid-spf50
+skincare-091,Hada Labo Tokyo,Sun Face Cream SPF 30,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/hada-labo-tokyo-super-moisturizer-sun-lotion-spf30
+skincare-092,Eucerin,Sun Face Oil Control Gel-Cream SPF 50+,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,97,https://world.openbeautyfacts.org/product/4005900140906
+skincare-093,Beauty of Joseon,Relief Sun : Rice + Probiotics SPF50+ PA++++,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/beauty-of-joseon-relief-sun-rice-probiotics-spf50-pa-2025
+skincare-094,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/8809576261592
+skincare-095,Garnier,Ambre Solaire Super UV Hyaluronic Acid Fluid SPF50+,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/ambre-solaire-ultra-light-sensitive-face-fluid-spf50
+skincare-096,CeraVe,AM Facial Moisturising Lotion SPF 50,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,98,https://world.openbeautyfacts.org/product/3337875814652
+skincare-097,Supergoop!,Unseen Sunscreen SPF 40 / 50,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/supergoop-unseen-sunscreen-spf-40
+skincare-098,EltaMD,UV Clear Broad-Spectrum SPF 46,Incidecoder,Manually added,list differs,20,https://incidecoder.com/products/eltamd-uv-clear-broad-spectrum-spf-46
+skincare-099,Shiseido,Clear Sunscreen Stick SPF 50+,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/shiseido-clear-sunscreen-stick-spf-50
+skincare-100,Summer Fridays,ShadeDrops Broad Spectrum SPF 30 Mineral Milk Sunscreen,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/summer-fridays-shadedrops-broad-spectrum-spf-30-mineral-milk-sunscreen
+makeup-001,e.l.f. Cosmetics,Power Grip Primer,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/e-l-f-power-grip-primer
+makeup-002,e.l.f. Cosmetics,Power Grip Primer + 4% Niacinamide,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/e-l-f-power-grip-primer-4-niacinamide
+makeup-003,e.l.f. Cosmetics,Halo Glow Liquid Filter,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/elf-cosmetics-halo-glow-liquid-filter
+makeup-004,Catrice,Aqua Splash Grip Primer,Open Beauty Facts (ODbL),Incidecoder,confirmed,94,https://incidecoder.com/products/catrice-aqua-splash-grip-primer
+makeup-005,Catrice,Soft Glam Filter Fluid,Open Beauty Facts (ODbL),Incidecoder,confirmed,91,https://incidecoder.com/products/catrice-soft-glam-filter-fluid-2
+makeup-006,essence,Jelly Grip Hydrating Primer,Open Beauty Facts (ODbL),Incidecoder,confirmed,94,https://incidecoder.com/products/essence-primer-jelly-grip-hydrating
+makeup-007,L'Oréal Paris,True Match Lumi Glotion Natural Glow Enhancer,Open Beauty Facts (ODbL),Incidecoder,confirmed,80,https://incidecoder.com/products/loreal-paris-true-match-lumi-glotion-natural-glow-enhancer-lotion
+makeup-008,Milk Makeup,Hydro Grip Primer,Open Beauty Facts (ODbL),Incidecoder,confirmed,89,https://incidecoder.com/products/milk-makeup-hydro-grip-primer
+makeup-009,Benefit Cosmetics,The POREfessional Pore Minimizing Primer,Open Beauty Facts (ODbL),Manually added,on another site,95,https://www.adorebeauty.com.au/p/benefit-cosmetics/benefit-porefessional.html
+makeup-010,Smashbox,The Original Photo Finish Smooth & Blur Primer,Open Beauty Facts (ODbL),Manually added,list differs,22,https://incidecoder.com/products/smashbox-the-original-photo-finish-smooth-blur
+makeup-011,Charlotte Tilbury,Hollywood Flawless Filter,Open Beauty Facts (ODbL),Incidecoder,confirmed,91,https://incidecoder.com/products/charlotte-tilbury-hollywood-flawless-filter-2
+makeup-012,Saie,Glowy Super Gel Lightweight Dewy Illuminator,Open Beauty Facts (ODbL),Incidecoder,confirmed,89,https://incidecoder.com/products/saie-glowy-super-gel-lightweight-dewy-multipurpose-illuminator-in-starglow
+makeup-013,Catrice,HD Liquid Coverage Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,84,https://incidecoder.com/products/catrice-hd-liquid-coverage
+makeup-014,Catrice,True Skin Hydrating Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-true-skin-hydrating-foundation
+makeup-015,Catrice,Skin Like Tinted Moisturizer,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-skin-like-tinted-hydrator
+makeup-016,essence,Pretty Natural Hydrating Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-pretty-natural-hydrating-foundation
+makeup-017,Maybelline,Fit Me Matte + Poreless Liquid Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/maybelline-fit-me-matte-poreless-foundation
+makeup-018,Maybelline,Super Stay Lumi-Matte Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,91,https://incidecoder.com/products/maybelline-super-stay-lumi-matte-foundation-2025
+makeup-019,L'Oréal Paris,Infallible 24H Fresh Wear Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/loreal-infallible-24h-fresh-wear-foundation
+makeup-020,L'Oréal Paris,True Match Nude Hyaluronic Tinted Serum,Open Beauty Facts (ODbL),Manually added,list differs,77,https://incidecoder.com/products/loreal-true-match-nude-plumping-tinted-serum
+makeup-021,Bourjois,Healthy Mix Clean & Vegan Radiant Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,94,https://incidecoder.com/products/bourjois-healthy-mix-clean-foundation
+makeup-022,Haus Labs by Lady Gaga,Triclone Skin Tech Medium Coverage Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/haus-labs-triclone-skin-tech-foundation
+makeup-023,Armani Beauty,Luminous Silk Perfect Glow Flawless Foundation,Open Beauty Facts (ODbL),Manually added,list of another product,93,https://incidecoder.com/products/giorgio-armani-luminous-silk-natural-glow-blurring-liquid-foundation-with-24hr-wear
+makeup-024,Estée Lauder,Double Wear Stay-in-Place Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/estee-lauder-double-wear-stay-in-place-lightweight-matte-foundation
+makeup-025,NARS,Natural Matte Longwear Foundation,Manually added,Incidecoder,confirmed,91,https://incidecoder.com/products/nars-natural-matte-longwear-foundation
+makeup-026,DIOR,Forever Skin Glow Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/dior-forever-skin-glow-liquid-foundation-24hr-wear-reformulation-2026-foundation
+makeup-027,ILIA Beauty,Super Serum Skin Tint SPF 40,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/ilia-super-serum-skin-tint-2
+makeup-028,essence,Silky Blur Hydrating Longwear Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-silky-blur-hydrating-longwear-foundation
+makeup-029,Oriflame,The ONE Everlasting Sync Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/oriflame-the-one-everlasting-sync-foundation
+makeup-030,trend !t up,BB Cream / Foundation,Manually added,Official brand/manufacturer,confirmed,93,https://www.dm.de/p/d/1699193/trend-t-up-bb-cream-fresh-und-nude-010
+makeup-031,DIOR,Backstage Face & Body Foundation,Open Beauty Facts (ODbL),Incidecoder,confirmed,97,https://incidecoder.com/products/dior-backstage-face-body-foundation
+makeup-032,Catrice,Liquid Camouflage High Coverage Concealer,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-liquid-camouflage-high-coverage-concealer-2
+makeup-033,Catrice,True Skin High Cover Concealer,Open Beauty Facts (ODbL),Incidecoder,confirmed,97,https://incidecoder.com/products/catrice-true-skin-high-cover-concealer
+makeup-034,Catrice,Under Eye Brightener,Open Beauty Facts (ODbL),Incidecoder,confirmed,92,https://incidecoder.com/products/catrice-under-eye-brightener
+makeup-035,essence,Silky Blur Hydrating Long Wear Concealer,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/4059729542151
+makeup-036,Maybelline,Instant Anti-Age Eraser Concealer,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/maybelline-new-york-instant-anti-age-multi-use-concealer
+makeup-037,NYX Professional Makeup,Bare With Me Concealer Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/nyx-professional-makeup-bare-with-me-hydrating-face-body-concealer-serum
+makeup-038,e.l.f. Cosmetics,Hydrating Camo Concealer,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,86,https://www.elfcosmetics.com/products/hydrating-camo-concealer
+makeup-039,NARS,Radiant Creamy Concealer,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,94,https://world.openbeautyfacts.org/product/0607845058113
+makeup-040,tarte,Shape Tape Full Coverage Concealer,Manually added,Official brand/manufacturer,confirmed,100,https://tartecosmetics.com/products/shape-tape-concealer
+makeup-041,Tower 28 Beauty,Swipe All-Over Hydrating Serum Concealer,Manually added,Incidecoder,confirmed,94,https://incidecoder.com/products/tower-28-swipe-all-over-hydrating-serum-concealer
+makeup-042,Kosas,Revealer Super Creamy + Brightening Concealer,Open Beauty Facts (ODbL),Manually added,list differs,73,https://incidecoder.com/products/kosas-revealer-concealer
+makeup-043,Milk Makeup,Future Fluid All Over Cream Concealer,Manually added,Incidecoder,confirmed,94,https://incidecoder.com/products/milk-makeup-future-fluid-all-over-medium-coverage-hydrating-concealer
+makeup-044,Maybelline,Fit Me Concealer,Open Beauty Facts (ODbL),Incidecoder,confirmed,85,https://incidecoder.com/products/maybelline-fit-me-concealer-5
+makeup-045,Lancôme,Teint Idole Ultra Wear All Over Concealer,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/lancome-teint-idole-ultra-wear-all-over-concealer
+makeup-046,essence,All About Matt! Fixing Compact Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-all-about-matt-fixing-compact-powder
+makeup-047,essence,Brighten Up! Banana Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-compact-powder-brighten-up
+makeup-048,Catrice,Under Eye Brightener Setting Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-under-eye-brightener-setting-powder
+makeup-049,Maybelline,Fit Me Matte + Poreless Pressed Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/maybelline-matt-poreless-powder
+makeup-050,Rimmel London,Stay Matte Pressed Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,90,https://incidecoder.com/products/rimmel-london-rimmel-stay-matte-pressed-powder-silky-beige
+makeup-051,Huda Beauty,Easy Bake Loose Baking & Setting Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,86,https://incidecoder.com/products/huda-beauty-easy-bake-loose-baking-setting-powder
+makeup-052,Charlotte Tilbury,Airbrush Flawless Finish Setting Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,93,https://incidecoder.com/products/charlotte-tilbury-airbrush-flawless-finish-setting-powder
+makeup-053,Laura Mercier,Translucent Loose Setting Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,83,https://incidecoder.com/products/laura-mercier-translucent-loose-setting-powder
+makeup-054,Makeup Revolution,Loose Baking Powder (Banana),Open Beauty Facts (ODbL),Manually added,list differs,69,https://en.zalando.de/makeup-revolution-revolution-loose-baking-powder-powder-revolution-loose-baking-powder-banana-m6o34e0fc-b14.html
+makeup-055,Wet n Wild,Photo Focus Loose Setting Powder,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/wet-n-wild-photo-focus-loose-setting-powder
+makeup-056,Catrice,Cheek Lover Oil-Infused Blush,Open Beauty Facts (ODbL),Manually added,not confirmed,,
+makeup-057,Catrice,Blushin' Charm Multi Stick,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-blushin-charm-multi-stick-040-sparkle-lover
+makeup-058,essence,Baby Got Blush Cream Stick,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/essence-baby-got-blush-peaches-cream
+makeup-059,essence,Pure Nude Baked Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,93,https://incidecoder.com/products/essence-pure-nude-baked-blush
+makeup-060,NYX Professional Makeup,Buttermelt Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/nyx-cosmetics-buttermelt-blush
+makeup-061,e.l.f. Cosmetics,Camo Liquid Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,87,https://incidecoder.com/products/e-l-f-camo-liquid-blush-3
+makeup-062,Milani,Baked Blush (Luminoso),Open Beauty Facts (ODbL),Manually added,list differs,78,https://incidecoder.com/products/milani-baked-powder-blush-luminoso
+makeup-063,Rare Beauty,Soft Pinch Liquid Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/rare-beauty-soft-pinch-liquid-blush-dewy
+makeup-064,rhode,Pocket Blush,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,94,https://world.openbeautyfacts.org/product/0810175611969
+makeup-065,Patrick Ta,Major Headlines Double-Take Blush Duo,Open Beauty Facts (ODbL),Manually added,list differs,50,https://www.ipsy.com/p/p-200000007860
+makeup-066,Milk Makeup,Cooling Water Jelly Tint,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/milk-makeup-cooling-water-jelly-tint-2
+makeup-067,Benefit Cosmetics,Benetint Liquid Lip & Cheek Stain,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/benefit-benetint-liquid-lip-cheek-stain
+makeup-068,essence,Soft Touch Bouncy Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/essence-soft-touch-bouncy-blush
+makeup-069,Milk Makeup,Lip + Cheek Cream Blush Stick (Quickie),Open Beauty Facts (ODbL),Manually added,list differs,41,https://incidecoder.com/products/milk-makeup-lip-cheek-cream-blush-lip-color
+makeup-070,Aura,Glorious Cheeks Blush,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://rs.auramakeup.eu/rumenila/104-rumenilo-glorious-cheeks-210-coral-crush
+makeup-071,essence,Soft Touch Mousse Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/essence-soft-touch-mousse-blush-2
+makeup-072,YSL,Make Me Blush Bold Blurring Blush,Open Beauty Facts (ODbL),Incidecoder,confirmed,92,https://incidecoder.com/products/ysl-make-me-blush-powder-blush
+makeup-073,Catrice,Melted Sun Cream Bronzer,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-melted-sun-cream-bronzer
+makeup-074,essence,Baby Got Bronze Cream Bronzer Stick,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-baby-got-bronze-bronzing-stick
+makeup-075,essence,Drop of Sunshine Bronzing Drops,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-bronzing-drops-drop-of-sunshine
+makeup-076,NYX Professional Makeup,Wonder Stick Dual-Ended Cream Contour,Open Beauty Facts (ODbL),Manually added,list differs,68,https://incidecoder.com/products/nyx-cosmetics-wonder-tm-stick-contour-and-highlighter-stick
+makeup-077,NYX Professional Makeup,Buttermelt Glaze Highlighter Stix,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/nyx-professional-makeup-buttermelt-glow-boosting-highlighter-stix
+makeup-078,Physicians Formula,Murumuru Butter Bronzer,Open Beauty Facts (ODbL),Incidecoder,confirmed,90,https://incidecoder.com/products/physicians-formula-murumuru-butter-bronzer
+makeup-079,e.l.f. Cosmetics,Halo Glow Silky Powder Highlighter,Open Beauty Facts (ODbL),Incidecoder,confirmed,96,https://incidecoder.com/products/e-l-f-halo-glow-silky-powder-highlighter
+makeup-080,rhode,Pocket Bronze,Open Beauty Facts (ODbL),Manually added,on another site,87,https://www.skinsafeproducts.com/rhode-pocket-bronze-shade-0-18-oz-5-3-g
+makeup-081,Makeup by Mario,SoftSculpt Transforming Skin Enhancer,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/makeup-by-mario-skin-enhancer
+makeup-082,Westman Atelier,Face Trace Cream Contour Stick,Open Beauty Facts (ODbL),Incidecoder,confirmed,95,https://incidecoder.com/products/westman-atelier-face-trace-contour-stick
+makeup-083,Benefit Cosmetics,Hoola Matte Bronzer,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/benefit-hoola-2
+makeup-084,Chanel,Baume Essentiel Multi-Use Glow Stick,Open Beauty Facts (ODbL),Manually added,list differs,63,https://incidecoder.com/products/chanel-baume-essentiel
+makeup-085,essence,Soft Touch Bronzer,Open Beauty Facts (ODbL),Incidecoder,confirmed,90,https://incidecoder.com/products/essence-soft-touch-butter-bronzer
+makeup-086,Catrice,Sun Glow Matt Bronzing Powder,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://www.catrice.eu/en-de/p/773282/sun-glow-matt-bronzing-powder
+makeup-087,DIOR,Backstage Glow Face Palette,Open Beauty Facts (ODbL),Manually added,list differs,65,https://incidecoder.com/products/dior-backstage-glow-face-palette-006-celestial-glow-blush-rose
+makeup-088,Catrice,Prime & Fine Dewy Glow Fixing Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-prime-and-fine-dewy-glow-finish-spray-illuminating
+makeup-089,essence,Fix & Last 18H Make-Up Fixing Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,87,https://incidecoder.com/products/essence-fix-last-18h-long-lasting-make-up-fixing-spray
+makeup-090,L'Oréal Paris,Infallible 3-Second Setting Mist Spray,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3600524104726
+makeup-091,NYX Professional Makeup,Matte Finish Long Lasting Setting Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/nyx-professional-makeup-makeup-setting-spray-matte-finish
+makeup-092,Milani,Make It Last Moisture Boost Setting Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/milani-make-it-last-moisture-boost-setting-spray
+makeup-093,Charlotte Tilbury,Airbrush Flawless Setting Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,85,https://incidecoder.com/products/charlotte-tilbury-airbrush-flawless-setting-spray
+makeup-094,ONE/SIZE by Patrick Starrr,On 'Til Dawn Waterproof Setting Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/one-size-on-til-dawn-mattifying-waterproof-setting-spray
+makeup-095,rhode,Glazing Mist,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/rhode-glazing-mist
+makeup-096,Catrice,HD Blur Fixing Spray,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/catrice-hd-blur-fixing-spray
+makeup-097,Aura,Fix And Mist Setting Spray,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://rs.auramakeup.eu/fiksator/564-sprej-za-fiksiranje-sminke-fix-and-mist
+makeup-098,Aura,Fix Me Fixing Spray,Open Beauty Facts (ODbL),Manually added,list differs,75,https://incidecoder.com/products/aura-fix-me
+makeup-099,essence,Lash Princess False Lash Effect Waterproof Mascara,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/essence-lash-princess-false-lash-effect-waterproof-mascara
+makeup-100,Maybelline,Lash Sensational Sky High Mascara,Open Beauty Facts (ODbL),Manually added,list differs,72,https://www.maybelline.com/eye-makeup/mascara/lash-sensational-sky-high-washable-mascara-makeup
+makeup-101,L'Oréal Paris,Telescopic Lift Washable Mascara,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://www.loreal-paris.co.uk/telescopic/telescopic-lift-mascara-black
+makeup-102,NYX Professional Makeup,The Brow Glue Instant Brow Styler,Open Beauty Facts (ODbL),Manually added,list differs,21,https://incidecoder.com/products/nyx-the-brow-glue
+makeup-103,essence,Fix It Like A Boss Transparent Brow Gel,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-fix-it-like-a-pro-transparent-brow-fixing-gel
+makeup-104,NYX Professional Makeup,Epic Ink Waterproof Liquid Eyeliner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/nyx-professional-makeup-epic-ink-waterproof-liquid-eyeliner
+makeup-105,Lancôme,Lash Idôle Lash-Lifting & Volumizing Mascara,Open Beauty Facts (ODbL),Incidecoder,confirmed,89,https://incidecoder.com/products/lancome-lash-idole-lash-lifting-volumizing-mascara
+makeup-106,Anastasia Beverly Hills,Brow Freeze Gel,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/anastasia-beverly-hills-brow-freeze-r-gel
+makeup-107,Maybelline,Lash Sensational Full Fan Effect Mascara,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,93,https://world.openbeautyfacts.org/product/0041554420616
+makeup-108,essence,I Love Extreme Crazy Volume Mascara,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/essence-i-love-extreme-crazy-volume-mascara-2
+makeup-109,Catrice,Hyper Lash Waterproof Mascara (020 Speedy Brown),Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://www.catrice.eu/en-gb/p/953984/hyper-lash-waterproof-mascara
+makeup-110,Catrice,Eye Brow Stylist Pencil,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://www.catrice.eu/en-de/p/948813/eye-brow-stylist
+makeup-111,Catrice,Slim'Matic Ultra Precise Brow Pencil,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,93,https://www.catrice.eu/en-de/p/222728/slimmatic-ultra-precise-brow-pencil-waterproof
+makeup-112,NYX Professional Makeup,Line Loud Vegan Longwear Lip Liner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/nyx-line-loud-lip-liner
+makeup-113,Maybelline,SuperStay Peel Off Lip Liner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/maybelline-super-stay-peel-off-lip-liner
+makeup-114,NYX Professional Makeup,Fat Oil Lip Drip,Open Beauty Facts (ODbL),Incidecoder,confirmed,86,https://incidecoder.com/products/nyx-cosmetics-fat-oil-lip-drip
+makeup-115,essence,What The Fake! Extreme Plumping Lip Filler,Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://www.essence.eu/en-ie/p/932396/what-the-fake-extreme-plumping-lip-filler
+makeup-116,Catrice,Power Full 5 Lip Care,Open Beauty Facts (ODbL),Incidecoder,confirmed,97,https://incidecoder.com/products/catrice-power-full-5-lip-care
+makeup-117,KIKO Milano,3D Hydra Lipgloss,Open Beauty Facts (ODbL),Manually added,not confirmed,,
+makeup-118,Maybelline,Lifter Gloss with Hyaluronic Acid,Open Beauty Facts (ODbL),Manually added,list differs,51,https://incidecoder.com/products/maybelline-lifter-gloss
+makeup-119,Make Up For Ever,Artist Color Pencil (Wherever Walnut),Open Beauty Facts (ODbL),Incidecoder,confirmed,84,https://incidecoder.com/products/make-up-for-ever-artist-color-pencil
+makeup-120,Charlotte Tilbury,Lip Cheat Lip Liner (Pillow Talk),Open Beauty Facts (ODbL),Incidecoder,confirmed,92,https://incidecoder.com/products/charlotte-tilbury-lip-cheat-liner
+makeup-121,Summer Fridays,Lip Butter Balm,Open Beauty Facts (ODbL),Incidecoder,confirmed,84,https://incidecoder.com/products/summer-fridays-lip-butter-balm
+makeup-122,rhode,Peptide Lip Tint,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0810175610641
+makeup-123,DIOR,Addict Lip Glow Oil,Open Beauty Facts (ODbL),Manually added,list differs,69,https://incidecoder.com/products/dior-lip-glow-oil
+makeup-124,OLEHENRIKSEN,Pout Preserve Hydrating Peptide Lip Treatment,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/ole-henriksen-pout-preserve-hydrating-peptide-lip-treatment-strawberry-sorbet
+makeup-125,KIKO Milano,Matte Diaries Double Sided Lip Liner,Open Beauty Facts (ODbL),Manually added,not confirmed,,
+makeup-126,KIKO Milano,Creamy Colour Comfort Lip Liner (33),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/kiko-milano-creamy-colour-comfort-lip-liner
+makeup-127,Malena,Lip Liner Pencil (505),Open Beauty Facts (ODbL),Manually added,not confirmed,,
+makeup-128,Golden Rose,Lip Liner Pencil (223),Open Beauty Facts (ODbL),Manually added,list differs,72,https://shop.goldenrose.com.tr/golden-rose-lipliner-223-dudak-kalemi
+makeup-129,essence,Matte Comfort Lipliner,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/essence-8h-matte-comfort-lipliner
+makeup-130,essence,Hydra Kiss Lip Oil,Open Beauty Facts (ODbL),Incidecoder,confirmed,90,https://incidecoder.com/products/essence-hydra-kiss-lip-oil
+makeup-131,Catrice,Peptide Bliss Glossy Lip Balm,Open Beauty Facts (ODbL),Incidecoder,confirmed,88,https://incidecoder.com/products/catrice-peptide-bliss-glossy-lip-balm
+makeup-132,Balea,Sensitive Lip Balm,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,93,https://world.openbeautyfacts.org/product/4066447983562
+makeup-133,Laneige,Lip Sleeping Mask,Incidecoder,Incidecoder,confirmed,97,https://incidecoder.com/products/laneige-berry-lip-sleeping-mask
+makeup-134,Avon,Hydramatic Matte Lipstick (Hydra Mauve),Open Beauty Facts (ODbL),Official brand/manufacturer,confirmed,100,https://ce.avon.com/ingredients-warning/en/1222678

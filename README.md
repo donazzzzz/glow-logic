@@ -28,9 +28,29 @@ Email/password sign-in, signup, session restoration, sign-out, and the profile r
 
 ## Data sources
 
-The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API` and its ingredient source remains `Open Beauty Facts (ODbL)`. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. All 1,316 different ingredient names in the seed, plus the names used by the parser, were searched in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) on 26 December 2026; 1,209 are exact CosIng names. The rest are mostly combined labels (`Aqua/Water`), pigments written with a number and a name, or common and US names, with a few entries that remain unconfirmed. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. CosIng is an information database, not regulatory approval for an ingredient or product.
+The supplied seed dataset credits [Open Beauty Facts](https://world.openbeautyfacts.org) (Open Database License, ODbL), [Incidecoder](https://incidecoder.com), the [Makeup API](https://makeup-api.herokuapp.com/api/v1/products.json), and the official brand/manufacturer sources listed on each product. Product `dataSource` records the catalog source; `ingredientsSource` records the INCI-list source, defaulting to `dataSource` when not specified. Source labels use the approved set: Open Beauty Facts (ODbL), Makeup API, Official brand/manufacturer, Skinsort, Incidecoder, and Manually added. The Makeup API catalog was screened against all 134 makeup entries; only Benefit Hoola Matte Bronzer had an exact brand/name/type match, so its catalog source is `Makeup API`; its ingredient list matches Incidecoder, so that is its ingredients source. No fuzzy or wrong-product matches were re-attributed. All 234 catalog records have an `ingredientsRaw` value. All 1,316 different ingredient names in the seed, plus the names used by the parser, were searched in the [official EU CosIng database](https://ec.europa.eu/growth/tools-databases/cosing/advanced) on 26 December 2026; 1,209 are exact CosIng names. The rest are mostly combined labels (`Aqua/Water`), pigments written with a number and a name, or common and US names, with a few entries that remain unconfirmed. Fragrance allergens follow Annex III as amended by [Regulation (EU) 2023/1545](https://eur-lex.europa.eu/eli/reg/2023/1545/oj), except benzyl alcohol, which is mainly used as a preservative. CosIng is an information database, not regulatory approval for an ingredient or product.
 
-Thirty-one records previously carried outdated package-verification caveats; they were manually reviewed against INKEEDecoder and use the approved `Incidecoder` source label. The stale caveats and verification flags have been removed.
+The source labels were checked again on 27 December 2026, because many products labelled `Open Beauty Facts (ODbL)` could not be found there. Every ingredient list was compared with the full Open Beauty Facts data export and with the matching Incidecoder pages. Lists that matched neither were checked against the brand's own site, Skinsort and a few retailers, except where a site blocks automated requests. A product credits a site only if the same product is there and at least 80% of the ingredients match.
+
+| Ingredient source | Products |
+| --- | --- |
+| Incidecoder | 143 |
+| Manually added | 39 |
+| Open Beauty Facts (ODbL) | 35 |
+| Official brand/manufacturer | 16 |
+| Skinsort | 1 |
+
+The 39 `Manually added` lists are:
+
+- 11 with their real source in the product's source note (another site, or a combination of sites).
+- 20 where the product's page was found but shows a different list. Three of these are incomplete; for the other 17 the source is still unknown.
+- 5 with no matching page found.
+- 2 that belong to another product or version: Tretin Tretinoin Cream (a tretinoin gel's list) and Armani Luminous Silk Perfect Glow (the list of its newer version).
+- 1 single-ingredient coconut oil.
+
+The source note of each of these products says so, apart from the coconut oil.
+
+The result for each product, with the match percentage and a link to the closest page found, is in [supabase/seed/source-check.csv](./supabase/seed/source-check.csv).
 
 ### Adding Open Beauty Facts ingredient lists
 
@@ -72,6 +92,6 @@ AI tools wrote a large part of the code in this project. I chose the features an
 | --- | --- |
 | GitHub Copilot (VS Code) | **Scaffolding:** Angular setup, environment files, and Vercel deployment. **Features:** first versions of the ingredient parser, routine builder, compatibility warnings, catalog filters, demo login, shelf, and product loading, and later saving shelf items and routines to Supabase. **Data:** product import and Open Beauty Facts scripts, and database migrations. **Tests and documentation** for this work. |
 | Gemini | **Planning:** architecture and documentation. **Data:** first draft of the Open Beauty Facts script, which Copilot then adapted. |
-| Claude Code | **Debugging:** failed saves and loads, ingredient lists read incorrectly, and tests that did not run on a fresh copy. **Features:** editing and deleting routines, more ingredient groups to avoid, shelf warnings, use-by dates, and account names. **Styling:** page design and phone layout. **Data:** checking ingredient names against EU CosIng. **Tests** for this work. |
+| Claude Code | **Debugging:** failed saves and loads, ingredient lists read incorrectly, and tests that did not run on a fresh copy. **Features:** editing and deleting routines, more ingredient groups to avoid, shelf warnings, use-by dates, and account names. **Styling:** page design and phone layout. **Data:** checking ingredient names against EU CosIng, and checking where each ingredient list came from. **Tests** for this work. |
 
 The agents were directed with [AGENTS.md](./AGENTS.md), the project instruction file with the conventions and approved requirements. It is committed with the code. A short summary is also at the end of [DEVLOG.md](./DEVLOG.md).

@@ -135,12 +135,26 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Checked accessibility. Grey text and the focus outline were a bit too light so I made them slightly darker, every page has its own tab title now, and with the menu open Tab stays inside it. Also fixed the names screen readers get for the "Use this" buttons. Automatic check (axe) finds nothing now.
 - 152 tests passing, build ok. Also clicked through in a test browser with a fake server, not the real database.
 
+## 2026-12-27
+
+- Professor's feedback: a lot of the products labelled Open Beauty Facts can't be found there. The label was already on every product before there were any ingredient lists, and my cleanup on 12-23 turned some notes with the real source into plain "Open Beauty Facts".
+- Checked all 234 with Claude Code, against the full Open Beauty Facts export and the Incidecoder pages. A site only gets the credit if the same product is there and at least 80% of the ingredients match.
+- Only 35 lists are really from Open Beauty Facts (it was 184). 143 match Incidecoder, I mixed them up, 39 are "Manually added", 16 are from the brand's own site and 1 is from Skinsort.
+- 51 of the manual ones couldn't be traced to anything at first. 9 others got their real source back from the old notes in git.
+- Searched again for those 51, this time also on the brands' own sites. 13 are on the brand's site, 9 on Incidecoder and 2 on other sites. 2 have the list of a different product or version (Tretin cream and the Armani foundation). For 20 the product's page has a different list, and 5 didn't turn up anywhere.
+- 3 of those 20 are just incomplete (Dr. Althea, Maybelline Lifter Gloss, Dior Lip Glow Oil). Some sites block scripts, so those weren't checked.
+- 11 of the products that were marked as Incidecoder didn't match a page there, so those changed too.
+- Went over the Skinsort, brand site and hand-added ones again too. 5 of the 6 Skinsort lists are also on Incidecoder, and 5 of the 7 manual ones turned up on a site.
+- The list for the NARS Natural Radiant Longwear Foundation is actually from their Natural Matte one, so I renamed the product to that.
+- The app also used Open Beauty Facts as the default when a product had no source, took that out. Added Incidecoder to the footer.
+- Every product with its match and link is in supabase/seed/source-check.csv.
+
 ## AI usage
 
 - Used AI for a big part of the code, so here's everything in one place instead of a line for every day.
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
-- Claude: collected most of the ingredient lists from Open Beauty Facts, in batches.
-- Claude Code (December 26): pretty much all the code from that day. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests.
+- Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
+- Claude Code (December 26 and 27): pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from and fixed the labels.
 - What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand and ran the migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.
