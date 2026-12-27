@@ -12,6 +12,7 @@ const ACTIVE_INGREDIENTS: Readonly<Record<ActiveFamily, readonly string[]>> = {
     "hydroxypinacolone retinoate",
     "adapalene",
     "tretinoin",
+    "retinoic acid",
   ],
   aha_bha: [
     "glycolic acid",

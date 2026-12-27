@@ -220,6 +220,7 @@ describe("InciParserService", () => {
           "hydroxypinacolone retinoate",
           "adapalene",
           "tretinoin",
+          "retinoic acid",
         ],
       ],
       [

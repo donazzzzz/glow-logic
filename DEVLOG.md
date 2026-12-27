@@ -171,6 +171,7 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Professor's final check: the parser (515 lines) and the compatibility engine (479) were still two big files, so Claude Code split them by rule type. The parser has separate files for actives, allergens and base, and the engine has one for each kind of warning, with its source next to it.
 - Compared the old and new versions on all 234 products and 20,000 random routines, and the results are the same.
 - Went back to the 108 ingredient names that didn't match CosIng. CosIng's search was blocked this time, so Claude Code used the EU's official list of names. 102 are just another way to write an official name, like Red 7 for CI 15850, and 6 are still not confirmed. Made several attempts at those 6 (CosIng, the EU list, similar spellings, and a web search for most of them), but to no avail. All 108 are in supabase/seed/cosing-check.csv.
+- That showed the parser didn't know retinoic acid, the official name of tretinoin. Added it as a retinoid, with a test. No catalog product has it, only a custom one could.
 - 171 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
 
 ## AI usage
