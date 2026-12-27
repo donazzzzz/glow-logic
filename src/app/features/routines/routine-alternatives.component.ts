@@ -16,62 +16,7 @@ import { RoutineAlternative } from "../../core/services/alternative-finder.servi
 @Component({
   selector: "glow-routine-alternatives",
   standalone: true,
-  template: `
-    <h3>Alternatives to try</h3>
-    <p class="hint">
-      These catalog products cause no warning with the rest of this routine,
-      based on their listed ingredients. When two products clash, changing one
-      is enough.
-    </p>
-    <ul class="steps">
-      @for (alternative of alternatives(); track alternative.step) {
-        <li>
-          <p>
-            <strong>{{ stepLabel(alternative.step) }}</strong>:
-            {{
-              alternative.replaces
-                ? "instead of " + alternative.replaces.name
-                : "add one of these"
-            }}
-          </p>
-          @if (alternative.options.length) {
-            <ul class="options">
-              @for (option of alternative.options; track option.id) {
-                <li>
-                  <span>
-                    {{ option.name }}
-                    <small>
-                      {{ option.brand }} · {{ baseLabels[option.baseType] }}
-                    </small>
-                  </span>
-                  <button
-                    type="button"
-                    class="button secondary"
-                    [attr.aria-label]="
-                      'Use this: ' +
-                      option.name +
-                      ' as ' +
-                      stepLabel(alternative.step)
-                    "
-                    (click)="
-                      choose.emit({ step: alternative.step, product: option })
-                    "
-                  >
-                    Use this
-                  </button>
-                </li>
-              }
-            </ul>
-          } @else {
-            <p class="hint">
-              Nothing in the catalog fits here without a warning. Try changing
-              another step.
-            </p>
-          }
-        </li>
-      }
-    </ul>
-  `,
+  templateUrl: "./routine-alternatives.component.html",
   styles: [
     `
       :host {

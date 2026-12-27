@@ -9,25 +9,7 @@ import {
 @Component({
   selector: "glow-routine-sheet",
   standalone: true,
-  template: `
-    <h1>{{ routine().name }}</h1>
-    <p>{{ routine().period === "am" ? "Morning" : "Evening" }} routine</p>
-    @for (group of groups(); track group.title) {
-      <h2>{{ group.title }}</h2>
-      <ul>
-        @for (step of group.steps; track step.label) {
-          <li>
-            <span class="box" aria-hidden="true"></span>
-            <span>
-              <strong>{{ step.label }}</strong>
-              {{ step.product }}
-            </span>
-          </li>
-        }
-      </ul>
-    }
-    <p class="note">Made with GlowLogic. Not medical advice.</p>
-  `,
+  templateUrl: "./routine-sheet.component.html",
   styles: [
     `
       :host {
