@@ -152,21 +152,18 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 
 ## 2026-12-27 (later session)
 
-- Fixed printing a saved routine. Turning the preview to landscape on my phone showed the normal page instead of the checklist, and it didn't come back. The page removed the checklist as soon as the browser said printing was over, and phones seem to say that while the preview is still open. Now it stays until you touch the page or press a key.
-- A full routine took 2 pages in landscape, so skincare and makeup are next to each other there.
-- After the push I noticed two more mistakes on real phones. The iPhone still had one long column on 2 pages, because Safari decides what's landscape from the screen and not the paper. It goes by the width of the paper now, with slightly smaller text. Android had an empty second page, because the app was always at least one full screen tall, also on paper.
-- The first check used the wrong font (the test browser had no internet), so it was done again with the real ones in Chromium, Firefox and WebKit (what Safari uses). All 15 steps with the longest names fit on one page, on A4 and Letter. Tried it on both phones and it works now.
-- Removed a few css lines that did nothing, to stay under the 500 kB limit.
-- Professor's feedback: ran the parser over all 234 products. 115 are water based, 52 silicone, 44 oil and 23 unknown. Most of the 23 make sense, they're powders and blushes that start with talc or mica, or sprays that start with alcohol or gas.
-- 936 of the 1327 ingredient names are "unknown", which only means none of the rules use them. The most common ones are glycerin (in 130 products), phenoxyethanol (123) and tocopherol (105).
-- It's a test (inci-parser.catalog.spec.ts) that prints the report and fails if either number goes up.
-- Then went through the unknown names and looked up what they do in CosIng. The parser was missing some silicone resins (one of them, trimethylsiloxysilicate, is in 26 products) and 43 oils, esters and waxes. Added those, and French names like "cire de candelilla".
-- That changed the base of 6 products: the NARS foundation, the Physicians Formula bronzer and 3 lip liners are silicone now, and the Golden Rose lip liner is oil. 21 products are still unknown.
-- 80 common ones are unknown on purpose, like glycerin, preservatives and pigments. They're listed in the test with what they do, and it fails if a new common one shows up that nobody looked at.
-- Left citric acid and ascorbyl palmitate out of the acids and vitamin C. In CosIng one is for the pH and the other is an antioxidant, so they would only give false warnings.
-- "See which" on the product cards opens as a small panel over the page now, same as the custom product one, so the other cards don't move. On a phone it's as wide as the screen because the cards are too narrow for the text. It closes when you tap somewhere else or press Escape.
-- First version made the app 7 kB bigger, over the 500 kB limit, because of one Angular helper that nothing else uses. Did it without that one.
-- 164 tests passing, build ok.
+- Fixed printing a saved routine. In landscape on my phone the preview showed the normal page, because phones say printing is over while the preview is still open. Now the checklist stays until you touch the page or press a key.
+- Skincare and makeup are next to each other in landscape, so a full routine fits on one page.
+- After the push I noticed two more mistakes on real phones: 2 pages on the iPhone (Safari looks at the screen and not the paper) and an empty second page on Android. Both are fixed and work on both phones now.
+- Professor's feedback: ran the parser over all 234 products. 936 of the 1327 ingredient names were "unknown", which only means none of the rules use them, and 23 products had no base. It's a test now, so it fails if that gets worse.
+- Looked up the unknown names in CosIng and added the missing silicone resins and 43 oils, esters and waxes. That changed the base of 6 products, and 21 are still unknown, mostly powders and sprays.
+- 80 common ones are unknown on purpose, like glycerin and preservatives. Left citric acid and ascorbyl palmitate out of the acids and vitamin C, because they would only give false warnings.
+- "See which" on the product cards opens as a small panel over the page now, so the other cards don't move. The first version made the app 7 kB bigger because of one Angular helper, so I did it without that.
+- Started on the look of the pages. Claude Code gave me a list of 11 ideas, I picked 8 and added the other 3 later.
+- All pages: matching titles, pink instead of orange, and links in the top bar on computers. Tried light green for "Add to shelf" but went back to the old color.
+- Routines, profile and shelf: steps go 3 in a row, the ingredients you avoid are boxes you can tap, and the use-by dates are green, yellow (less than 3 months left) or red (passed).
+- Home: added "How it works", "Use these first" with the closest use-by dates, and the Trending products on computers. The shelf and routine lists show everything now and scroll, before it was only the last 3.
+- 169 tests passing. The build works, but the links in the top bar put it at 501 kB, a bit over the 500 kB warning.
 
 ## AI usage
 
@@ -174,6 +171,6 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Copilot (November 27 to December 24): the Angular setup, first version of the parser and its tests, the routine builder and warnings, catalog filters, demo login, shelf, loading the products, Vercel setup, the import script and migrations, and saving to the account. Also docs.
 - Gemini: planning the architecture, some docs, and the first version of the Open Beauty Facts script. Copilot had to change it to fit the project.
 - Claude: collected most of the ingredient lists in batches. They were supposed to be from Open Beauty Facts, but most of them match Incidecoder (see 12-27).
-- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page, fixed the printing, and ran the parser over the whole catalog and added what it was missing.
-- What I did: decided what to build and how it should look, told the tools what to do, tried the app and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
+- Claude Code: pretty much all the code from the 26th. Fixing the failed saves and the parser, editing routines, shelf warnings, expiry dates, the css and phone layout, the CosIng check and the tests. On the 27th it checked where every ingredient list came from, fixed the labels, replaced 25 of the lists, made the lip pencil fix, moved the templates into HTML files, split the routine page, fixed the printing, ran the parser over the whole catalog and added what it was missing, and did the css changes I picked.
+- What I did: decided what to build and how it should look (no guessed ingredients, what to drop from my proposal, the pink palette, the use-by colors, and in the html the sections on Home, the page links in the top bar, titles you can click instead of extra links, and which texts to change or remove), told the tools what to do, tried the app, also on two phones(android and ios), and asked for changes when something was off. I also added 8 of the ingredient lists by hand, looked up 5 more on the 27th, and ran the account migrations in Supabase.
 - The instructions I gave the agents are in AGENTS.md.

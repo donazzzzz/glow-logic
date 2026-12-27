@@ -1,5 +1,8 @@
 <section>
-  <h1>My shelf</h1>
+  <header>
+    <h1>My shelf</h1>
+    <p>The products you own, with their dates and notes.</p>
+  </header>
   @if (entries().length) {
     <p class="sensitivity-summary" role="status">
       @if (session.preferencesLoadFailed()) {
@@ -29,7 +32,10 @@
               <p class="dates">
                 <span>Opened {{ formatDay(openedAt) }}</span>
                 @if (useByDay(item.product); as useBy) {
-                  &ngsp;<span>Use by {{ formatDay(useBy) }}</span>
+                  @let status = useByStatus(useBy);
+                  &ngsp;<span [class]="status"
+                    >{{ useByLabels[status] }} {{ formatDay(useBy) }}</span
+                  >
                 }
               </p>
             }
@@ -54,18 +60,20 @@
       }
     </ul>
   } @else {
-    <glow-async-state
-      [loading]="store.loadStatus() === 'loading'"
-      [error]="
-        store.loadStatus() === 'error'
-          ? 'Your shelf could not be loaded. Check your connection.'
-          : ''
-      "
-      emptyMessage="Your shelf is empty."
-      (retry)="store.reload()"
-    />
-    @if (store.loadStatus() === "ready") {
-      <a class="button" routerLink="/catalog">Browse the catalog</a>
-    }
+    <div class="empty">
+      <glow-async-state
+        [loading]="store.loadStatus() === 'loading'"
+        [error]="
+          store.loadStatus() === 'error'
+            ? 'Your shelf could not be loaded. Check your connection.'
+            : ''
+        "
+        emptyMessage="Your shelf is empty."
+        (retry)="store.reload()"
+      />
+      @if (store.loadStatus() === "ready") {
+        <a class="button" routerLink="/catalog">Browse the catalog</a>
+      }
+    </div>
   }
 </section>

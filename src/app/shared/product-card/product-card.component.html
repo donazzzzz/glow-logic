@@ -14,7 +14,9 @@
     <span>{{ baseLabels[product.baseType] }}</span>
   </p>
   <h2>{{ product.name }}</h2>
-  <p>{{ product.brand }} · {{ product.category }}</p>
+  <p>
+    {{ product.brand }} · <span class="category">{{ product.category }}</span>
+  </p>
   @if (!product.ingredientsRaw?.trim()) {
     <p class="ingredient-data-note" role="status">
       INCI data unavailable · ingredient checks limited.

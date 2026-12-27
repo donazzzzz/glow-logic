@@ -24,9 +24,23 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
         flex-direction: column;
         height: 100%;
         padding: 1rem;
-        border: 1px solid var(--color-border);
+        border: 1px solid var(--card-line, var(--color-border));
         border-radius: var(--radius);
-        background: var(--color-surface);
+        background: var(--card-color, var(--color-surface));
+      }
+      .product-card:hover {
+        border-color: var(--card-line-hover, var(--color-accent-light));
+        box-shadow: 0 0.25rem 1rem rgb(17 34 27 / 8%);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .product-card {
+          transition:
+            border-color 0.15s,
+            box-shadow 0.15s;
+        }
+      }
+      .category {
+        text-transform: capitalize;
       }
       img {
         display: block;

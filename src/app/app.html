@@ -16,6 +16,22 @@
     <span class="brand-mark" aria-hidden="true">g</span>
     <span>GlowLogic</span>
   </a>
+  <nav aria-label="Pages">
+    @for (page of pages; track page.path) {
+    <a
+      [routerLink]="page.path"
+      [class.active]="currentRoute() === page.path"
+      [attr.aria-current]="currentRoute() === page.path ? 'page' : null"
+      >{{ page.label }}</a
+    >
+    }
+    <a
+      routerLink="/profile"
+      [class.active]="currentRoute() === '/profile'"
+      [attr.aria-current]="currentRoute() === '/profile' ? 'page' : null"
+      >Profile</a
+    >
+  </nav>
 </header>
 
 @if (menuOpen()) {

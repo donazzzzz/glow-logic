@@ -84,17 +84,29 @@ const EMPTY_DRAFT: CustomDraft = { name: "", ingredients: "" };
         grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
         gap: 1rem;
       }
+      /* At most three steps in a row, which fits both 6 and 9 steps. */
+      .step-grid {
+        grid-template-columns: repeat(auto-fit, minmax(max(14rem, 30%), 1fr));
+      }
       fieldset {
         min-width: 0;
-        padding: 1rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius);
+        margin: 0;
+        padding: 1.25rem 0 0;
+        border: 0;
+        border-top: 1px solid var(--color-border);
       }
+      /* Floated, so it sits under the line and not on top of it. */
       legend {
-        padding: 0 0.35rem;
-        font-weight: 700;
+        float: left;
+        width: 100%;
+        margin-bottom: 0.35rem;
+        padding: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
       }
       .section-hint {
+        clear: both;
         color: var(--color-muted);
         font-size: 0.9rem;
       }

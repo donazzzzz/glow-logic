@@ -61,6 +61,38 @@
   background: currentColor;
 }
 
+/* Wide screens show the links, smaller ones the menu button. */
+.topbar nav {
+  display: none;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.topbar nav a {
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar nav a:hover {
+  background: var(--color-page);
+}
+
+.topbar nav a.active {
+  background: var(--color-accent-light);
+}
+
+@media (min-width: 901px) {
+  .topbar nav {
+    display: flex;
+  }
+
+  .menu-button {
+    display: none;
+  }
+}
+
 .menu-backdrop {
   position: fixed;
   inset: 0;
@@ -129,8 +161,8 @@
 }
 
 .side-navigation nav a.active {
-  border-left-color: var(--color-accent);
-  background: var(--color-accent-soft);
+  border-left-color: var(--color-accent-dark);
+  background: var(--color-accent-light);
   font-weight: 700;
 }
 

@@ -20,6 +20,13 @@ import { SessionService } from "../../core/services/session.service";
       p {
         margin: 0;
       }
+      header {
+        margin-bottom: 0.25rem;
+      }
+      header p {
+        margin-top: 0.75rem;
+        color: var(--color-muted);
+      }
       form,
       fieldset,
       .account {
@@ -50,7 +57,7 @@ import { SessionService } from "../../core/services/session.service";
       fieldset {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-        gap: 0 1rem;
+        gap: 0.6rem;
       }
       legend {
         padding: 0 0.35rem;
@@ -58,7 +65,7 @@ import { SessionService } from "../../core/services/session.service";
       }
       .hint {
         grid-column: 1 / -1;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.25rem;
         color: var(--color-muted);
         font-size: 0.9rem;
       }
@@ -66,8 +73,23 @@ import { SessionService } from "../../core/services/session.service";
         display: flex;
         align-items: center;
         gap: 0.65rem;
-        min-height: 2.75rem;
+        min-height: 3rem;
+        padding: 0.6rem 0.85rem;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius);
         cursor: pointer;
+      }
+      fieldset label:hover {
+        border-color: var(--color-brand);
+      }
+      fieldset label:has(:checked) {
+        border-color: var(--color-brand);
+        background: #e9efe8;
+        font-weight: 600;
+      }
+      fieldset label:has(:disabled) {
+        cursor: not-allowed;
+        opacity: 0.55;
       }
       input[type="checkbox"] {
         flex-shrink: 0;

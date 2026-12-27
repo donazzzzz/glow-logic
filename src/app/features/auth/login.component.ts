@@ -20,12 +20,6 @@ import { SessionService } from "../../core/services/session.service";
         border-radius: var(--radius);
         background: var(--color-surface);
       }
-      .eyebrow {
-        margin: 0;
-        color: var(--color-brand);
-        font-size: 0.72rem;
-        font-weight: 700;
-      }
       h1,
       p {
         margin-top: 0;

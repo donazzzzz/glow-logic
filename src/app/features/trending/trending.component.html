@@ -1,6 +1,8 @@
 <section>
-  <h1>Trending</h1>
-  <p>Catalog spotlight based on the supplied product dataset.</p>
+  <header>
+    <h1>Trending</h1>
+    <p>One popular product for each routine step.</p>
+  </header>
 
   @if (catalog.loading()) {
     <glow-async-state emptyMessage="Loading products..." />

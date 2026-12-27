@@ -2,7 +2,12 @@ import { Component, computed, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CompatibilityEngineService } from "../../../core/services/compatibility-engine.service";
 import { SessionService } from "../../../core/services/session.service";
-import { formatDay, useByDay } from "../../../core/services/shelf-life";
+import {
+  formatDay,
+  USE_BY_LABELS,
+  useByDay,
+  useByStatus,
+} from "../../../core/services/shelf-life";
 import { ShelfStoreService } from "../../../core/services/shelf-store.service";
 import { AsyncStateComponent } from "../../../shared/async-state/async-state.component";
 import { WarningListComponent } from "../../../shared/warning-list/warning-list.component";
@@ -14,9 +19,21 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
   templateUrl: "./shelf-list.component.html",
   styles: [
     `
-      .sensitivity-summary {
-        margin: 1rem 0 0;
+      header p {
+        margin: 0.75rem 0 0;
         color: var(--color-muted);
+      }
+      .sensitivity-summary {
+        margin: 1.5rem 0 0;
+      }
+      .empty {
+        max-width: 28rem;
+        margin: 2rem auto;
+        padding: 2rem 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        text-align: center;
       }
       .shelf-items {
         display: grid;
@@ -50,13 +67,45 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         color: var(--color-muted);
         font-size: 0.9rem;
       }
-      .dates span {
-        display: inline-block;
-        margin-right: 0.9rem;
+      .dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.55rem;
       }
-      glow-async-state {
-        display: block;
-        margin: 1rem 0;
+      .dates span {
+        padding: 0.2rem 0.65rem;
+        border-radius: 1rem;
+        background: #eceeec;
+        color: #55625b;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      /* The same colors as "Use these first" on Home. */
+      .dates .ok {
+        background: #bddcbf;
+        color: var(--color-brand-dark);
+      }
+      .dates .soon {
+        background: #ffe08a;
+        color: #5c3a00;
+      }
+      .dates .past {
+        background: var(--color-danger);
+        color: #fff;
+      }
+      .shelf-items .button {
+        margin-right: -0.5rem;
+        padding-inline: 0.5rem;
+        border-color: transparent;
+        color: var(--color-muted);
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .shelf-items .button:hover {
+        background: var(--color-peach);
+        color: var(--color-danger);
       }
       glow-warning-list {
         flex: 0 0 100%;
@@ -76,6 +125,8 @@ export class ShelfListComponent {
   readonly session = inject(SessionService);
   readonly formatDay = formatDay;
   readonly useByDay = useByDay;
+  readonly useByStatus = useByStatus;
+  readonly useByLabels = USE_BY_LABELS;
   private readonly engine = inject(CompatibilityEngineService);
 
   readonly entries = computed(() =>

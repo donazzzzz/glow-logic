@@ -1,10 +1,7 @@
 <section class="home-page">
-  <header class="welcome-row">
-    <div>
-      <p class="eyebrow">YOUR BEAUTY DESK</p>
-      <h1>Beauty, in <em>balance.</em></h1>
-    </div>
-    <a class="text-link" routerLink="/routines">Build a routine</a>
+  <header>
+    <p class="eyebrow">YOUR BEAUTY DESK</p>
+    <h1>Beauty, in <em>balance.</em></h1>
   </header>
 
   <section class="feature-band" aria-labelledby="feature-title">
@@ -27,6 +24,24 @@
     </figure>
   </section>
 
+  <section class="workspace-section" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="section-title">How it works</h2>
+    <ol class="steps">
+      <li>
+        <h3>Add your products</h3>
+        <p>Find them in the catalog and save them to your shelf.</p>
+      </li>
+      <li>
+        <h3>Build a routine</h3>
+        <p>Pick a product for each step, for the morning or evening.</p>
+      </li>
+      <li>
+        <h3>See what clashes</h3>
+        <p>Get a warning when products don't go well together.</p>
+      </li>
+    </ol>
+  </section>
+
   <section class="stats" aria-label="Your collection at a glance">
     <article class="stat stat-catalog">
       <span>Catalog</span>
@@ -43,22 +58,14 @@
       <strong>{{ routineCount() }}</strong>
       <small>saved routines</small>
     </article>
-    <article class="stat stat-inci">
-      <span>Ingredient lists</span>
-      <strong>{{ ingredientCount() }}</strong>
-      <small>of {{ productCount() }} products</small>
-    </article>
   </section>
 
   <div class="workspace-grid">
     <section class="workspace-section" aria-labelledby="shelf-title">
-      <header class="section-heading">
-        <div>
-          <p class="eyebrow">COLLECTION</p>
-          <h2 id="shelf-title">On your shelf</h2>
-        </div>
-        <a class="text-link" routerLink="/shelf">View shelf</a>
-      </header>
+      <p class="eyebrow">COLLECTION</p>
+      <h2 id="shelf-title" class="section-title">
+        <a routerLink="/shelf">On your shelf</a>
+      </h2>
       @if (recentShelf().length) {
         <ul class="collection-list">
           @for (item of recentShelf(); track item.id) {
@@ -95,25 +102,22 @@
       class="workspace-section routine-section"
       aria-labelledby="routines-title"
     >
-      <header class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR RHYTHM</p>
-          <h2 id="routines-title">Recent routines</h2>
-        </div>
-        <a class="text-link" routerLink="/routines">Open routines</a>
-      </header>
+      <p class="eyebrow">YOUR RHYTHM</p>
+      <h2 id="routines-title" class="section-title">
+        <a routerLink="/routines">Recent routines</a>
+      </h2>
       @if (recentRoutines().length) {
         <ul class="collection-list">
           @for (routine of recentRoutines(); track $index) {
             <li>
-              <div>
+              <a routerLink="/routines">
                 <span class="list-title">{{ routine.name }}</span>
                 <span class="list-detail">
                   {{ routine.period === "am" ? "Morning" : "Evening" }} ·
                   {{ routine.slots.filter((slot) => slot.product).length }}
                   products
                 </span>
-              </div>
+              </a>
             </li>
           }
         </ul>
@@ -138,6 +142,63 @@
       }
     </section>
   </div>
+
+  @if (useFirst().length) {
+    <section class="workspace-section" aria-labelledby="use-first-title">
+      <p class="eyebrow">USE-BY DATES</p>
+      <h2 id="use-first-title" class="section-title">Use these first</h2>
+      <ul class="use-first">
+        @for (item of useFirst(); track item.id) {
+          <li>
+            <a [routerLink]="['/shelf', item.id]">
+              <span class="list-title">{{ item.product.name }}</span>
+              <span class="list-detail">{{ item.product.brand }}</span>
+              <span class="use-by" [class]="item.status">
+                {{ useByLabels[item.status] }}
+                {{ formatDay(item.useBy) }}
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (trending().length) {
+    <section
+      class="workspace-section trending-section"
+      aria-labelledby="trending-title"
+    >
+      <p class="eyebrow">POPULAR NOW</p>
+      <h2 id="trending-title" class="section-title">Trending products</h2>
+      <div class="product-grid">
+        @for (product of trending(); track product.id) {
+          <glow-product-card
+            [product]="product"
+            [warnings]="avoided.warnings().get(product.id) ?? []"
+          >
+            <button
+              type="button"
+              class="button"
+              [class.secondary]="shelf.hasProduct(product.id)"
+              [attr.aria-label]="
+                (shelf.hasProduct(product.id)
+                  ? 'Remove from shelf: '
+                  : 'Add to shelf: ') + product.name
+              "
+              (click)="toggleShelf(product)"
+            >
+              {{
+                shelf.hasProduct(product.id)
+                  ? "Remove from shelf"
+                  : "Add to shelf"
+              }}
+            </button>
+          </glow-product-card>
+        }
+      </div>
+    </section>
+  }
 
   <section class="coverage-band" aria-labelledby="coverage-title">
     <div>

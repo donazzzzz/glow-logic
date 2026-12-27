@@ -33,6 +33,7 @@ export const TRENDING_PRODUCT_IDS: readonly string[] = [
   standalone: true,
   imports: [AsyncStateComponent, ProductCardComponent],
   templateUrl: "./trending.component.html",
+  styleUrl: "../../shared/product-card/shelf-button.css",
   styles: [
     `
       section {
@@ -45,6 +46,12 @@ export const TRENDING_PRODUCT_IDS: readonly string[] = [
       }
       p {
         color: var(--color-muted);
+      }
+      header {
+        margin-bottom: 0.5rem;
+      }
+      header p {
+        margin-top: 0.75rem;
       }
       .product-grid {
         display: grid;

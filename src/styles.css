@@ -7,11 +7,14 @@
   --color-brand: #3c714f;
   --color-brand-dark: #1d4434;
   --color-muted: #606f67;
-  --color-accent: #e77e5e;
-  --color-focus: #c76c51;
-  --color-accent-light: #f2c5ad;
-  --color-accent-soft: #f8ece5;
-  --color-accent-dark: #9c5037;
+  --color-accent: #df8a94;
+  --color-focus: #bd5a6c;
+  --color-accent-light: #f9d3d7;
+  --color-accent-soft: #fde9ea;
+  --color-accent-dark: #a3475a;
+  --color-peach: #f8ece5;
+  --color-peach-line: #f2c5ad;
+  --color-peach-dark: #9c5037;
   --color-border: #dce4da;
   --color-border-strong: #c8d3c8;
   --color-control-border: #7d8c84;
@@ -79,13 +82,6 @@ h1 {
   line-height: 1.05;
 }
 
-.eyebrow {
-  margin: 0 0 0.55rem;
-  color: var(--color-brand);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .text-link {
   color: var(--color-brand);
   font-weight: 700;
@@ -120,17 +116,6 @@ h1 {
   background: var(--color-brand);
 }
 
-/* Catalog and Trending cards repeat this button, so it is a lighter green. */
-.product-card .button:not(.secondary) {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
-}
-
-.product-card .button:not(.secondary):hover {
-  border-color: var(--color-brand-dark);
-  background: var(--color-brand-dark);
-}
-
 .button.secondary,
 .button.danger {
   background: transparent;
@@ -142,9 +127,12 @@ h1 {
   color: var(--color-danger);
 }
 
-.button.secondary:hover,
-.button.danger:hover {
+.button.secondary:hover {
   background: var(--color-accent-soft);
+}
+
+.button.danger:hover {
+  background: var(--color-peach);
 }
 
 .button:disabled {
@@ -164,7 +152,21 @@ textarea {
   color: var(--color-ink);
 }
 
+select {
+  padding-right: 2.25rem;
+  appearance: none;
+  background: #fff
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 4'><path d='m.5.5 2.5 2.5L5.5.5' fill='none' stroke='%231d4434'/></svg>")
+    no-repeat right 0.9rem center / 0.75rem;
+}
+
 textarea {
   min-height: 8rem;
   resize: vertical;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 0.15s;
+  }
 }

@@ -1,5 +1,11 @@
 import { Product } from "../models/product.model";
-import { formatDay, isPastUseBy, toDay, useByDay } from "./shelf-life";
+import {
+  formatDay,
+  isPastUseBy,
+  toDay,
+  useByDay,
+  useByStatus,
+} from "./shelf-life";
 
 function opened(openedAt: string | null, paoMonths: number | null): Product {
   return { openedAt, paoMonths } as Product;
@@ -23,6 +29,14 @@ describe("shelf life", () => {
     const product = opened("2025-12-26", 12);
     expect(isPastUseBy(product, new Date(2026, 11, 26, 23, 59))).toBe(false);
     expect(isPastUseBy(product, new Date(2026, 11, 27, 0, 1))).toBe(true);
+  });
+
+  it("tells how close the use-by day is", () => {
+    const now = new Date(2026, 11, 27, 12);
+    expect(useByStatus("2026-12-26", now)).toBe("past");
+    expect(useByStatus("2026-12-27", now)).toBe("soon");
+    expect(useByStatus("2027-03-26", now)).toBe("soon");
+    expect(useByStatus("2027-03-27", now)).toBe("ok");
   });
 
   it("uses the local calendar day", () => {

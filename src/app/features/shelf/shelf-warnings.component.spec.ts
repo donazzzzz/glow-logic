@@ -86,7 +86,7 @@ describe("Shelf sensitivity warnings", () => {
       fixture.nativeElement.querySelector(".shelf-items > li");
 
     expect(first.querySelector(".dates")?.textContent).toMatch(
-      /Opened 31 Jan 2024\s+Use by 31 Jan 2025/,
+      /Opened 31 Jan 2024\s+Past use by 31 Jan 2025/,
     );
     expect(first.textContent).toContain("Period after opening passed");
     expect(

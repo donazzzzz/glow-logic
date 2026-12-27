@@ -16,6 +16,7 @@ const PAGE_SIZE = 24;
   standalone: true,
   imports: [FormsModule, RouterLink, AsyncStateComponent, ProductCardComponent],
   templateUrl: "./catalog.component.html",
+  styleUrl: "../../shared/product-card/shelf-button.css",
   styles: [
     `
       section {
@@ -25,6 +26,13 @@ const PAGE_SIZE = 24;
       h1,
       p {
         margin: 0;
+      }
+      header {
+        margin-bottom: 0.5rem;
+      }
+      header p {
+        margin-top: 0.75rem;
+        color: var(--color-muted);
       }
       .filters {
         display: flex;

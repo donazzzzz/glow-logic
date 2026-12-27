@@ -71,6 +71,23 @@ describe("AppComponent", () => {
     expect(document.activeElement).not.toBe(menuButton);
   });
 
+  it("links to every page from the top bar", () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    const links = fixture.nativeElement.querySelectorAll(".topbar nav a");
+    expect(
+      Array.from<HTMLElement>(links).map((link) => link.getAttribute("href")),
+    ).toEqual([
+      "/",
+      "/catalog",
+      "/shelf",
+      "/routines",
+      "/trending",
+      "/profile",
+    ]);
+  });
+
   it("gives every page its own title", () => {
     const titles = routes.map((route) => String(route.title));
 

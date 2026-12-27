@@ -29,22 +29,43 @@ export interface CustomDraft {
         gap: 0.4rem;
       }
       .step-label {
+        position: relative;
         font-weight: 600;
       }
+      /* Only for screen readers. The page already says steps are optional. */
       .optional {
-        color: var(--color-muted);
-        font-size: 0.85rem;
-        font-weight: 400;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
       .custom-entry {
         position: relative;
-        margin: 0.5rem 0 0.65rem;
+        margin-bottom: 0.5rem;
       }
       .custom-entry summary {
-        padding: 0.65rem 0;
-        color: var(--color-brand-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        color: var(--color-brand);
         cursor: pointer;
+        font-size: 0.9rem;
         font-weight: 600;
+        list-style: none;
+      }
+      .custom-entry summary::-webkit-details-marker {
+        display: none;
+      }
+      .custom-entry summary::before {
+        width: 0.8rem;
+        font-size: 1.15rem;
+        content: "+";
+      }
+      .custom-entry[open] summary::before {
+        content: "−";
       }
       /* Opens over the page, so the steps around it stay where they are. */
       .custom-form {
