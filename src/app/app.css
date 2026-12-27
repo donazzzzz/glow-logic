@@ -52,7 +52,6 @@
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-ink);
-  cursor: pointer;
   flex: 0 0 auto;
 }
 
@@ -68,7 +67,6 @@
   z-index: 30;
   border: 0;
   background: rgb(17 34 27 / 38%);
-  cursor: pointer;
 }
 
 .side-navigation {
@@ -82,7 +80,6 @@
   padding: 1rem;
   border-right: 1px solid var(--color-border);
   background-color: #fff;
-  isolation: isolate;
   box-shadow: 0 1rem 3rem rgb(17 34 27 / 18%);
 }
 
@@ -107,7 +104,6 @@
   background: transparent;
   color: var(--color-ink);
   font-size: 1.5rem;
-  cursor: pointer;
 }
 
 .side-navigation nav {
@@ -218,6 +214,11 @@ main {
 }
 
 @media print {
+  /* A minimum height can print an empty second page. */
+  :host {
+    min-height: 0;
+  }
+
   main {
     margin-block: 0;
   }

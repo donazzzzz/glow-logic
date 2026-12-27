@@ -21,25 +21,24 @@ import {
           color: #000;
         }
       }
-      /* Side by side, so a full routine also fits on one landscape page. */
-      @media print and (orientation: landscape) {
-        .groups {
-          display: grid;
-          grid-auto-columns: minmax(0, 1fr);
-          grid-auto-flow: column;
-          gap: 2rem;
-        }
-      }
       h1 {
-        font-size: 2rem;
+        font-size: 1.6rem;
         overflow-wrap: anywhere;
       }
       h1 + p {
-        margin: 0.4rem 0 0;
+        margin: 0.25rem 0 0;
+      }
+      /* Two columns when the paper is wide enough, so a full routine also fits
+         on one landscape page. Not with an orientation query, because Safari on
+         iPhone answers that for the screen and not for the paper. */
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+        column-gap: 2rem;
       }
       h2 {
-        margin: 1rem 0 0.25rem;
-        font-size: 1.15rem;
+        margin: 0.75rem 0 0.15rem;
+        font-size: 1.05rem;
         break-after: avoid;
       }
       ul {
@@ -50,9 +49,11 @@ import {
       li {
         display: flex;
         align-items: center;
-        gap: 0.9rem;
-        padding: 0.35rem 0;
+        gap: 0.75rem;
+        padding: 0.2rem 0;
         border-bottom: 1px solid #bbb;
+        font-size: 0.85rem;
+        line-height: 1.25;
         break-inside: avoid;
         overflow-wrap: anywhere;
       }
@@ -65,11 +66,11 @@ import {
       }
       strong {
         display: block;
-        font-size: 0.85rem;
+        font-size: 0.75rem;
       }
       .note {
-        margin: 0.75rem 0 0;
-        font-size: 0.8rem;
+        margin: 0.5rem 0 0;
+        font-size: 0.75rem;
       }
     `,
   ],

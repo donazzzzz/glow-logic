@@ -158,7 +158,12 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 ## 2026-12-27 (later session)
 
 - Fixed printing a saved routine. On my phone, turning the preview to landscape showed the normal page instead of the checklist, and it didn't come back. The page removed the checklist as soon as the browser said printing was over, and it looks like phones say that every time the preview is redrawn. Now it stays until you touch the page or press a key.
-- A full routine went to a second page in landscape, so skincare and makeup are next to each other there. Checked with all 15 steps and the longest product names on A4 and Letter, always one page. That was in Chromium on the computer, still have to try it on the phone.
+- A full routine went to a second page in landscape, so skincare and makeup are next to each other there.
+- Tried it on real phones after the push. Turning the preview works on both now, but the iPhone still had one long column on 2 pages in landscape, and Android printed an empty second page.
+- iPhone: Safari decides what's landscape from the screen and not the paper. The checklist goes by how wide the paper is now, and the text is a bit smaller.
+- Empty page: the app was always at least one full screen tall, also on paper. Firefox on the computer did the same thing. Took that out for printing.
+- My first check used the wrong font because the test browser had no internet, so that one didn't count for much. Did it again with the real fonts in Chromium, Firefox and WebKit (what Safari uses), with all 15 steps and the longest names on A4 and Letter. Always one page. Still have to try the second fix on the phones.
+- Removed a few css lines that did nothing, to stay under the 500 kB limit.
 - 155 tests passing, build ok.
 
 ## AI usage
