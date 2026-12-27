@@ -50,6 +50,7 @@ export interface CustomDraft {
       .custom-entry label {
         display: grid;
         gap: 0.35rem;
+        margin-bottom: 0.65rem;
         font-size: 0.9rem;
       }
       .custom-entry textarea {
