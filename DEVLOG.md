@@ -166,7 +166,8 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - Added night mode with a button in the top bar. Claude Code made three color versions and I picked the deep green one. The site starts light and remembers the choice in the browser, and printing always stays white.
 - Cleaned up the css and html: removed 10 class names that did nothing, put the use-by tag colors in one file, and moved the fonts from styles.css to index.html. Compared pictures of every page before and after, and nothing changed.
 - The "Remove from shelf" button flashed when switching modes, because the hover fade ran then too. Fixed. Also made the pink boxes in night mode more plum, and used that color for "Shelf life" and the ticked ingredients in Profile.
-- 170 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
+- My shelf didn't say that nothing is saved when you're not signed in, so now there's a message. Routines said "Sign in to sync", but signing in clears what you added before, so that text is fixed too.
+- 171 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
 
 ## AI usage
 

@@ -24,6 +24,13 @@ import { WarningListComponent } from "../../../shared/warning-list/warning-list.
         margin: 0.75rem 0 0;
         color: var(--color-muted);
       }
+      .signed-out-note {
+        margin: 1.25rem 0 0;
+        padding: 0.85rem;
+        border-left: 4px solid var(--color-brand-dark);
+        border-radius: var(--radius);
+        background: var(--color-accent-soft);
+      }
       .sensitivity-summary {
         margin: 1.5rem 0 0;
       }

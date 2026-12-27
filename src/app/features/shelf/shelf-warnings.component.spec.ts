@@ -58,6 +58,23 @@ describe("Shelf sensitivity warnings", () => {
     ).toMatch(/1 of 2 products on your shelf\s+contains/);
   });
 
+  it("tells only signed-out users that the shelf is not saved", () => {
+    session.authReady.set(false);
+    const fixture = TestBed.createComponent(ShelfListComponent);
+    const note = () => fixture.nativeElement.querySelector(".signed-out-note");
+    fixture.detectChanges();
+    expect(note()).toBeNull();
+
+    session.authReady.set(true);
+    fixture.detectChanges();
+    expect(note().textContent).toContain("this shelf isn't saved");
+    expect(note().querySelector("a").getAttribute("href")).toBe("/login");
+
+    session.isAuthenticated.set(true);
+    fixture.detectChanges();
+    expect(note()).toBeNull();
+  });
+
   it("updates when the exclusions change", () => {
     const fixture = TestBed.createComponent(ShelfListComponent);
     const summary = () =>

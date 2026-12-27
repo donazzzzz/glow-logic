@@ -3,6 +3,13 @@
     <h1>My shelf</h1>
     <p>The products you own, with their dates and notes.</p>
   </header>
+  @if (session.authReady() && !session.isAuthenticated()) {
+    <p class="signed-out-note">
+      You're not signed in, so this shelf isn't saved. It's cleared when you
+      refresh the page or sign in. <a routerLink="/login">Sign in</a> before
+      adding products to keep them.
+    </p>
+  }
   @if (entries().length) {
     <p class="sensitivity-summary" role="status">
       @if (session.preferencesLoadFailed()) {

@@ -258,7 +258,7 @@ export class RoutinesComponent {
     this.saveMessage.set(
       this.session.isAuthenticated()
         ? "Routine saved to your account."
-        : "Routine saved for this browser session. Sign in to sync.",
+        : "Routine saved until you refresh or sign in. Sign in first to keep your routines.",
     );
   }
 
