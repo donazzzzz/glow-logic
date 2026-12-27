@@ -13,6 +13,12 @@ import {
 } from "../../core/models/routine.model";
 import { RoutineAlternative } from "../../core/services/alternative-finder.service";
 
+/** The product the user picked, and the step it goes in. */
+export interface AlternativeChoice {
+  step: RoutineStep;
+  product: Product;
+}
+
 @Component({
   selector: "glow-routine-alternatives",
   standalone: true,
@@ -72,10 +78,7 @@ import { RoutineAlternative } from "../../core/services/alternative-finder.servi
 })
 export class RoutineAlternativesComponent {
   readonly alternatives = input.required<readonly RoutineAlternative[]>();
-  @Output() readonly choose = new EventEmitter<{
-    step: RoutineStep;
-    product: Product;
-  }>();
+  @Output() readonly choose = new EventEmitter<AlternativeChoice>();
   readonly baseLabels = BASE_LABELS;
   readonly element: HTMLElement = inject(ElementRef).nativeElement;
 

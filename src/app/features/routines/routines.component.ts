@@ -6,13 +6,10 @@ import {
   signal,
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { AlternativeFinderService } from "../../core/services/alternative-finder.service";
-import { CompatibilityEngineService } from "../../core/services/compatibility-engine.service";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { InciParserService } from "../../core/services/inci-parser.service";
 import { SessionService } from "../../core/services/session.service";
 import { RoutineStoreService } from "../../core/services/routine-store.service";
-import { ShelfStoreService } from "../../core/services/shelf-store.service";
 import { Product } from "../../core/models/product.model";
 import {
   MAKEUP_STEP_METADATA,
@@ -23,8 +20,8 @@ import {
   SKINCARE_STEP_METADATA,
 } from "../../core/models/routine.model";
 import { AsyncStateComponent } from "../../shared/async-state/async-state.component";
-import { WarningListComponent } from "../../shared/warning-list/warning-list.component";
-import { RoutineAlternativesComponent } from "./routine-alternatives.component";
+import { AlternativeChoice } from "./routine-alternatives.component";
+import { RoutineDiagnosticsComponent } from "./routine-diagnostics.component";
 import { RoutineSheetComponent } from "./routine-sheet.component";
 import { SavedRoutinesComponent } from "./saved-routines.component";
 
@@ -34,8 +31,7 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
   imports: [
     FormsModule,
     AsyncStateComponent,
-    WarningListComponent,
-    RoutineAlternativesComponent,
+    RoutineDiagnosticsComponent,
     RoutineSheetComponent,
     SavedRoutinesComponent,
   ],
@@ -54,8 +50,7 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
         margin: 0.75rem 0 0;
         color: var(--color-muted);
       }
-      .routine-form,
-      .diagnostics {
+      .routine-form {
         padding: 1.25rem;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
@@ -74,13 +69,6 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
       .routine-form {
         display: grid;
         gap: 1.25rem;
-      }
-      .swap-status {
-        margin: 1rem 0 0;
-        font-weight: 700;
-      }
-      .swap-status:empty {
-        margin: 0;
       }
       .routine-details,
       .step-grid {
@@ -165,8 +153,7 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
         }
       }
       @media (max-width: 38rem) {
-        .routine-form,
-        .diagnostics {
+        .routine-form {
           padding: 1rem;
         }
       }
@@ -175,12 +162,9 @@ import { SavedRoutinesComponent } from "./saved-routines.component";
 })
 export class RoutinesComponent {
   readonly catalog = inject(CatalogStoreService);
-  private readonly compatibilityEngine = inject(CompatibilityEngineService);
-  private readonly alternativeFinder = inject(AlternativeFinderService);
   private readonly inciParser = inject(InciParserService);
   readonly routineStore = inject(RoutineStoreService);
-  private readonly shelf = inject(ShelfStoreService);
-  readonly session = inject(SessionService);
+  private readonly session = inject(SessionService);
   private readonly changeDetector = inject(ChangeDetectorRef);
   private customProductCounter = 0;
 
@@ -215,41 +199,6 @@ export class RoutinesComponent {
     period: this.period(),
     slots: this.slots(),
   }));
-  private readonly checkedRoutine = computed<Routine>(() => ({
-    ...this.currentRoutine(),
-    slots: this.slotsWithOpenedDates(),
-  }));
-  readonly warnings = computed(() =>
-    this.compatibilityEngine.evaluate(
-      this.checkedRoutine(),
-      this.session.excludedAllergens(),
-    ),
-  );
-  /** Not offered while it is unknown which ingredients the user avoids. */
-  readonly alternatives = computed(() =>
-    this.session.preferencesLoadFailed() ||
-    this.session.preferencesStatus() === "loading"
-      ? []
-      : this.alternativeFinder.find(
-          this.checkedRoutine(),
-          this.warnings(),
-          this.catalog.products(),
-          this.session.excludedAllergens(),
-        ),
-  );
-
-  /** Opened dates belong to the shelf, so routines read them from there. */
-  private readonly slotsWithOpenedDates = computed(() =>
-    this.slots().map(({ step, product }) => {
-      const owned = this.shelf
-        .items()
-        .find((item) => item.product.id === product?.id)?.product;
-      return {
-        step,
-        product: product && { ...product, openedAt: owned?.openedAt },
-      };
-    }),
-  );
 
   /** The form contents when it was last empty, loaded or saved. */
   private cleanForm = JSON.stringify(this.currentRoutine());
@@ -281,21 +230,13 @@ export class RoutinesComponent {
     this.assignProduct(step, product);
   }
 
-  /** Swaps a product in and keeps the panel in the same place on screen. */
-  useAlternative(
-    step: RoutineStep,
-    product: Product,
-    panel?: HTMLElement,
-  ): void {
-    const top = panel?.getBoundingClientRect().top ?? 0;
+  /** Puts the chosen alternative in the routine and redraws the page. */
+  useAlternative({ step, product }: AlternativeChoice): void {
     this.assignProduct(step, product);
     this.swapMessage.set(
       `${product.name} is now in this routine. Save the routine to keep it.`,
     );
     this.changeDetector.detectChanges();
-    if (panel?.isConnected) {
-      window.scrollBy(0, panel.getBoundingClientRect().top - top);
-    }
   }
 
   private assignProduct(step: RoutineStep, product: Product | null): void {

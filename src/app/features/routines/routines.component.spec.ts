@@ -1,10 +1,13 @@
 import { TestBed } from "@angular/core/testing";
+import { By } from "@angular/platform-browser";
+import { CompatibilityWarning } from "../../core/models/compatibility.model";
 import { Product } from "../../core/models/product.model";
 import { Routine } from "../../core/models/routine.model";
 import { CatalogStoreService } from "../../core/services/catalog-store.service";
 import { SessionService } from "../../core/services/session.service";
 import { RoutineStoreService } from "../../core/services/routine-store.service";
 import { ShelfStoreService } from "../../core/services/shelf-store.service";
+import { RoutineDiagnosticsComponent } from "./routine-diagnostics.component";
 import { RoutinesComponent } from "./routines.component";
 
 describe("RoutinesComponent", () => {
@@ -392,15 +395,20 @@ describe("RoutinesComponent", () => {
     catalog.products.set([product]);
     const shelf = TestBed.inject(ShelfStoreService);
     await shelf.addProduct(product);
-    const component =
-      TestBed.createComponent(RoutinesComponent).componentInstance;
+    const fixture = TestBed.createComponent(RoutinesComponent);
+    const component = fixture.componentInstance;
     component.slots.update((slots) =>
       slots.map((slot) =>
         slot.step === "moisturizer" ? { ...slot, product } : slot,
       ),
     );
-    const expired = () =>
-      component.warnings().some(({ id }) => id.startsWith("expired-pao-"));
+    const expired = () => {
+      fixture.detectChanges();
+      return fixture.debugElement
+        .query(By.directive(RoutineDiagnosticsComponent))
+        .componentInstance.warnings()
+        .some(({ id }: CompatibilityWarning) => id.startsWith("expired-pao-"));
+    };
     expect(expired()).toBe(false);
 
     await shelf.updateItem("shelf-product-1", {
@@ -448,7 +456,7 @@ describe("RoutinesComponent", () => {
     use.click();
     fixture.detectChanges();
     expect(component.selectedProductId("moisturizer")).toBe("product-1");
-    expect(component.warnings()).toEqual([]);
+    expect(page.querySelector(".warning-list")).toBeNull();
     expect(page.querySelector("glow-routine-alternatives")).toBeNull();
     expect(page.querySelector(".diagnostics")?.textContent).toContain(
       "Daily Moisturizer is now in this routine",

@@ -1,0 +1,24 @@
+<section class="diagnostics" aria-labelledby="diagnostics-title">
+  <h2 id="diagnostics-title">Routine diagnostics</h2>
+  @if (session.preferencesLoadFailed()) {
+    <p role="status">
+      The ingredients you avoid could not be loaded, so this routine was not
+      checked for them. Open your profile to try again.
+    </p>
+  }
+  @if (warnings().length) {
+    <glow-warning-list [warnings]="warnings()" />
+  } @else {
+    <p>No compatibility warnings for the currently assigned products.</p>
+  }
+  <p #swapStatus class="swap-status" role="status" tabindex="-1">
+    {{ swapMessage() }}
+  </p>
+  @if (alternatives().length) {
+    <glow-routine-alternatives
+      #panel
+      [alternatives]="alternatives()"
+      (choose)="useAlternative($event, panel.element, swapStatus)"
+    />
+  }
+</section>
