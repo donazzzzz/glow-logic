@@ -12,7 +12,7 @@ interface SeedProduct {
   tier?: "drugstore" | "high-end";
   paoMonths?: number | null;
   ingredientsRaw?: string | null;
-  dataSource?: ProductDataSource;
+  dataSource: ProductDataSource;
   ingredientsSource?: ProductDataSource;
   sourceNotes?: string;
 }
@@ -91,11 +91,8 @@ export class CatalogStoreService {
             tier: item.tier,
             baseType: parsed.baseType,
             ingredientsRaw,
-            dataSource: item.dataSource ?? "Open Beauty Facts (ODbL)",
-            ingredientsSource:
-              item.ingredientsSource ??
-              item.dataSource ??
-              "Open Beauty Facts (ODbL)",
+            dataSource: item.dataSource,
+            ingredientsSource: item.ingredientsSource ?? item.dataSource,
             sourceNotes: item.sourceNotes?.trim() || undefined,
             detectedActives: parsed.actives,
             detectedAllergens: parsed.allergens,

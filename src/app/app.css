@@ -7,7 +7,6 @@
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 0.85rem;
   min-height: 4.75rem;
   padding: 0.65rem max(1.5rem, calc((100% - 76rem) / 2));
@@ -39,7 +38,6 @@
   place-items: center;
   background: var(--color-brand-dark);
   color: #fff;
-  font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1;
 }
@@ -59,7 +57,6 @@
 }
 
 .menu-button span {
-  display: block;
   width: 1.25rem;
   height: 2px;
   background: currentColor;
@@ -117,7 +114,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  align-items: stretch;
   gap: 0.25rem;
 }
 
