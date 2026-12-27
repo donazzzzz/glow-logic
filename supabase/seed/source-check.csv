@@ -1,6 +1,6 @@
 id,brand,name,previous_label,label,result,match_percent,matching_page
 skincare-001,Garnier,SkinActive Micellar Cleansing Water,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0603084093847
-skincare-002,SKIN1004,Madagascar Centella Light Cleansing Oil,Incidecoder,Manually added,from earlier notes,,
+skincare-002,SKIN1004,Madagascar Centella Light Cleansing Oil,Incidecoder,Incidecoder,list replaced,100,https://incidecoder.com/products/skin1004-light-cleansing-centella-oil
 skincare-003,Nivea,Soothing Micellar Water,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/nivea-soothing-micellar-water-2
 skincare-004,Organic Coconut Oil,Virgin Coconut Oil (Single-Ingredient),Manually added,Manually added,single ingredient,,
 skincare-005,Bioderma,Sensibio H2O Micellar Water,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/3401345935571
@@ -34,14 +34,14 @@ skincare-032,Dr. Althea,345 Relief Cream Mist,Open Beauty Facts (ODbL),Incidecod
 skincare-033,Paula's Choice,Skin Perfecting 2% BHA Liquid Exfoliant,Open Beauty Facts (ODbL),Open Beauty Facts (ODbL),confirmed,100,https://world.openbeautyfacts.org/product/0787734079020
 skincare-034,Anua,Heartleaf 77% Soothing Toner,Open Beauty Facts (ODbL),Incidecoder,list replaced,100,https://incidecoder.com/products/anua-heartleaf-77-soothing-toner
 skincare-035,Byoma,Milky Toner,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/byoma-milky-toner
-skincare-036,Pixi,Glow Tonic (5% Glycolic Acid),Incidecoder,Manually added,from earlier notes,,
+skincare-036,Pixi,Glow Tonic (5% Glycolic Acid),Incidecoder,Incidecoder,list replaced,100,https://incidecoder.com/products/pixi-glow-tonic-5-glycolic-acid-exfoliating-toner
 skincare-037,Haruharu Wonder,Black Rice Hyaluronic Toner (Free of Alcohol & Fragrance),Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/haruharu-wonder-black-rice-hyaluronic-toner-free-of-alcohol-fragrance
 skincare-038,COSRX,5 PDRN B5 Vital Soothing Toner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/cosrx-5-pdrn-collagen-intense-vitalizing-serum
 skincare-039,LANEIGE,Cream Skin Cerapeptide Refiner,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/laneige-cream-skin-cerapeptide-tm-refiner
 skincare-040,Tower 28 Beauty,SOS Daily Rescue Facial Spray,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/tower-28-beauty-sos-daily-rescue-facial-spray
 skincare-041,SK-II,Facial Treatment Essence,Incidecoder,Incidecoder,confirmed,86,https://incidecoder.com/products/sk-ii-facial-treatment-essence
 skincare-042,rhode,Glazing Milk,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/rhode-skin-glazing-milk
-skincare-043,COSRX,Advanced Snail 96 Mucin Power Essence,Incidecoder,Manually added,from earlier notes,,
+skincare-043,COSRX,Advanced Snail 96 Mucin Power Essence,Incidecoder,Incidecoder,list replaced,100,https://incidecoder.com/products/cosrx-advanced-snail-96-mucin-power-essence-3
 skincare-044,A-Ret,Tretinoin Gel 0.05%,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/a-ret-tretinoin-gel-0-05
 skincare-045,The Ordinary,Niacinamide 10% + Zinc 1%,Incidecoder,Manually added,from earlier notes,,
 skincare-046,The Ordinary,Hyaluronic Acid 2% + B5,Incidecoder,Manually added,from earlier notes,,
@@ -50,12 +50,12 @@ skincare-048,The Ordinary,Retinol 0.5% in Squalane,Open Beauty Facts (ODbL),Offi
 skincare-049,The Ordinary,AHA 30% + BHA 2% Peeling Solution,Open Beauty Facts (ODbL),Incidecoder,confirmed,92,https://incidecoder.com/products/the-ordinary-aha-30-bha-2-peeling-solution-7
 skincare-050,La Roche-Posay,Hyalu B5 Pure Hyaluronic Acid Serum,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/la-roche-posay-hyalu-b5-pure-hyaluronic-acid-suractivated-serum
 skincare-051,La Roche-Posay,Pure Vitamin C10 Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/la-roche-posay-pure-vitamin-c10
-skincare-052,Geek & Gorgeous,C-Glow 15% Vitamin C Serum,Incidecoder,Manually added,from earlier notes,,
+skincare-052,Geek & Gorgeous,C-Glow 15% Vitamin C Serum,Incidecoder,Incidecoder,list replaced,100,https://incidecoder.com/products/geek-gorgeous-c-glow
 skincare-053,Geek & Gorgeous,A-Game 5 (0.05% Retinal),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/geek-gorgeous-101-a-game-5-0-05-retinal-serum
 skincare-054,CeraVe,Resurfacing Retinol Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/cerave-resurfacing-retinol-serum
 skincare-055,PanOxyl,Acne Foaming Wash (10% Benzoyl Peroxide),Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/panoxyl-10-acne-foaming-wash
 skincare-056,SkinCeuticals,C E Ferulic (New Patent-Pending Formula),Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/skinceuticals-c-e-ferulic-2
-skincare-057,Medik8,Crystal Retinal 6,Incidecoder,Manually added,from earlier notes,,
+skincare-057,Medik8,Crystal Retinal 6,Incidecoder,Incidecoder,list replaced,100,https://incidecoder.com/products/medik8-crystal-retinal-6-3
 skincare-058,Sunday Riley,Good Genes All-In-One Lactic Acid Treatment,Incidecoder,Incidecoder,confirmed,100,https://incidecoder.com/products/sunday-riley-good-genes-lactic-acid-treatment
 skincare-059,Estée Lauder,Advanced Night Repair Synchronized Multi-Recovery Complex,Incidecoder,Incidecoder,confirmed,95,https://incidecoder.com/products/estee-lauder-advanced-night-repair-synchronized-multi-recovery-complex
 skincare-060,Drunk Elephant,T.L.C. Framboos Glycolic Night Serum,Open Beauty Facts (ODbL),Incidecoder,confirmed,100,https://incidecoder.com/products/drunk-elephant-t-l-c-framboos-glycolic-night-serum-2

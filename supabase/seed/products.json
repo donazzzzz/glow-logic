@@ -20,9 +20,8 @@
     "tier": "high-end",
     "routineStep": "makeup-remover",
     "paoMonths": 12,
-    "ingredientsRaw": "Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Pelargonium Graveolens Flower Oil, Rosa Damascena Flower Oil, Ethylhexylglycerin, Limonene, Linalool",
-    "dataSource": "Manually added",
-    "sourceNotes": "Ingredient list from Sephora UK and Chemist Warehouse; may be incomplete."
+    "ingredientsRaw": "Ethylhexyl Stearate, Cetyl Ethylhexanoate, Sorbeth-30 Tetraoleate, Centella Asiatica Extract, Helianthus Annuus (Sunflower) Seed Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Olea Europaea (Olive) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Ethylhexylglycerin, Pelargonium Graveolens Flower Oil, Rosa Damascena Flower Oil, Limonene, Linalool",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-003",
@@ -432,9 +431,8 @@
     "tier": "drugstore",
     "routineStep": "toner",
     "paoMonths": 12,
-    "ingredientsRaw": "Aqua/Water, Glycolic Acid, Sodium Hydroxide, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Water, Alanine, Glutamic Acid, Aspartic Acid, Hexyl Nicotinate, Panax Ginseng Root Extract, Ethylhexylglycerin, Disodium EDTA, Biotin, Panthenol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Parfum, Caramel, CI 14700",
-    "dataSource": "Manually added",
-    "sourceNotes": "Ingredient list combined from a Next product sheet and Skinsort; incomplete."
+    "ingredientsRaw": "Aqua/Water, Glycolic Acid, Sodium Hydroxide, Butylene Glycol, Glycerin, Aloe Barbadensis Leaf Juice, Hamamelis Virginiana (Witch Hazel) Water, Aesculus Hippocastanum (Horse Chestnut) Seed Extract, Hexylene Glycol, Fructose, Glucose, Sucrose, Urea, Dextrin, Alanine, Glutamic Acid, Aspartic Acid, Hexyl Nicotinate, Panax Ginseng Root Extract, Ethylhexylglycerin, Disodium EDTA, Biotin, Panthenol, PPG-26-Buteth-26, PEG-40 Hydrogenated Castor Oil, Phenoxyethanol, Parfum/Fragrance, Caramel, Benzyl Benzoate, Hexyl Cinnamal, CI 14700 (Red 4)",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-037",
@@ -517,9 +515,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 12,
-    "ingredientsRaw": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Hyaluronate, Panthenol, Arginine, Allantoin",
-    "dataSource": "Manually added",
-    "sourceNotes": "Ingredient list combined from Mightyape and Incidecoder; incomplete."
+    "ingredientsRaw": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-044",
@@ -628,9 +625,8 @@
     "tier": "drugstore",
     "routineStep": "serum",
     "paoMonths": 3,
-    "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Ferulic Acid, Tocopherol, Ethylhexylglycerin, Sodium Hydroxide",
-    "dataSource": "Manually added",
-    "sourceNotes": "Ingredient list combined from Incidecoder, German Drugstore, Skinsignal and Skincarisma; incomplete."
+    "ingredientsRaw": "Aqua/Water, Ascorbic Acid, Dimethyl Isosorbide, Butylene Glycol, PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin, Ferulic Acid, Tocopherol, Phenoxyethanol, Ethylhexylglycerin, Sodium Hydroxide",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-053",
@@ -689,9 +685,8 @@
     "tier": "high-end",
     "routineStep": "serum",
     "paoMonths": 6,
-    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Glycerin, Ethylhexylglycerin, Stearic Acid, Polysorbate 60, Sorbitan Isostearate, BHT, Vanilla Planifolia Fruit Extract, Dipteryx Odorata Bean Extract, Coumarin, Retinaldehyde, Tocopherol, CI 14700, CI 77891",
-    "dataSource": "Manually added",
-    "sourceNotes": "Ingredient list combined from Skinsort and Sephora; incomplete."
+    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Glycerin, Isododecane, Cetearyl Olivate, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Cyclodextrin, Cetearyl Alcohol, Sorbitan Olivate, Tocopheryl Acetate, Squalane, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Hydroxyacetophenone, 3-O-Ethyl Ascorbic Acid, Phenoxyethanol, Hydroxypropyl Methylcellulose, Sodium Hyaluronate, Tetrahexyldecyl Ascorbate, Rubus Chamaemorus Seed Oil, Pentylene Glycol, Daucus Carota Sativa (Carrot) Seed Oil, Retinal, Alumina, Isostearic Acid, Lecithin, Sodium Polyaspartate, Polyglyceryl-3 Polyricinoleate, Lonicera Japonica (Honeysuckle) Flower Extract, Lonicera Caprifolium (Honeysuckle) Flower Extract, Polyhydroxystearic Acid, Disodium EDTA, Ethylhexylglycerin, Stearic Acid, Polysorbate 60, Sorbitan Isostearate, BHT, Vanilla Planifolia Fruit Extract, Dipteryx Odorata Bean Extract, Coumarin, CI 14700 (Red 4), CI 77891 (Titanium Dioxide)",
+    "dataSource": "Incidecoder"
   },
   {
     "id": "skincare-058",
@@ -1712,7 +1707,7 @@
     "tier": "high-end",
     "routineStep": "concealer",
     "paoMonths": 6,
-    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Mica, Octyldodecanol, Polyglyceryl-2 Dipolyhydroxystearate, Ethylhexyl Olivate, Undecane, Glycerin, Polyhydroxystearic Acid, Polyglyceryl-3 Diisostearate, Galactoarabinan, Tridecane, Squalane, Panthenol, Sodium Hyaluronate, Palmitoyl Tripeptide-5, Caffeine, Helianthus Annuus (Sunflower) Seed Wax, Glyceryl Oleate, Lecithin, Dunaliella Salina Extract, Tocopherol Acetate, Maltodextrin, Arnica Montana Flower Extract, Helianthus Annuus (Sunflower) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Oil, Foeniculum Vulgare (Fennel) Fruit Oil, Sodium Benzoate, Potassium Sorbate, CI 77891 (Titanium Dioxide), Iron Oxides (CI 77492, CI 77491, CI 77499)",
+    "ingredientsRaw": "Aqua/Water, Caprylic/Capric Triglyceride, Mica, Octyldodecanol, Polyglyceryl-2 Dipolyhydroxystearate, Ethylhexyl Olivate, Undecane, Glycerin, Polyhydroxystearic Acid, Polyglyceryl-3 Diisostearate, Galactoarabinan, Tridecane, Squalane, Panthenol, Sodium Hyaluronate, Palmitoyl Tripeptide-5, Caffeine, Helianthus Annuus (Sunflower) Seed Wax, Glyceryl Oleate, Lecithin, Dunaliella Salina Extract, Tocopheryl Acetate, Maltodextrin, Arnica Montana Flower Extract, Helianthus Annuus (Sunflower) Seed Oil, Rosmarinus Officinalis (Rosemary) Leaf Oil, Foeniculum Vulgare (Fennel) Fruit Oil, Sodium Benzoate, Potassium Sorbate, CI 77891 (Titanium Dioxide), Iron Oxides (CI 77492, CI 77491, CI 77499)",
     "dataSource": "Incidecoder"
   },
   {
@@ -1990,7 +1985,7 @@
     "tier": "high-end",
     "routineStep": "blush",
     "paoMonths": 12,
-    "ingredientsRaw": "PPG-3 Benzyl Ether Myristate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Ethylhexyl Stearate, Triisostearyl Citrate, Diisostearyl Malate, Polyethylene, Polybutene, Silica, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Nylon-12, Disteardimonium Hectorite, Octyldodecanol, Propylene Carbonate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Tocopheryl Acetate, Parfum/Fragrance, Benzyl Salicylate, Farnesol, Linalool, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 28 Lake (CI 45410), Red 30 Lake (CI 73360), Yellow 5 Lake (CI 19140), Synthetic Fluorphlogopite, Mica, Magnesium Myristate, Octyldodecyl Stearoyl Stearate, Glyceryl Triacetyl Ricinoleate, Capric/Caprylic Triglyceride, PEG-12 Dimethicone, Polyhydroxystearic Acid, Trimyristin, Potassium Sorbate, Caprylyl Glycol, Benzotriazolyl Dodecyl p-Cresol, Phenoxyethanol, Hydrogenated Phosphatidylcholine, Hexylene Glycol, Tin Oxide, Bismuth Oxychloride (CI 77163), Red 6 Lake (CI 15850), Red 40 Lake (CI 16035)",
+    "ingredientsRaw": "PPG-3 Benzyl Ether Myristate, Phenyl Trimethicone, Dipentaerythrityl Hexahydroxystearate/Hexastearate/Hexarosinate, Ethylhexyl Stearate, Triisostearyl Citrate, Diisostearyl Malate, Polyethylene, Polybutene, Silica, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Nylon-12, Disteardimonium Hectorite, Octyldodecanol, Propylene Carbonate, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Tocopheryl Acetate, Parfum/Fragrance, Benzyl Salicylate, Farnesol, Linalool, Titanium Dioxide (CI 77891), Iron Oxides (CI 77491, CI 77492, CI 77499), Red 28 Lake (CI 45410), Red 30 Lake (CI 73360), Yellow 5 Lake (CI 19140), Synthetic Fluorphlogopite, Mica, Magnesium Myristate, Octyldodecyl Stearoyl Stearate, Glyceryl Triacetyl Ricinoleate, Caprylic/Capric Triglyceride, PEG-12 Dimethicone, Polyhydroxystearic Acid, Trimyristin, Potassium Sorbate, Caprylyl Glycol, Benzotriazolyl Dodecyl p-Cresol, Phenoxyethanol, Hydrogenated Phosphatidylcholine, Hexylene Glycol, Tin Oxide, Bismuth Oxychloride (CI 77163), Red 6 Lake (CI 15850), Red 40 Lake (CI 16035)",
     "dataSource": "Manually added",
     "sourceNotes": "Ingredient list from IPSY, for the shade She's The Moment (cream and powder)."
   },
