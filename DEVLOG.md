@@ -174,7 +174,8 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - That showed the parser didn't know retinoic acid, the official name of tretinoin. Added it as a retinoid, with a test. No catalog product has it, only a custom one could.
 - Last check of accessibility and sources with Claude Code. The automatic check (axe) finds nothing on any page, in light and night mode, on computer and phone width. Everything can be reached with Tab too.
 - The footer only credited Open Beauty Facts and INKEEDecoder, so I had Skinsort, Makeup API and the brand and store websites added, with a link to the Open Database License.
-- 171 tests passing, build ok. It's 497 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
+- New logo, a drop with three layers for the water, silicone and oil bases. Claude Code drew four ideas, I kept this one and had the drop made a bit smaller. It's also the icon in the browser tab, which the site didn't have before.
+- 171 tests passing, build ok. It's 496 kB, under the 500 kB warning again, but only because the font rules are in index.html now, which isn't counted.
 
 ## AI usage
 

@@ -31,15 +31,8 @@
 }
 
 .brand-mark {
-  border-radius: var(--radius);
-  display: grid;
   width: 2rem;
   height: 2rem;
-  place-items: center;
-  background: #1d4434;
-  color: #fff;
-  font-size: 1.3rem;
-  line-height: 1;
 }
 
 .menu-button,
