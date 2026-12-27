@@ -105,6 +105,20 @@ describe("AlternativeFinderService", () => {
     }
   });
 
+  it("treats a lip pencil as a lip liner", () => {
+    const liner: Product = {
+      ...byId("makeup-126"),
+      id: "scented-liner",
+      ingredientsRaw: "Ricinus Communis Seed Oil, Candelilla Wax, Parfum",
+    };
+    const { alternatives } = setup({ lips: liner }, ["fragrance"], "pm", [
+      liner,
+      byId("makeup-117"),
+      byId("makeup-125"),
+    ]);
+    expect(alternatives[0].options.map(({ id }) => id)).toEqual(["makeup-125"]);
+  });
+
   it("suggests an SPF when a morning routine with a retinoid has none", () => {
     const { alternatives } = setup(
       { serum: byId("skincare-048"), spf: null },

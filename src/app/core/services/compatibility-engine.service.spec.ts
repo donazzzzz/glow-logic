@@ -268,7 +268,7 @@ describe("CompatibilityEngineService", () => {
   it("flags a real retinoid and acid catalog combination", () => {
     const tretinoin = product(
       "skincare-044",
-      "Tretin",
+      "A-Ret Tretinoin Gel 0.05%",
       "Tretinoin, Aqua/Water, Glycerin, Squalane, Cetyl Alcohol",
     );
     const glycolicToner = product(

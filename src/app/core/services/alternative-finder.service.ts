@@ -26,7 +26,7 @@ const PRODUCT_KINDS: Partial<Record<RoutineStep, readonly RegExp[]>> = {
   bronzer: [/bronz/i, /contour/i, /highlight|glow/i],
   "eyes-brows": [/mascara/i, /eyeliner/i, /brow/i],
   lips: [
-    /lip ?liner|lip cheat|color pencil/i,
+    /lip ?liner|lip cheat|(?:color|lip) pencil/i,
     /lipstick/i,
     /gloss|\boil\b|plump/i,
     /balm|mask|treatment|lip care|tint/i,
