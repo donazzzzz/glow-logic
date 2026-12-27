@@ -1,0 +1,10 @@
+<div role="alert">
+  @if (message) {
+    <div class="save-error">
+      <p><strong>Not saved.</strong> {{ message }}</p>
+      <button type="button" class="button secondary" (click)="dismissed.emit()">
+        Dismiss
+      </button>
+    </div>
+  }
+</div>

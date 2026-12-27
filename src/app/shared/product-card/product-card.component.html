@@ -1,0 +1,56 @@
+<article class="product-card">
+  @if (product.imageUrl) {
+    <img [src]="product.imageUrl" [alt]="product.name" />
+  }
+  <p class="base">
+    <span
+      class="swatch"
+      role="img"
+      [class]="product.baseType"
+      [attr.aria-label]="
+        product.name + ' formula swatch, ' + baseLabels[product.baseType]
+      "
+    ></span>
+    <span>{{ baseLabels[product.baseType] }}</span>
+  </p>
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.brand }} · {{ product.category }}</p>
+  @if (!product.ingredientsRaw?.trim()) {
+    <p class="ingredient-data-note" role="status">
+      INCI data unavailable · ingredient checks limited.
+    </p>
+  }
+  @if (warnings.length) {
+    <details class="avoided">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M12 3 2.8 20h18.4L12 3Zm0 5.2v5.6m0 3.2v.1"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+          />
+        </svg>
+        <span>
+          <strong>{{ warnings[0].severityLabel }}</strong>
+          Contains ingredients you avoid.
+          <span class="more">See which</span>
+        </span>
+      </summary>
+      @for (warning of warnings; track warning.id) {
+        <p>
+          {{ warning.explanation }}
+          <a
+            [href]="warning.sourceUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source: {{ warning.sourceLabel }}</a
+          >
+        </p>
+      }
+    </details>
+  }
+  <div class="actions"><ng-content /></div>
+</article>

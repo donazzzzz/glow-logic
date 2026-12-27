@@ -3,22 +3,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 @Component({
   selector: "glow-save-error",
   standalone: true,
-  template: `
-    <div role="alert">
-      @if (message) {
-        <div class="save-error">
-          <p><strong>Not saved.</strong> {{ message }}</p>
-          <button
-            type="button"
-            class="button secondary"
-            (click)="dismissed.emit()"
-          >
-            Dismiss
-          </button>
-        </div>
-      }
-    </div>
-  `,
+  templateUrl: "./save-error.component.html",
   styles: [
     `
       .save-error {

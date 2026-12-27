@@ -4,16 +4,7 @@ import { Component, EventEmitter, Input, Output } from "@angular/core";
 @Component({
   selector: "glow-async-state",
   standalone: true,
-  template: `
-    <p role="status" aria-live="polite">
-      {{ loading ? "Loading…" : error ? error : emptyMessage }}
-    </p>
-    @if (error && !loading && retry.observed) {
-      <button type="button" class="button" (click)="retry.emit()">
-        Try again
-      </button>
-    }
-  `,
+  templateUrl: "./async-state.component.html",
 })
 export class AsyncStateComponent {
   @Input() loading = false;

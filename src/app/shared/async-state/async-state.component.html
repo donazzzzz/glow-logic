@@ -1,0 +1,6 @@
+<p role="status" aria-live="polite">
+  {{ loading ? "Loading…" : error ? error : emptyMessage }}
+</p>
+@if (error && !loading && retry.observed) {
+  <button type="button" class="button" (click)="retry.emit()">Try again</button>
+}
