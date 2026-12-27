@@ -39,17 +39,19 @@
           <span class="more">See which</span>
         </span>
       </summary>
-      @for (warning of warnings; track warning.id) {
-        <p>
-          {{ warning.explanation }}
-          <a
-            [href]="warning.sourceUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Source: {{ warning.sourceLabel }}</a
-          >
-        </p>
-      }
+      <div class="avoided-panel">
+        @for (warning of warnings; track warning.id) {
+          <p>
+            {{ warning.explanation }}
+            <a
+              [href]="warning.sourceUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source: {{ warning.sourceLabel }}</a
+            >
+          </p>
+        }
+      </div>
     </details>
   }
   <div class="actions"><ng-content /></div>

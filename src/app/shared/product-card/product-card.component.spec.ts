@@ -1,4 +1,5 @@
 import { TestBed } from "@angular/core/testing";
+import { CompatibilityWarning } from "../../core/models/compatibility.model";
 import { Product } from "../../core/models/product.model";
 import { ProductCardComponent } from "./product-card.component";
 
@@ -12,6 +13,17 @@ const product: Product = {
   dataSource: "Manually added",
   detectedActives: [],
   detectedAllergens: [],
+};
+
+const warning: CompatibilityWarning = {
+  id: "avoided-fragrance",
+  severity: "high",
+  severityLabel: "High Risk",
+  title: "Avoided ingredient",
+  explanation: "Test Product contains parfum.",
+  affectedProductIds: ["product-1"],
+  sourceLabel: "Test source",
+  sourceUrl: "https://example.com/source",
 };
 
 describe("ProductCardComponent", () => {
@@ -59,6 +71,56 @@ describe("ProductCardComponent", () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("shows which avoided ingredients were found, with the source", () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentInstance.product = product;
+    fixture.componentInstance.warnings = [warning];
+    fixture.detectChanges();
+    const details: HTMLElement = fixture.nativeElement.querySelector("details");
+
+    expect(details.querySelector("summary")?.textContent).toContain(
+      "High Risk",
+    );
+    const panel = details.querySelector(".avoided-panel")!;
+    expect(panel.textContent).toContain("Test Product contains parfum.");
+    expect(panel.querySelector("a")?.href).toBe("https://example.com/source");
+  });
+
+  it("closes the avoided ingredients when the user leaves them", () => {
+    const fixture = TestBed.createComponent(ProductCardComponent);
+    fixture.componentInstance.product = product;
+    fixture.componentInstance.warnings = [warning];
+    fixture.detectChanges();
+    const outside = document.createElement("button");
+    document.body.append(fixture.nativeElement, outside);
+    const details: HTMLDetailsElement =
+      fixture.nativeElement.querySelector("details");
+    const link = details.querySelector("a")!;
+    const press = (target: Element) =>
+      target.dispatchEvent(new Event("pointerup", { bubbles: true }));
+
+    details.open = true;
+    press(link);
+    link.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    expect(details.open).toBe(true);
+
+    press(outside);
+    expect(details.open).toBe(false);
+
+    details.open = true;
+    link.dispatchEvent(
+      new FocusEvent("focusout", { bubbles: true, relatedTarget: outside }),
+    );
+    expect(details.open).toBe(false);
+
+    details.open = true;
+    link.focus();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    expect(details.open).toBe(false);
+    expect(document.activeElement).toBe(details.querySelector("summary"));
+    outside.remove();
   });
 
   it("names the formula and its base next to the swatch", () => {

@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, ElementRef, inject, Input } from "@angular/core";
 import { CompatibilityWarning } from "../../core/models/compatibility.model";
 import { BASE_LABELS, Product } from "../../core/models/product.model";
 
@@ -6,6 +6,12 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
 @Component({
   selector: "glow-product-card",
   standalone: true,
+  host: {
+    // Not on click: Safari on iPhone only sends that for buttons and links.
+    "(document:pointerup)": "leaveAvoided($event.target)",
+    "(focusout)": "leaveAvoided($event.relatedTarget)",
+    "(document:keydown.escape)": "closeAvoided()",
+  },
   templateUrl: "./product-card.component.html",
   styles: [
     `
@@ -74,6 +80,7 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
         margin-top: 0.75rem;
       }
       .avoided {
+        position: relative;
         margin-top: 0.75rem;
         padding: 0 0.6rem;
         border: 1px solid var(--color-danger);
@@ -103,13 +110,41 @@ import { BASE_LABELS, Product } from "../../core/models/product.model";
       .avoided .more {
         text-decoration: underline;
       }
-      .avoided p {
-        margin-bottom: 0.6rem;
+      /* Opens over the page, so the cards around it stay where they are. */
+      .avoided-panel {
+        position: absolute;
+        z-index: 10;
+        top: calc(100% + 0.35rem);
+        right: -0.5rem;
+        left: -0.5rem;
+        display: grid;
+        gap: 0.65rem;
+        padding: 0.85rem;
+        border: 1px solid var(--color-control-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        box-shadow: 0 0.5rem 2rem rgb(17 34 27 / 22%);
+      }
+      .avoided-panel p {
         color: inherit;
         font-size: inherit;
       }
-      .avoided a {
+      .avoided-panel a {
         display: block;
+        margin-top: 0.2rem;
+      }
+      /* Cards are too narrow for the text on a phone, so there the panel is
+         placed on the page and is as wide as the screen. */
+      @media (max-width: 600px) {
+        .avoided {
+          position: static;
+        }
+        .avoided-panel {
+          top: auto;
+          right: 1rem;
+          left: 1rem;
+          margin-top: 0.35rem;
+        }
       }
       .actions {
         display: grid;
@@ -124,4 +159,27 @@ export class ProductCardComponent {
   /** Matches with the ingredients the user avoids. */
   @Input() warnings: readonly CompatibilityWarning[] = [];
   readonly baseLabels = BASE_LABELS;
+  private readonly card: HTMLElement = inject(ElementRef).nativeElement;
+
+  /** Closes the panel when the user presses or moves the focus outside it. */
+  leaveAvoided(next: EventTarget | null): void {
+    const avoided = this.openPanel();
+    if (avoided && next instanceof Node && !avoided.contains(next)) {
+      avoided.open = false;
+    }
+  }
+
+  /** Closes the panel, and keeps the focus if it was on a link inside it. */
+  closeAvoided(): void {
+    const avoided = this.openPanel();
+    if (!avoided) return;
+    if (avoided.contains(document.activeElement)) {
+      avoided.querySelector("summary")?.focus();
+    }
+    avoided.open = false;
+  }
+
+  private openPanel(): HTMLDetailsElement | null {
+    return this.card.querySelector<HTMLDetailsElement>(".avoided[open]");
+  }
 }

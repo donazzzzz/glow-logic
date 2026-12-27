@@ -164,7 +164,9 @@ Devlog was shortened and reworded on 12-26, then ClaudeCode went through and che
 - That changed the base of 6 products: the NARS foundation, the Physicians Formula bronzer and 3 lip liners are silicone now, and the Golden Rose lip liner is oil. 21 products are still unknown.
 - 80 common ones are unknown on purpose, like glycerin, preservatives and pigments. They're listed in the test with what they do, and it fails if a new common one shows up that nobody looked at.
 - Left citric acid and ascorbyl palmitate out of the acids and vitamin C. In CosIng one is for the pH and the other is an antioxidant, so they would only give false warnings.
-- 162 tests passing, build ok.
+- "See which" on the product cards opens as a small panel over the page now, same as the custom product one, so the other cards don't move. On a phone it's as wide as the screen because the cards are too narrow for the text. It closes when you tap somewhere else or press Escape.
+- First version made the app 7 kB bigger, over the 500 kB limit, because of one Angular helper that nothing else uses. Did it without that one.
+- 164 tests passing, build ok.
 
 ## AI usage
 
